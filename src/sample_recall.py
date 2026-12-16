@@ -31,7 +31,7 @@ def main() -> None:
     for name in ("cf88", "cc2002", "cp1940", "clt1943"):
         ast = json.loads(Path(f"data/{name}_ast.json").read_text(encoding="utf-8"))
         nodes = [n for n in collect_nodes(ast) if not n["revoked"]]
-        picked = rng.sample(nodes, 25)
+        picked = rng.sample(nodes, 75)
 
         has_ref = 0
         has_relative = 0
@@ -52,7 +52,7 @@ def main() -> None:
             })
 
         stats[name] = {
-            "sample_n": 25,
+            "sample_n": 75,
             "com_citacao_numerica": has_ref,
             "com_remissao_relativa": has_relative,
             "com_mencao_externa": has_external,
@@ -60,10 +60,10 @@ def main() -> None:
         print(f"{name}: {stats[name]}")
 
     out = {"seed": 2026, "total_sample": len(sample_rows), "stats": stats, "sample": sample_rows}
-    Path("data/recall_sample_100.json").write_text(
+    Path("data/recall_sample_300.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8"
     )
-    print("Amostra de 100 dispositivos salva em data/recall_sample_100.json")
+    print("Amostra de 300 dispositivos salva em data/recall_sample_300.json")
 
 
 if __name__ == "__main__":

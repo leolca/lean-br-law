@@ -207,7 +207,7 @@ Remissões internas na CF/88 + ADCT & 4/4 achados confirmados manualmente \\
 Remissões internas e intertemporais no CC & 4/4 internas + 3/3 intertemporais confirmadas \\
 Remissões internas no Código Penal & 1/1 achado confirmado manualmente \\
 Remissões da CLT (16 registros) & 16/16 confirmadas (nuance histórica no art.~131) \\
-Amostra estratificada de \textit{recall} ($n=100$, \texttt{seed=2026}) & 25/diploma (36 citações): 0 falsos negativos em arts.\ revogados \\
+Amostra estratificada de \textit{recall} ($n=300$, \texttt{seed=2026}) & 75/diploma (103 citações): 0 falsos negativos em arts.\ revogados \\
 Concordância entre especialistas (\textit{kappa}) & Não medida nesta etapa \\
 \bottomrule
 \end{tabular}
@@ -239,11 +239,11 @@ O grafo de citações internas (\texttt{src/graph\_analysis.py}, salvo em \textt
 \draw[edgebad] (a107a.east) -- (a107.west);
 \draw[edgebad] (a120.east) -- (a107.west);
 
-\node[vig, below=0.75cm of a120] (clt413) {clt:art.413:par.unico};
-\node[rev, right=1.6cm of clt413, yshift=0.38cm] (clt375) {clt:art.375/376 (Rev.)};
-\node[rev, right=1.6cm of clt413, yshift=-0.22cm] (clt378) {clt:art.378/384 (Rev.)};
+\node[vig, below=0.75cm of a120] (clt413) {clt1943:art.413:par.unico};
+\node[rev, right=1.6cm of clt413, yshift=0.38cm] (clt375) {clt1943:art.375/376 (Rev.)};
+\node[rev, right=1.6cm of clt413, yshift=-0.22cm] (clt378) {clt1943:art.378/384 (Rev.)};
 
-\node[vig, below=0.58cm of clt413] (clt836) {clt:art.836 / 896-B / 896-C};
+\node[vig, below=0.58cm of clt413] (clt836) {clt1943:art.836 / 896-B / 896-C};
 \node[rev, right=1.6cm of clt836] (cpc73) {Lei 5.869/73 (CPC/73)\\[-2pt]{\tiny(Revogada Lei 13.105/15)}};
 
 \draw[edgebad] (clt413.east) -- (clt375.west);
@@ -281,7 +281,7 @@ O grafo de citações internas (\texttt{src/graph\_analysis.py}, salvo em \textt
 
 \section{Camada B: Verificação Formal em Lean~4}
 
-Implementamos o projeto \texttt{Cf88} em \textbf{Lean~4.36.0} (\texttt{lake build}, 29~jobs finais sem erros), estruturando premissas normativas codificadas e propriedades derivadas em seis módulos:
+Implementamos o projeto \texttt{Cf88} em \textbf{Lean~4.36.0} (\texttt{lake build}, 35~jobs finais sem erros; código em \url{https://github.com/leolca/lean-br-law}), estruturando premissas normativas codificadas e propriedades derivadas em \textbf{oito módulos}:
 \begin{itemize}[noitemsep]
     \item \texttt{Cf88.ProcessoLegislativo} (14~jobs): hierarquia $3/5 \Rightarrow$ maioria absoluta $\Rightarrow$ maioria simples; impossibilidade de PEC em estado excepcional (art.~60, §~1º); vedação de MP em lei complementar (art.~62, §~1º, III); limiares de 257/308 (Câmara) e 41/49 (Senado).
     \item \texttt{Cf88.Catalogo}, \texttt{Cf88.Competencias} e \texttt{Cf88.AdctTransicao} (23~jobs): catálogo automático de proveniência; competência privativa vs.\ local; soma de 23\% no Fundeb (art.~212-A, V + art.~60 ADCT) e retenção do IBS entre 2\% e 90\% de 2029 a~2077 (art.~131, §~1º, ADCT).

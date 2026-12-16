@@ -82,9 +82,9 @@ Todos os quatro arquivos oficiais foram coletados em \textbf{09/12/2026} (incorp
 \begin{table}[h!]
 \centering
 \footnotesize
-\caption{Fontes primárias coletadas no Planalto (09/12/2026), integridade SHA-256 e métricas extraídas.}
+\caption{Fontes primárias coletadas no Planalto, integridade SHA-256 e métricas extraídas (8~diplomas).}
 \label{tab:fontes}
-\begin{tabular}{lp{6.7cm}rrr}
+\begin{tabular}{lp{6.5cm}rrr}
 \toprule
 \textbf{Diploma} & \textbf{Hash SHA-256 Integral} & \textbf{Artigos} & \textbf{Dispos.} & \textbf{Revog./Vet.\textsuperscript{a}} \\
 \midrule
@@ -93,7 +93,14 @@ Código Civil & \texttt{\tiny 66277e7e7c1b11cb66729cf31b4deadb6b0dea3de7116cd9d1
 Código Penal & \texttt{\tiny a4090e0874e15926c7f56c79e61c2ff1ca38c183bce91de6fd98e4a3431edb26} & 432 & 1.365 & 58 (30 arts.) \\
 CLT          & \texttt{\tiny 3af2edf4dbb182c4e6d2a3815171630a542f99f56c3534a011ea94319e4742c1} & 1.009 & 2.927 & 267 (176 arts.) \\
 \midrule
-\textbf{Total} & --- & \textbf{3.951} & \textbf{11.584} & \textbf{471 (282 arts.)} \\
+\multicolumn{2}{l}{\textbf{Subtotal (4~diplomas centrais, coleta 09/12/2026)}} & \textbf{3.951} & \textbf{11.584} & \textbf{471 (282 arts.)} \\
+\midrule
+EC nº~103/2019 & \texttt{\tiny 75cdf15ec31aabf1e1c6e401ccae739fda74dab6bf9d3f5f17009cdc3a35ca67} & 36 & 295 & 2 (0 arts.) \\
+Lei nº~8.213/1991 & \texttt{\tiny 2d7e4dba1d1602bb24c4185b3030615abf9c6311d3e46c93883a905f3a942ec2} & 178 & 801 & 84 (25 arts.) \\
+CTN (Lei 5.172/66) & \texttt{\tiny 8510d0c74a476fa888b51697f9862a767def3098c207166ce8ebc18a07480fb4} & 231 & 802 & 23 (9 arts.) \\
+LC nº~214/2025 & \texttt{\tiny 9d145fea29da17b5e00c0781072a9aa6ad1325a25767d58274a08d9eadbb40f3} & 580 & 4.510 & 53 (4 arts.) \\
+\midrule
+\textbf{Total Geral (8~diplomas)} & --- & \textbf{4.976} & \textbf{17.992} & \textbf{633 (320 arts.)} \\
 \bottomrule
 \end{tabular}
 \vspace{3pt}
@@ -106,14 +113,14 @@ CLT          & \texttt{\tiny 3af2edf4dbb182c4e6d2a3815171630a542f99f56c3534a011e
 \subsection{Constituição Federal e ADCT: Ponteiros Pendentes e Hermenêutica}
 Na CF/88 e no ADCT, o verificador automático identificou 4~remissões pendentes em dispositivos vigentes (Tabela~\ref{tab:findings_cf}). Sob o prisma da dogmática jurídica (Ferraz Jr., 2018; Maximiliano, 2017), tais falhas \textbf{não invalidam automaticamente} a norma citante, mas abrem margem a controvérsias interpretativas conforme a natureza da remissão: se \textbf{estática (material)}, entende-se incorporado o conteúdo vigente à época; se \textbf{dinâmica (formal)}, exige-se do intérprete decidir entre perda de objeto ou substituição pelo regime superveniente.
 
-Destaca-se, ainda, o caso do art.~107 do ADCT (Teto de Gastos): embora conste como revogado pela EC nº~126/2022, o art.~9º dessa emenda condicionou a revogação à sanção da lei complementar do novo arcabouço fiscal (LC nº~200/2023). Assim, em análises históricas, a verificação automática precisa considerar a eficácia condicionada para evitar falsos alertas.
+Destaca-se, ainda, o caso do art.~107 do ADCT (Teto de Gastos): embora conste como revogado pela EC nº~126/2022, o art.~9º dessa emenda condicionou a revogação à sanção da lei complementar do novo arcabouço fiscal (LC nº~200/2023), condição que se \textbf{perfectibilizou em 30 de agosto de 2023} com a sanção da referida lei complementar. Assim, em análises históricas anteriores a 30/08/2023, a verificação automática precisa considerar a eficácia condicionada para evitar falsos alertas.
 
 \begin{table}[h!]
 \centering
 \footnotesize
 \caption{Remissões pendentes identificadas na CF/88 e no ADCT.}
 \label{tab:findings_cf}
-\begin{tabular}{p{3.4cm}p{2.7cm}p{4.3cm}p{3.8cm}}
+\begin{tabular}{p{3.9cm}p{2.6cm}p{4.1cm}p{3.6cm}}
 \toprule
 \textbf{Origem} & \textbf{Alvo Citado} & \textbf{Diagnóstico} & \textbf{Fonte da Alteração} \\
 \midrule
@@ -121,9 +128,9 @@ Destaca-se, ainda, o caso do art.~107 do ADCT (Teto de Gastos): embora conste co
 \addlinespace
 \texttt{adct:art.71} & \texttt{adct:art.60:par.3} & Remissão a §~3º inexistente (atual só tem §§~1º e~2º) & ECs~14/96, 53/06 e~108/2020 \\
 \addlinespace
-\texttt{adct:art.107-A:par.6} & \texttt{adct:art.107} & Remissão a artigo revogado (eficácia condicionada) & EC nº~126/2022 (art.~9º) + LC~200/2023 \\
+\texttt{adct:art.107-A:par.6} & \texttt{adct:art.107} & Remissão a artigo revogado (condicionada até 30/08/2023) & EC nº~126/2022 (art.~9º) + LC~200/2023 \\
 \addlinespace
-\texttt{adct:art.120:par.unico: inc.I:ali.b} & \texttt{adct:art.107} & Remissão a inciso de artigo revogado & EC nº~126/2022 (art.~9º) + LC~200/2023 \\
+\texttt{adct:art.120:par.unico:} \texttt{inc.I:ali.b} & \texttt{adct:art.107} & Remissão a inciso de artigo revogado & EC nº~126/2022 (art.~9º) + LC~200/2023 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -145,7 +152,7 @@ O cruzamento entre a CLT e o art.~7º da CF/88 — já considerando a \textbf{Em
 \end{enumerate}
 
 \subsection{Síntese Quantitativa, Validação por Subconjunto e Mapa de Citações}
-A Tabela~\ref{tab:sintese_geral} consolida os \textbf{113~registros} exportados em \texttt{data/all\_findings.csv} (observando-se que um mesmo dispositivo pode originar mais de um registro). A inspeção manual integral confirmou todos os achados de remissão da CF/88 (4/4), do Código Civil (4/4 internas + 3/3 intertemporais), do Código Penal (1/1) e da CLT (16/16, destacando-se a nuance histórica do art.~131 quanto à inserção e posterior revogação do art.~130-A). Para estimar eventuais omissões (\textit{recall}), realizou-se uma \textbf{amostragem aleatória estratificada} ampliada (\texttt{seed=2026}, $n=300$~dispositivos vigentes, 75 por diploma entre CF/88, CC, CP e CLT, contendo 103~citações numéricas), na qual o verificador sinalizou 4~ocorrências esperadas (\texttt{cc2002:art.1560:inc.III}, \texttt{clt1943:art.729:par.1}, \texttt{clt1943:art.894} e \texttt{clt1943:art.647}) e \textbf{não apresentou falsos negativos} em citações a artigos revogados (0~omissões em 103~citações) --- embora revisão cega independente por juristas continue recomendada.
+A Tabela~\ref{tab:sintese_geral} consolida os \textbf{113~registros} exportados em \texttt{data/all\_findings.csv} (observando-se que um mesmo dispositivo pode originar mais de um registro). A inspeção manual integral confirmou todos os achados de remissão da CF/88 (4/4), do Código Civil (4/4 internas + 3/3 intertemporais), do Código Penal (1/1) e da CLT (16/16, destacando-se que 2~deles são erros tipográficos de digitalização em remissões e que no art.~131 o art.~130-A foi inserido e depois revogado). Para estimar eventuais omissões (\textit{recall}), realizou-se uma \textbf{amostragem aleatória estratificada} ampliada (\texttt{seed=2026}, $n=300$~dispositivos vigentes, 75 por diploma entre CF/88, CC, CP e CLT, contendo 103~citações numéricas), na qual o verificador sinalizou 4~ocorrências esperadas (\texttt{cc2002:art.1560:inc.III}, \texttt{clt1943:art.729:par.1}, \texttt{clt1943:art.894} e \texttt{clt1943:art.647}) e não apresentou falsos negativos em citações a artigos revogados (0/103 citações, limite superior do intervalo de confiança de 95\% pela regra de três $\approx 2{,}9\%$) --- embora revisão cega independente por juristas continue recomendada.
 
 \begin{table}[h!]
 \centering
@@ -238,7 +245,7 @@ Na Camada~B, traduziram-se regras numéricas e procedimentais selecionadas para 
 \begin{itemize}[noitemsep]
     \item \textbf{Processo Legislativo (arts.~44, 47, 60, 62 e~69 da CF/88):} demonstrou-se que o quórum de $3/5$ (308~deputados; 49~senadores) implica necessariamente o de maioria absoluta (257~deputados; 41~senadores), que por sua vez implica maioria simples; além da impossibilidade lógica de emenda constitucional durante intervenção federal, estado de defesa ou estado de sítio (art.~60, §~1º) e de medida provisória em matéria de lei complementar (art.~62, §~1º, III).
     \item \textbf{Competências e Transições no ADCT:} demonstrou-se que as parcelas do Novo Fundeb (art.~212-A, V: $10\% + 10{,}5\% + 2{,}5\%$) somam exatamente $23\%$ e coincidem com a meta do 6º~ano do art.~60 do ADCT; e que a retenção do IBS no art.~131, §~1º, do ADCT (EC nº~132/2023) permanece estritamente entre $2\%$ e $90\%$ de 2029 a~2077.
-    \item \textbf{Prazos Penais e Parâmetros Temporais (EC nº~141/2026):} formalizou-se a tabela integral de prescrição do \textbf{art.~109, I a VI, do Código Penal} (Lei nº~12.234/2010: 36 a 240~meses) e sua redução à metade pelo art.~115 (18 a 120~meses). Para a jornada semanal do art.~7º, XIII, da CF/88, modelou-se uma função temporal em três fases ($44\,\mathrm{h} \rightarrow 42\,\mathrm{h} \rightarrow 40\,\mathrm{h}$), provando-se que, \textit{condicionada à premissa de incidência direta do teto constitucional}, a referência a 48h do art.~413, I, da CLT excede o limite constitucional em todas as fases da transição.
+    \item \textbf{Prazos Penais e Parâmetros Temporais (EC nº~141/2026):} formalizou-se a tabela integral de prescrição do \textbf{art.~109, I a VI, do Código Penal} (redação atual consolidada pelas Leis nº~7.209/1984 e~12.234/2010: 36 a 240~meses) e sua redução à metade pelo art.~115 (18 a 120~meses, aplicável quando o criminoso era menor de 21~anos na data do fato ou maior de 70~anos na data da sentença). Para a jornada semanal do art.~7º, XIII, da CF/88, modelou-se uma função temporal em três fases ($44\,\mathrm{h} \rightarrow 42\,\mathrm{h} \rightarrow 40\,\mathrm{h}$), provando-se que, \textit{condicionada à premissa controversa de que o teto constitucional incide diretamente sobre o regime especial de prorrogação com compensação do menor}, a referência a 48h do art.~413, I, da CLT excede o limite constitucional em todas as fases da transição.
     \item \textbf{Teto Penal (art.~75 CP) e Sucessão Legítima (art.~1.832 CC):} verificou-se o teto unificado de 40~anos (480~meses) da Lei nº~13.964/2019 e a regra do art.~1.832 do Código Civil sobre a parcela em concorrência na herança legítima (metade indisponível do art.~1.846). Para $n \ge 4$ descendentes comuns, define-se a quota do cônjuge $c(n) = 1/4$ e a de cada descendente $d(n) = (3/4)/n$, de modo que $c(n) + n \cdot d(n) = 1/4 + 3/4 = 1$ (100\%) e $c(n) > 1/(n+1)$ para todo $n \ge 4$ ($n=3$ é o ponto de igualdade, com $c(3) = 1/4 = 25\%$; para $n=4$, $25\% > 20\%$; para $n=5$, $25\% > 16{,}67\%$).
 \end{itemize}
 
@@ -247,7 +254,7 @@ Na Camada~B, traduziram-se regras numéricas e procedimentais selecionadas para 
 Para testar a metodologia em domínios de alta densidade aritmética e normativa, aplicamos o mesmo \textit{pipeline} à \textbf{Reforma da Previdência (EC nº~103/2019 e Lei nº~8.213/1991)} e ao sistema \textbf{Tributário (CTN --- Lei nº~5.172/1966 e Reforma Tributária --- LC nº~214/2025)}:
 
 \begin{itemize}[noitemsep]
-    \item \textbf{Assimetria na Regra de Professores (EC nº~103/2019, arts.~15, 16, 20 e~26):} Para os professores do magistério básico (educação infantil, ensino fundamental e médio), a EC nº~103/2019 reduziu em 5~anos os requisitos de elegibilidade das principais regras de transição — exigindo 25~anos de contribuição (mulher) e 30~anos (homem), tanto na \textit{regra de pontos} (art.~15, §~3º, que soma idade e contribuição) quanto na \textit{idade mínima progressiva} (art.~16, §~2º). Contudo, ao definir a fórmula de cálculo do benefício no art.~26, §§~2º e~5º ($60\%$ da média aos 20~anos de contribuição para homens e 15~anos para mulheres, acrescidos de $2\%$ por ano excedente), o texto constitucional \textbf{não aplicou redução equivalente de 5~anos à base de cálculo para professores} (diferentemente do que fez para trabalhadores rurais e de mineração em subsolo). Provou-se formalmente em \textit{Lean~4} que, ao se aposentar no tempo mínimo de magistério (25M / 30H) pelos arts.~15 ou~16, tanto a professora quanto o professor recebem apenas \textbf{80\% da média} — uma assimetria normativa de 10~pontos percentuais abaixo do piso do segurado comum (90\% aos 30M / 35H) e de 20~pontos abaixo dos 100\% garantidos pelo \textit{Pedágio 100\%} (art.~20, §~1º, combinado com o art.~26, §~3º, I).
+    \item \textbf{Assimetria na Regra de Professores (EC nº~103/2019, arts.~15, 16, 20 e~26):} Dando continuidade ao regime constitucional diferenciado do magistério básico (educação infantil, ensino fundamental e médio; art.~201, §~8º, da CF/88), a EC nº~103/2019 fixou requisitos especiais de elegibilidade com 5~anos a menos que a regra geral de transição --- exigindo 25~anos de contribuição (mulher) e 30~anos (homem), tanto na \textit{regra de pontos} (art.~15, §~3º, que soma idade e contribuição) quanto na \textit{idade mínima progressiva} (art.~16, §~2º). Contudo, ao definir a fórmula de cálculo do benefício no art.~26, §§~2º e~5º ($60\%$ da média aos 20~anos de contribuição para homens e 15~anos para mulheres, acrescidos de $2\%$ por ano excedente), o texto constitucional \textbf{não aplicou redução equivalente de 5~anos à base de cálculo para professores} (diferentemente do que fez para trabalhadores rurais e de mineração em subsolo). Provou-se formalmente em \textit{Lean~4} que, ao se aposentar no tempo mínimo de magistério (25M / 30H) pelos arts.~15 ou~16, tanto a professora quanto o professor recebem apenas \textbf{80\% da média} — uma assimetria normativa de 10~pontos percentuais abaixo do piso do segurado comum (90\% aos 30M / 35H) e de 20~pontos abaixo dos 100\% garantidos pelo \textit{Pedágio 100\%} (art.~20, §~1º, combinado com o art.~26, §~3º, I).
     \item \textbf{Pedágios, dominância e descarte na EC nº~103/2019:} Na transição previdenciária, o \textit{Pedágio 50\%} (art.~17, restrito a quem estava a até 2~anos do tempo mínimo em 13/11/2019) exige cumprir metade a mais do tempo faltante, sem idade mínima, com incidência do fator previdenciário; já o \textit{Pedágio 100\%} (art.~20) exige cumprir um período adicional igual ao dobro do tempo que faltava naquela data, somado à idade mínima (reduzida para 52M / 55H no magistério básico), garantindo 100\% da média. Provou-se em \textit{Lean~4} que: (i)~em 2026, a regra de pontos (93~M / 103~H) exige idade estritamente superior à da idade progressiva no tempo mínimo (63a vs.\ 59,5a~M; 68a vs.\ 64,5a~H), e que qualquer homem com 65~anos (idade do art.~18) e menos de 38~anos de contribuição não atinge os 103~pontos; (ii)~o Pedágio 50\% libera o requisito temporal antes do Pedágio 100\% sempre que faltavam $f \ge 2$~meses; e (iii)~o descarte de contribuição abaixo da média (art.~26, §~6º) eleva estritamente a média final.
     \item \textbf{CTN, Lei nº~8.213/1991 e auditoria da LC nº~214/2025:} No CTN (231~artigos, 802~dispositivos), o próprio art.~97, II e~IV (Legalidade Tributária) ainda remete aos arts.~39 e~57 (revogados), e os arts.~74, 90 e~91 remetem aos arts.~52, 86 e~88 (revogados). Na Lei nº~8.213/1991 (178~artigos, 801~dispositivos), o art.~126, I, remete ao inexistente \texttt{art.126-A} e os arts.~66 e~133 mantêm valores em cruzeiros. Na LC nº~214/2025 (580~artigos, 4.510~dispositivos), a auditoria de 33~alertas referenciais revelou que quase todos decorrem dos artigos finais modificadores/revogadores de outras leis (arts.~515--543) e de duplas redações em controle de alterações com a LC nº~227/2026 (ex.: \texttt{art.57, §~4º}); em \textit{Lean~4}, provou-se a invariante de soma constante ($100\%$) na transição IBS $\times$ ICMS/ISS de 2029 a~2033.
     \item \textbf{Mapa de dominância em 2026 (EC nº~103/2019):} Varrendo uma grade de 532~perfis inteiros por sexo (idade $52$--$70 \times$ contribuição $15$--$42$~anos), observou-se que entre mulheres (322~elegíveis) 135~dependem exclusivamente da aposentadoria por idade (art.~18), 6~atingem apenas a idade progressiva sem pontos, 44~atingem apenas os pontos e 137~cumprem ambas; entre homens (178~elegíveis), 120~dependem apenas do art.~18, 6~atingem apenas a progressiva sem pontos (65~anos com 35--37~anos de contribuição), 10~apenas os pontos e 42~ambas (Figura~\ref{fig:dominancia_ec103}).

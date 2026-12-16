@@ -1,0 +1,536 @@
+[
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.9",
+    "detail": "ID duplicado na AST: ec103:art.1:par.9"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.13",
+    "detail": "ID duplicado na AST: ec103:art.1:par.13"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.14",
+    "detail": "ID duplicado na AST: ec103:art.1:par.14"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.15",
+    "detail": "ID duplicado na AST: ec103:art.1:par.15"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.22:inc.VIII",
+    "detail": "ID duplicado na AST: ec103:art.1:par.22:inc.VIII"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.4",
+    "detail": "ID duplicado na AST: ec103:art.1:par.4"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.3",
+    "detail": "ID duplicado na AST: ec103:art.1:par.3"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.2",
+    "detail": "ID duplicado na AST: ec103:art.1:par.2"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.1",
+    "detail": "ID duplicado na AST: ec103:art.1:par.1"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.9",
+    "detail": "ID duplicado na AST: ec103:art.1:par.9"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.13",
+    "detail": "ID duplicado na AST: ec103:art.1:par.13"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.14",
+    "detail": "ID duplicado na AST: ec103:art.1:par.14"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.1",
+    "detail": "ID duplicado na AST: ec103:art.1:par.1"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.1:inc.I",
+    "detail": "ID duplicado na AST: ec103:art.1:par.1:inc.I"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.7",
+    "detail": "ID duplicado na AST: ec103:art.1:par.7"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.9",
+    "detail": "ID duplicado na AST: ec103:art.1:par.9"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.12",
+    "detail": "ID duplicado na AST: ec103:art.1:par.12"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.13",
+    "detail": "ID duplicado na AST: ec103:art.1:par.13"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.14",
+    "detail": "ID duplicado na AST: ec103:art.1:par.14"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.15",
+    "detail": "ID duplicado na AST: ec103:art.1:par.15"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.4",
+    "detail": "ID duplicado na AST: ec103:art.1:par.4"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.5",
+    "detail": "ID duplicado na AST: ec103:art.1:par.5"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.6",
+    "detail": "ID duplicado na AST: ec103:art.1:par.6"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.1",
+    "detail": "ID duplicado na AST: ec103:art.1:par.1"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.5",
+    "detail": "ID duplicado na AST: ec103:art.1:par.5"
+  },
+  {
+    "category": "paragrafo_unico_com_outros",
+    "severity": "error",
+    "node_id": "ec103:art.1",
+    "detail": "Artigo possui 'Parágrafo único' junto com outros 50 parágrafos"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "ec103:art.1:par.13",
+    "detail": "Salto na numeração de parágrafos: de § 0 para § 13"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "ec103:art.1:par.19",
+    "detail": "Salto na numeração de parágrafos: de § 15 para § 19"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "ec103:art.1:inc.XXI",
+    "detail": "Salto na numeração de incisos: de 0 para XXI (21)"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "ec103:art.1:par.15:inc.V",
+    "detail": "Salto na numeração de incisos: de 0 para V (5)"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "ec103:art.1:par.1:inc.III",
+    "detail": "Salto na numeração de incisos: de 1 para III (3)"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "ec103:art.1:par.4:inc.III",
+    "detail": "Salto na numeração de incisos: de 0 para III (3)"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "ec103:art.1:par.2:inc.III",
+    "detail": "Salto na numeração de incisos: de 0 para III (3)"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "ec103:art.1:par.1-C:inc.XII",
+    "detail": "Salto na numeração de incisos: de 0 para XII (12)"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "ec103:art.1:par.unico:inc.VI",
+    "detail": "Salto na numeração de incisos: de 0 para VI (6)"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "ec103:art.2:par.4",
+    "detail": "Salto na numeração de parágrafos: de § 0 para § 4"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "ec103:art.21:par.3",
+    "detail": "Salto na numeração de parágrafos: de § 1 para § 3"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.15",
+    "target_id": "ec103:art.40",
+    "snippet": "do disposto nos §§ 14 a 16 do art. 40 ou que não seja prevista em lei que extinga regime próprio de previdência social.\" (NR)",
+    "detail": "Referência a artigo inexistente: ec103:art.40"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.15",
+    "target_id": "ec103:art.40:par.14",
+    "snippet": "nte do disposto nos §§ 14 a 16 do art. 40 ou que não seja prevista em lei que extinga regime próprio de previdência social.\" (NR)",
+    "detail": "Referência plural a parágrafo inexistente: ec103:art.40:par.14"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.15",
+    "target_id": "ec103:art.40:par.15",
+    "snippet": "nte do disposto nos §§ 14 a 16 do art. 40 ou que não seja prevista em lei que extinga regime próprio de previdência social.\" (NR)",
+    "detail": "Referência plural a parágrafo inexistente: ec103:art.40:par.15"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.15",
+    "target_id": "ec103:art.40:par.16",
+    "snippet": "nte do disposto nos §§ 14 a 16 do art. 40 ou que não seja prevista em lei que extinga regime próprio de previdência social.\" (NR)",
+    "detail": "Referência plural a parágrafo inexistente: ec103:art.40:par.16"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.2",
+    "target_id": "ec103:art.201:par.2",
+    "snippet": "o a que se refere o § 2º do art. 201 ou superiores ao limite máximo estabelecido para o Regime Geral de Previdência Social, observado o disposto nos §§ 14 a 16.",
+    "detail": "Referência a parágrafo inexistente: ec103:art.201:par.2"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.2",
+    "target_id": "ec103:art.201",
+    "snippet": "imo a que se refere o § 2º do art. 201 ou superiores ao limite máximo estabelecido para o Regime Geral de Previdência Social, observado o disposto nos §§ 14 a 16.",
+    "detail": "Referência a artigo inexistente: ec103:art.201"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.4-B",
+    "target_id": "ec103:art.51",
+    "snippet": "ratam o inciso IV do caput do art. 51, o inciso XIII do caput do art. 52 e os incisos I a IV do caput do art. 144.",
+    "detail": "Referência a artigo inexistente: ec103:art.51"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.4-B",
+    "target_id": "ec103:art.52",
+    "snippet": "51, o inciso XIII do caput do art. 52 e os incisos I a IV do caput do art. 144.",
+    "detail": "Referência a artigo inexistente: ec103:art.52"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.4-B",
+    "target_id": "ec103:art.144",
+    "snippet": "os incisos I a IV do caput do art. 144.",
+    "detail": "Referência a artigo inexistente: ec103:art.144"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.7",
+    "target_id": "ec103:art.201:par.2",
+    "snippet": "rvado o disposto no § 2º do art. 201, quando se tratar da única fonte de renda formal auferida pelo dependente, o benefício de pensão por morte será concedido nos termos de lei do respectivo ente federativo, a qual t",
+    "detail": "Referência a parágrafo inexistente: ec103:art.201:par.2"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.7",
+    "target_id": "ec103:art.201",
+    "snippet": "servado o disposto no § 2º do art. 201, quando se tratar da única fonte de renda formal auferida pelo dependente, o benefício de pensão por morte será concedido nos termos de lei do respectivo ente federativo, a qual t",
+    "detail": "Referência a artigo inexistente: ec103:art.201"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.9",
+    "target_id": "ec103:art.201",
+    "snippet": "disposto nos §§ 9º e 9º-A do art. 201, e o tempo de serviço correspondente será contado para fins de disponibilidade.",
+    "detail": "Referência a artigo inexistente: ec103:art.201"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.9",
+    "target_id": "ec103:art.201:par.9",
+    "snippet": "vado o disposto nos §§ 9º e 9º-A do art. 201, e o tempo de serviço correspondente será contado para fins de disponibilidade.",
+    "detail": "Referência plural a parágrafo inexistente: ec103:art.201:par.9"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.9",
+    "target_id": "ec103:art.201:par.9-A",
+    "snippet": "vado o disposto nos §§ 9º e 9º-A do art. 201, e o tempo de serviço correspondente será contado para fins de disponibilidade.",
+    "detail": "Referência plural a parágrafo inexistente: ec103:art.201:par.9-A"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.15",
+    "target_id": "ec103:art.202",
+    "snippet": "nida, observará o disposto no art. 202 e será efetivado por intermédio de entidade fechada de previdência complementar ou de entidade aberta de previdência complementar.",
+    "detail": "Referência a artigo inexistente: ec103:art.202"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.22:inc.V",
+    "target_id": "ec103:art.249",
+    "snippet": "previdenciária de que trata o art. 249 e para vinculação a ele dos recursos provenientes de contribuições e dos bens, direitos e ativos de qualquer natureza;",
+    "detail": "Referência a artigo inexistente: ec103:art.249"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.1-C:inc.XII",
+    "target_id": "ec103:art.40:par.22",
+    "snippet": "ntar de que trata o § 22 do art. 40, a utilização de recursos de regime próprio de previdência social, incluídos os valores integrantes dos fundos previstos no art. 249, para a realização de despesas distintas do pa",
+    "detail": "Referência a parágrafo inexistente: ec103:art.40:par.22"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.1-C:inc.XII",
+    "target_id": "ec103:art.40",
+    "snippet": "mentar de que trata o § 22 do art. 40, a utilização de recursos de regime próprio de previdência social, incluídos os valores integrantes dos fundos previstos no art. 249, para a realização de despesas distintas do pa",
+    "detail": "Referência a artigo inexistente: ec103:art.40"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.1-C:inc.XII",
+    "target_id": "ec103:art.249",
+    "snippet": "antes dos fundos previstos no art. 249, para a realização de despesas distintas do pagamento dos benefícios previdenciários do respectivo fundo vinculado àquele regime e das despesas necessárias à sua organização e ao",
+    "detail": "Referência a artigo inexistente: ec103:art.249"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.9-A",
+    "target_id": "ec103:art.42",
+    "snippet": "s atividades de que tratam os arts. 42, 142 e 143 e o tempo de contribuição ao Regime Geral de Previdência Social ou a regime próprio de pr",
+    "detail": "Referência plural/intervalo a artigo inexistente: ec103:art.42"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.9-A",
+    "target_id": "ec103:art.142",
+    "snippet": "s atividades de que tratam os arts. 42, 142 e 143 e o tempo de contribuição ao Regime Geral de Previdência Social ou a regime próprio de pr",
+    "detail": "Referência plural/intervalo a artigo inexistente: ec103:art.142"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.9-A",
+    "target_id": "ec103:art.143",
+    "snippet": "s atividades de que tratam os arts. 42, 142 e 143 e o tempo de contribuição ao Regime Geral de Previdência Social ou a regime próprio de pr",
+    "detail": "Referência plural/intervalo a artigo inexistente: ec103:art.143"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.16",
+    "target_id": "ec103:art.40:par.1",
+    "snippet": "rata o inciso II do § 1º do art. 40, na forma estabelecida em lei.\" (NR)",
+    "detail": "Referência a parágrafo inexistente: ec103:art.40:par.1"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.16",
+    "target_id": "ec103:art.40",
+    "snippet": "trata o inciso II do § 1º do art. 40, na forma estabelecida em lei.\" (NR)",
+    "detail": "Referência a artigo inexistente: ec103:art.40"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.5",
+    "target_id": "ec103:art.166:par.1",
+    "snippet": "ente de que trata o § 1º do art. 166.\" (NR)",
+    "detail": "Referência a parágrafo inexistente: ec103:art.166:par.1"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "ec103:art.1:par.5",
+    "target_id": "ec103:art.166",
+    "snippet": "anente de que trata o § 1º do art. 166.\" (NR)",
+    "detail": "Referência a artigo inexistente: ec103:art.166"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "ec103:art.10:par.2:inc.I",
+    "target_id": "ec103:art.51",
+    "snippet": "ferem o inciso IV do caput do art. 51, o inciso XIII do caput do art. 52 e os incisos I a III do caput do art. 144 da Constituição Federal e o ocupante de cargo de agente federal penitenciário ou socioeducativo, aos 5",
+    "detail": "Referência a artigo inexistente: ec103:art.51"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "ec103:art.10:par.2:inc.I",
+    "target_id": "ec103:art.52",
+    "snippet": "51, o inciso XIII do caput do art. 52 e os incisos I a III do caput do art. 144 da Constituição Federal e o ocupante de cargo de agente federal penitenciário ou socioeducativo, aos 55 (cinquenta e cinco) anos de idade",
+    "detail": "Referência a artigo inexistente: ec103:art.52"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "ec103:art.10:par.6",
+    "target_id": "ec103:art.51",
+    "snippet": "ferem o inciso IV do caput do art. 51, o inciso XIII do caput do art. 52 e os incisos I a III do caput do art. 144 da Constituição Federal e dos ocupantes dos cargos de agente federal penitenciário ou socioeducativo d",
+    "detail": "Referência a artigo inexistente: ec103:art.51"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "ec103:art.10:par.6",
+    "target_id": "ec103:art.52",
+    "snippet": "51, o inciso XIII do caput do art. 52 e os incisos I a III do caput do art. 144 da Constituição Federal e dos ocupantes dos cargos de agente federal penitenciário ou socioeducativo decorrente de agressão sofrida no ex",
+    "detail": "Referência a artigo inexistente: ec103:art.52"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "ec103:art.22",
+    "target_id": "ec103:art.40:par.4-A",
+    "snippet": "ue lei discipline o § 4º-A do art. 40 e o inciso I do § 1º do art. 201 da Constituição Federal, a aposentadoria da pessoa com deficiência segurada do Regime Geral de Previdência Social ou do servidor público federal c",
+    "detail": "Referência a parágrafo inexistente: ec103:art.40:par.4-A"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "ec103:art.22",
+    "target_id": "ec103:art.40",
+    "snippet": "ue lei discipline o § 4º-A do art. 40 e o inciso I do § 1º do art. 201 da Constituição Federal, a aposentadoria da pessoa com deficiência segurada do Regime Geral de Previdência Social ou do servidor público federal c",
+    "detail": "Referência a artigo inexistente: ec103:art.40"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "ec103:art.24:par.5",
+    "target_id": "ec103:art.40:par.6",
+    "snippet": "teradas na forma do § 6º do art. 40 e do § 15 do art. 201 da Constituição Federal.",
+    "detail": "Referência a parágrafo inexistente: ec103:art.40:par.6"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "ec103:art.24:par.5",
+    "target_id": "ec103:art.40",
+    "snippet": "alteradas na forma do § 6º do art. 40 e do § 15 do art. 201 da Constituição Federal.",
+    "detail": "Referência a artigo inexistente: ec103:art.40"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "ec103:art.26:par.2:inc.IV",
+    "target_id": "ec103:art.21:par.2",
+    "snippet": "2º do art. 19 e do § 2º do art. 21, ressalvado o disposto no § 5º deste artigo.",
+    "detail": "Referência a parágrafo inexistente: ec103:art.21:par.2"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "ec103:art.35:inc.I:ali.a",
+    "target_id": "ec103:art.40:par.21",
+    "snippet": "a) o § 21 do art. 40; (Vigência)",
+    "detail": "Referência a parágrafo inexistente: ec103:art.40:par.21"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "ec103:art.35:inc.I:ali.a",
+    "target_id": "ec103:art.40",
+    "snippet": "a) o § 21 do art. 40; (Vigência)",
+    "detail": "Referência a artigo inexistente: ec103:art.40"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "ec103:art.35:inc.I:ali.b",
+    "target_id": "ec103:art.195:par.13",
+    "snippet": "b) o § 13 do art. 195;",
+    "detail": "Referência a parágrafo inexistente: ec103:art.195:par.13"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "ec103:art.35:inc.I:ali.b",
+    "target_id": "ec103:art.195",
+    "snippet": "b) o § 13 do art. 195;",
+    "detail": "Referência a artigo inexistente: ec103:art.195"
+  }
+]

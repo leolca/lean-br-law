@@ -1,0 +1,371 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    urlcolor=blue!60!black,
+    citecolor=blue!60!black
+}
+
+\lstset{
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    frame=single,
+    backgroundcolor=\color{gray!8},
+    keywordstyle=\color{blue!70!black},
+    commentstyle=\color{green!50!black}
+}
+
+\title{\textbf{Análise Formal e \textit{Linting} Estrutural da Legislação Federal Brasileira:\\
+Metodologia, Desafios de \textit{Parsing} e Estudo de Caso}}
+\author{Antonio Evangelista de Freitas \and João Pedro Hallack Sansão \and Leonardo Carneiro Araujo \and Michel Carlo Rodrigues Leles}
+\date{Dezembro de 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Inspirado por iniciativas recentes de formalização de textos legislativos em assistentes de prova, este trabalho investiga a viabilidade técnica da aplicação de análise estática e verificação formal à legislação federal brasileira. Propõe-se uma arquitetura em duas camadas: (A) um \textit{linter} legislativo determinístico, baseado em uma Árvore Sintática Abstrata (AST), para identificar anomalias estruturais, referências normativas quebradas e ocorrências de obsolescência textual; e (B) uma camada de verificação formal em Lean~4, destinada à demonstração de propriedades quantitativas, temporais e estruturais condicionadas às premissas codificadas. Como estudo de caso, o \textit{pipeline} foi aplicado aos textos compilados do Portal da Legislação (coleta em 09/12/2026) da Constituição Federal de 1988 e do ADCT, do Código Civil, do Código Penal e da Consolidação das Leis do Trabalho, totalizando 3.951~artigos e 11.584~dispositivos extraídos. Foram registrados 28~achados relativos a remissões, 25~anomalias estruturais e 60~ocorrências de obsolescência, além de possíveis incompatibilidades entre disposições da CLT e parâmetros constitucionais (inclusive frente à EC nº~141/2026), cuja classificação jurídica requer avaliação contextual. Os resultados demonstram a viabilidade da abordagem híbrida, embora a medição estatística de falsos negativos, a validação cega por juristas e o tratamento sistemático da evolução temporal das normas permaneçam como desafios centrais.
+
+\vspace{4pt}
+\noindent\textbf{Palavras-chave:} verificação formal; Lean~4; \textit{linting} legislativo; legislação brasileira; LC nº~95/1998; análise sintática; remissões normativas; Akoma Ntoso.
+\end{abstract}
+
+\section{Introdução e Trabalhos Relacionados}
+
+Em dezembro de 2026, a empresa Lexifina publicou o projeto \textit{lean-us-law} (\url{https://lexifina.com/blog/logical-errors-in-us-law}, acesso em 09/12/2026), traduzindo a Constituição dos Estados Unidos, o \textit{U.S. Code} e o \textit{Code of Federal Regulations} (cerca de 302.443~seções) para o assistente de provas \textbf{Lean~4}. A recepção técnica ao projeto também destacou controvérsias sobre os limites de mapear linguagem jurídica aberta diretamente para lógica matemática estrita, dado o papel deliberado da indeterminação semântica no Direito.
+
+A transposição dessa abordagem para o Brasil dialoga com iniciativas de informática jurídica e apresenta características próprias:
+\begin{itemize}[noitemsep]
+    \item \textbf{Técnica legislativa padronizada (LC nº~95/1998, arts.~10 a~12):} A estrutura federal segue hierarquia rígida (\textit{Artigo $\rightarrow$ Parágrafo $\rightarrow$ Inciso $\rightarrow$ Alínea $\rightarrow$ Item}), favorecendo a modelagem em AST.
+    \item \textbf{Padrões abertos e regime dos textos oficiais:} O portal \textbf{LexML Brasil} define identificadores persistentes (\textit{URN Lex}) e esquemas XML inspirados no padrão internacional \textbf{Akoma Ntoso} (OASIS v1.0). Os textos oficiais de leis, decretos e atos normativos não são objeto de proteção autoral exclusiva, nos termos do art.~8º, IV, da Lei nº~9.610/1998.
+    \item \textbf{Catala vs.\ Lean~4:} Em contraste com a linguagem \textbf{Catala} (Merigoux et al., ICFP~2021), desenhada para regras de cálculo tributário e previdenciário via lógica de prioridades (\textit{default logic}), adotamos \textbf{Lean~4} (v4.36.0) na Camada~B para demonstrar propriedades globais de quórum, competências, transições temporais e limites normativos.
+\end{itemize}
+
+\section{Arquitetura Metodológica em Duas Camadas}
+
+Para evitar a confusão entre defeitos mecânicos do texto, interpretações jurídicas e demonstrações matemáticas, adotamos uma separação estrita em três níveis conceituais: (1)~\textbf{anomalias textuais e estruturais} identificáveis mecanicamente; (2)~\textbf{inconsistências jurídicas}, dependentes de interpretação sistemática, temporal e jurisprudencial; e (3)~\textbf{propriedades formalmente demonstradas} em Lean~4 sob premissas explicitadas.
+
+\begin{enumerate}[noitemsep]
+    \item \textbf{Camada A --- \textit{Linter} Legislativo Determinístico:} Opera sobre uma AST canônica extraída do texto compilado, verificando integridade de numeração, duplicidade de identificadores, remissões quebradas ou a dispositivos revogados e ocorrências de obsolescência.
+    \item \textbf{Camada B --- Verificação Formal Seletiva (Lean~4):} Formaliza domínios estruturais e quantitativos selecionados (quóruns constitucionais, competências, cronogramas de transição, prescrição penal e sucessões), provando propriedades condicionadas às premissas adotadas.
+\end{enumerate}
+
+\subsection{Convenção de Identificadores e Estados Normativos}
+
+Cada dispositivo é indexado no formato \texttt{<diploma>:<art>[:<par|inc|ali|item>:<n>]} (Tabela~\ref{tab:identificadores}). No protótipo atual, dispositivos marcados visualmente como tachados (\texttt{<strike>}, \texttt{<s>}, \texttt{<del>} ou \texttt{line-through} em $\ge 90\%$ do bloco) ou iniciados por \texttt{(Revogado...)}, \texttt{(Revogada...)} ou \texttt{(VETADO)} são agrupados na flag booleana \texttt{revoked} da AST. Como aprimoramento metodológico, reconhecemos que vetos (dispositivos que nunca integraram a norma promulgada), revogações e suspensões de eficácia são juridicamente distintos, recomendando-se a adoção futura de um tipo enumerado \texttt{NormativeStatus} (\textit{vigente}, \textit{revogado}, \textit{vetado}, \textit{inexistente}, \textit{eficácia suspensa/exaurida}).
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\caption{Convenção de identificadores canônicos na AST.}
+\label{tab:identificadores}
+\begin{tabular}{lll}
+\toprule
+\textbf{Nível / Prefixo} & \textbf{Exemplo} & \textbf{Referência Normativa} \\
+\midrule
+\texttt{cf} / \texttt{adct} & \texttt{cf:art.7:inc.XIII} & Art.~7º, XIII, da CF/88 \\
+\texttt{cc2002} & \texttt{cc2002:art.1358-L:par.2} & Art.~1.358-L, §~2º, do Código Civil \\
+\texttt{cp1940} & \texttt{cp1940:art.147-A:par.1:inc.II} & Art.~147-A, §~1º, II, do Código Penal \\
+\texttt{clt1943} & \texttt{clt1943:art.413:par.unico} & Art.~413, parágrafo único, da CLT \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Implementação do \textit{Parser}, Armadilhas e Fontes}
+
+\subsection{Arquitetura do \textit{Parser} e Tratamento do HTML do Planalto}
+O \textit{parser} (\texttt{src/parser.py}) utiliza Python~3.14.8, \texttt{BeautifulSoup4} e \texttt{lxml}. Após decodificação em \texttt{cp1252}, remove tags espúrias de fechamento prematuro (\texttt{</body></html>}) antes de segmentar blocos lógicos:
+
+\begin{lstlisting}[language=Python,caption={Esquema da extração de blocos lógicos e construção da AST.}]
+cleaned = re.sub(r"</?(?:html|body)\b[^>]*>", "", raw_cp1252, flags=I)
+blocks  = extract_blocks(BeautifulSoup(cleaned, "lxml")) # trata <p>, <div>, <br>, <font>
+for text, strike in blocks:
+    if match_artigo(text): push_artigo(...) # case-sensitive: exige "Art."
+    elif match_paragrafo(text): attach_to(cur_art)
+    elif match_inciso(text): attach_to(cur_par or cur_art)
+    elif match_alinea(text): attach_to(cur_inc or cur_par or cur_art)
+\end{lstlisting}
+
+Seis armadilhas empíricas do HTML oficial do Planalto foram tratadas: (i)~tags \texttt{</body></html>} espúrias logo após o preâmbulo em \texttt{l10406compilada.htm} (CC); (ii)~nós de texto soltos em \texttt{<font>} fora de \texttt{<p>} na CF/88 (arts.~57, 62, 126, 222 e inciso~LXXVIII do art.~5º); (iii)~duplas assinaturas de encerramento na CF/88 (pós-art.~250 e pós-ADCT) e decreto promulgador na CLT; (iv)~quebras \texttt{<br>} antes de \textit{``art.''} em minúsculas e incisos sem travessão separador (ex.: \textit{``IV as ilhas...''} no art.~20 e \textit{``II processar...''} no art.~52 da CF); (v)~omissão histórica da letra \textit{k} nas alíneas do art.~102, I, da CF (mantida como exceção de regressão); e (vi)~filtragem de notas editoriais entre parênteses apenas durante a inferência de escopo.
+
+\subsection{Versionamento das Fontes (Coleta em 09/12/2026)}
+Todos os \textit{snapshots} foram coletados do Portal da Legislação do Planalto em \textbf{09/12/2026} (incorporando inclusive emendas e leis de 2026 já consolidadas, como a EC nº~141/2026 na CF/88). A Tabela~\ref{tab:fontes_perf} registra os hashes SHA-256 integrais e os volumes extraídos; o processamento completo durou $1{,}084~\mathrm{s}$ ($0{,}595~\mathrm{s}$ de \textit{parsing} e $0{,}489~\mathrm{s}$ de \textit{linting}).
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\caption{Fontes primárias do Planalto (09/12/2026), hashes SHA-256 integrais e métricas da AST.}
+\label{tab:fontes_perf}
+\begin{tabular}{lp{6.8cm}rrr}
+\toprule
+\textbf{Diploma} & \textbf{Hash SHA-256 Integral} & \textbf{Artigos} & \textbf{Dispos.} & \textbf{Revog./Vet.\textsuperscript{a}} \\
+\midrule
+CF/88 + ADCT & \texttt{\tiny a6546043701a40eab2fd5b8c4e235ef1b16580ad8885d13373a531aa1b3a152e} & 428 & 3.436 & 54 (10 arts.) \\
+Código Civil & \texttt{\tiny 66277e7e7c1b11cb66729cf31b4deadb6b0dea3de7116cd9d1c94e4db830fd5e} & 2.082 & 3.856 & 92 (66 arts.) \\
+Código Penal & \texttt{\tiny a4090e0874e15926c7f56c79e61c2ff1ca38c183bce91de6fd98e4a3431edb26} & 432 & 1.365 & 58 (30 arts.) \\
+CLT          & \texttt{\tiny 3af2edf4dbb182c4e6d2a3815171630a542f99f56c3534a011ea94319e4742c1} & 1.009 & 2.927 & 267 (176 arts.) \\
+\midrule
+\textbf{Total} & --- & \textbf{3.951} & \textbf{11.584} & \textbf{471 (282 arts.)} \\
+\bottomrule
+\end{tabular}
+\vspace{3pt}
+
+{\footnotesize \textsuperscript{a}Total de dispositivos com marcação de revogação ou veto na AST (artigos entre parênteses). Na CF/88: 428 artigos (278 CF, 150 ADCT), 1.090 parágrafos, 1.543 incisos e 375 alíneas.}
+\end{table}
+
+\section{Resultados na Camada A e Discussão Jurídica}
+
+\subsection{Achados na CF/88 + ADCT e Margem Interpretativa}
+Na CF/88 e no ADCT, o \textit{linter} detectou 4~achados referenciais concretos (Tabela~\ref{tab:findings_cf}). Conforme a doutrina hermenêutica (Ferraz Jr., 2018; Maximiliano, 2017), uma remissão a dispositivo revogado ou suprimido \textbf{não anula automaticamente} a norma citante: se a remissão for \textbf{estática (material)}, incorpora o conteúdo original; se \textbf{dinâmica (formal)}, abre disputa sobre perda de objeto ou substituição pelo novo regime. Especialmente no caso do art.~107 do ADCT, a revogação pela EC nº~126/2022 teve eficácia condicionada à sanção da LC nº~200/2023 (art.~9º), exigindo análise temporal sensível à data de vigência.
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\caption{Achados referenciais validados na CF/88 e no ADCT.}
+\label{tab:findings_cf}
+\begin{tabular}{p{3.4cm}p{2.7cm}p{4.3cm}p{3.8cm}}
+\toprule
+\textbf{Origem} & \textbf{Alvo Citado} & \textbf{Diagnóstico} & \textbf{Fonte da Alteração} \\
+\midrule
+\texttt{adct:art.10:par.3} & \texttt{cf:art.233} & Remissão a artigo revogado & EC nº~28/2000 \\
+\addlinespace
+\texttt{adct:art.71} & \texttt{adct:art.60:par.3} & Remissão a §~3º inexistente (atual só tem §§~1º e~2º) & ECs~14/96, 53/06 e~108/2020 \\
+\addlinespace
+\texttt{adct:art.107-A:par.6} & \texttt{adct:art.107} & Remissão a artigo revogado (eficácia condicionada) & EC nº~126/2022 (art.~9º) + LC~200/2023 \\
+\addlinespace
+\texttt{adct:art.120:par.unico: inc.I:ali.b} & \texttt{adct:art.107} & Remissão a inciso de artigo revogado & EC nº~126/2022 (art.~9º) + LC~200/2023 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Achados no Código Civil, Código Penal e CLT}
+\label{sec:aprofundadas}
+
+\begin{itemize}[noitemsep]
+    \item \textbf{Código Civil (7 remissões):} 4~remissões internas a dispositivos vetados/revogados (\texttt{art.1358-L:par.2} $\rightarrow$ \texttt{art.1358-J:par.5} vetado; \texttt{art.1559} e \texttt{art.1560:inc.III} $\rightarrow$ \texttt{art.1557:inc.IV}; \texttt{art.1781} $\rightarrow$ \texttt{art.1772}, revogados pela Lei nº~13.146/2015) e 3~citações intertemporais legítimas ao CC/1916 (arts.~2.038 a~2.040).
+    \item \textbf{Código Penal (1 remissão, 2 estruturais, 1 obsolescência):} O art.~147-A, §~1º, II (Lei nº~14.132/2021) remete ao §~2º-A do art.~121 (Lei nº~13.104/2015), suprimido/relocalizado para o art.~121-A pela Lei nº~14.994/2024. As 2~anomalias estruturais ocorrem no art.~216-A (\textit{Parágrafo único (VETADO)} com \textit{§~2º} sem \textit{§~1º}); há 1~menção a \textit{``cruzeiro''} no art.~11.
+    \item \textbf{CLT (16 remissões, 23 estruturais, 59 obsolescências):} 10~remissões internas a artigos revogados (4~relativas \textit{``artigo anterior''} nos arts.~131, 311, 388 e~570; 2~diretas nos arts.~416 e~553; e~4~no art.~413, parágrafo único $\rightarrow$ arts.~375, 376, 378 e~384), 4~citações externas ao CPC/1973 (arts.~836, 896-B e~896-C, §§~8º e~14) e 2~erros de OCR no HTML (\texttt{inciso lIl} no art.~133, §~3º e \texttt{inciso lI} no art.~488, parágrafo único). As 23~anomalias estruturais dividem-se em 19~irregularidades aparentes de técnica legislativa (9~\textit{Parágrafo único} com numerados; 10~saltos) e 4~defeitos de representação HTML (IDs duplicados nos arts.~73 §~4º, 187, 196 e~570). As 59~obsolescências somam 20~moedas/indexadores extintos e 39~órgãos transformados (ex.: \textit{Junta de Conciliação e Julgamento}), totalizando 60~casos com o registro do CP.
+\end{itemize}
+
+\subsection{Análise Matizada de Possíveis Incompatibilidades CLT $\times$ CF/88 (EC nº~141/2026)}
+O cruzamento com o art.~7º da CF/88 (já considerando a \textbf{Emenda Constitucional nº~141, de 16/10/2026}, que alterou o inciso~XIII para \textbf{40~horas semanais} com transição escalonada: 42h após dois meses da publicação e 40h um ano depois) identificou seis dispositivos da CLT cujo texto literal exige avaliação jurídica diferenciada:
+\begin{itemize}[noitemsep]
+    \item \textbf{Incompatibilidade direta de piso/teto:} \texttt{clt1943:art.487:inc.I} (aviso prévio de 8~dias vs.\ mínimo de 30~dias, art.~7º, XXI) e \texttt{clt1943:art.234:par.unico} (adicional de 25\% vs.\ mínimo de 50\%, art.~7º, XVI).
+    \item \textbf{Incompatibilidade com ressalvas de regime especial:} \texttt{clt1943:art.61:par.2} (adicional de 25\% em força maior/serviço inadiável) e \texttt{clt1943:art.413:inc.I} (prorrogação/compensação da jornada do menor até 48h semanais, exigindo análise conjunta da compensação e da transição 44h $\rightarrow$ 42h $\rightarrow$ 40h da EC nº~141/2026).
+    \item \textbf{Persistência condicionada à jurisprudência e à negociação coletiva:} \texttt{clt1943:art.192} (vinculação ao salário mínimo vedada pelo art.~7º, IV, mas com proibição de substituição judicial pela \textbf{Súmula Vinculante nº~4 do STF}) e \texttt{clt1943:art.503} (redução unilateral de até 25\%, incompatível com a irredutibilidade do art.~7º, VI, salvo negociação coletiva).
+\end{itemize}
+
+\subsection{Síntese Geral, Avaliação por Subconjunto e Grafo de Remissões}
+
+A Tabela~\ref{tab:sintese_geral} consolida os \textbf{113~registros} exportados em \texttt{data/all\_findings.csv} (ressaltando-se que um mesmo dispositivo pode gerar mais de um registro, como o art.~216-A do CP ou o art.~413, parágrafo único, da CLT). A Tabela~\ref{tab:validacao} qualifica a validação: a inspeção manual integral confirmou todos os achados de remissão reportados na CF/88 (4/4), no Código Civil (4/4 internos + 3/3 intertemporais) e no Código Penal (1/1), mas a CLT não foi auditada integralmente e ainda não há medição estatística de falsos negativos (\textit{recall}).
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Síntese dos achados reportados nos 4~diplomas centrais (113~registros em \texttt{data/all\_findings.csv}; eixo Previdenciário/Tributário na Seção~5).}
+\label{tab:sintese_geral}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Diploma} & \textbf{Remissões} & \textbf{Estruturais (Leg./HTML)} & \textbf{Obsolescência (Moeda/Órgão)} & \textbf{Total Registros} \\
+\midrule
+CF/88 + ADCT &  4 &  0 (0 / 0)  &  0 (0 / 0)  &  4 \\
+Código Civil &  7 &  0 (0 / 0)  &  0 (0 / 0)  &  7 \\
+Código Penal &  1 &  2 (2 / 0)  &  1 (1 / 0)  &  4 \\
+CLT          & 16 & 23 (19 / 4) & 59 (20 / 39) & 98 \\
+\midrule
+\textbf{Total} & \textbf{28} & \textbf{25 (21 / 4)} & \textbf{60 (21 / 39)} & \textbf{113} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\caption{Estado da validação experimental por subconjunto.}
+\label{tab:validacao}
+\begin{tabular}{ll}
+\toprule
+\textbf{Subconjunto / Métrica} & \textbf{Situação Atual} \\
+\midrule
+Remissões internas na CF/88 + ADCT & 4/4 achados confirmados manualmente \\
+Remissões internas e intertemporais no CC & 4/4 internas + 3/3 intertemporais confirmadas \\
+Remissões internas no Código Penal & 1/1 achado confirmado manualmente \\
+Remissões da CLT (16 registros) & 16/16 confirmadas (nuance histórica no art.~131) \\
+Amostra estratificada de \textit{recall} ($n=100$, \texttt{seed=2026}) & 25/diploma (36 citações): 0 falsos negativos em arts.\ revogados \\
+Concordância entre especialistas (\textit{kappa}) & Não medida nesta etapa \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+O grafo de citações internas (\texttt{src/graph\_analysis.py}, salvo em \texttt{data/graph\_summary.json}) mapeou 415~arestas únicas na CF/88, 213 no CC, 94 no CP e 187 na CLT, destacando os \textit{hubs} \texttt{cf:art.195} (24~citações) e \texttt{cf:art.156-A} (18~citações, Figura~\ref{fig:hub_156a}) e os ``ponteiros pendentes'' (Figura~\ref{fig:dangling_pointers}).
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[
+    node distance=0.45cm and 1.6cm,
+    every node/.style={font=\scriptsize\ttfamily, rounded corners=2pt, draw, minimum height=0.48cm, align=center},
+    vig/.style={fill=blue!8, draw=blue!55!black},
+    rev/.style={fill=red!10, draw=red!65!black, dashed},
+    inex/.style={fill=orange!12, draw=orange!70!black, dotted},
+    edgebad/.style={-{Stealth[length=2.2mm]}, thick, red!70!black}
+]
+\node[vig] (a10) {adct:art.10:par.3};
+\node[vig, below=0.28cm of a10] (a71) {adct:art.71};
+\node[vig, below=0.28cm of a71] (a107a) {adct:art.107-A:par.6};
+\node[vig, below=0.28cm of a107a] (a120) {adct:art.120:inc.I:b};
+
+\node[rev, right=1.6cm of a10] (cf233) {cf:art.233\\[-2pt]{\tiny(Revogado EC 28/00)}};
+\node[inex, right=1.6cm of a71] (a60p3) {adct:art.60:par.3\\[-2pt]{\tiny(Inexistente pós-EC 108/20)}};
+\node[rev, right=1.6cm of a107a, yshift=-0.35cm] (a107) {adct:art.107\\[-2pt]{\tiny(Revogado EC 126/22 + LC 200/23)}};
+
+\draw[edgebad] (a10) -- (cf233);
+\draw[edgebad] (a71) -- (a60p3);
+\draw[edgebad] (a107a.east) -- (a107.west);
+\draw[edgebad] (a120.east) -- (a107.west);
+
+\node[vig, below=0.75cm of a120] (clt413) {clt:art.413:par.unico};
+\node[rev, right=1.6cm of clt413, yshift=0.38cm] (clt375) {clt:art.375/376 (Rev.)};
+\node[rev, right=1.6cm of clt413, yshift=-0.22cm] (clt378) {clt:art.378/384 (Rev.)};
+
+\node[vig, below=0.58cm of clt413] (clt836) {clt:art.836 / 896-B / 896-C};
+\node[rev, right=1.6cm of clt836] (cpc73) {Lei 5.869/73 (CPC/73)\\[-2pt]{\tiny(Revogada Lei 13.105/15)}};
+
+\draw[edgebad] (clt413.east) -- (clt375.west);
+\draw[edgebad] (clt413.east) -- (clt378.west);
+\draw[edgebad] (clt836) -- (cpc73);
+\end{tikzpicture}
+\caption{Subgrafo de ``ponteiros pendentes'' (fonte: ASTs do Planalto, 09/12/2026). Azul: dispositivo vigente; vermelho tracejado: dispositivo/lei revogada; laranja pontilhado: dispositivo inexistente; setas indicam a direção da remissão.}
+\label{fig:dangling_pointers}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[
+    every node/.style={font=\scriptsize\ttfamily, rounded corners=2pt, draw, minimum height=0.4cm},
+    cfnode/.style={fill=blue!8, draw=blue!55!black},
+    adctnode/.style={fill=teal!8, draw=teal!55!black},
+    hub/.style={fill=orange!15!yellow!25, draw=orange!70!black, thick, font=\small\ttfamily\bfseries, minimum height=0.7cm, minimum width=2.4cm},
+    arr/.style={-{Stealth[length=2mm]}, gray!75!black}
+]
+\node[hub] (h) at (0,0) {cf:art.156-A (IBS)};
+\foreach \lbl [count=\i] in {cf:art.105, cf:art.146, cf:art.149-B, cf:art.149-C, cf:art.156-B, cf:art.158, cf:art.195, cf:art.198, cf:art.212-A} {
+    \pgfmathsetmacro{\y}{1.8 - (\i - 1)*0.45}
+    \node[cfnode] (cf\i) at (-4.3, \y) {\lbl};
+    \draw[arr] (cf\i.east) -- (h.west);
+}
+\foreach \lbl [count=\i] in {adct:art.92-B, adct:art.124, adct:art.125, adct:art.127, adct:art.130, adct:art.131, adct:art.132, adct:art.133, adct:art.134} {
+    \pgfmathsetmacro{\y}{1.8 - (\i - 1)*0.45}
+    \node[adctnode] (ad\i) at (4.3, \y) {\lbl};
+    \draw[arr] (ad\i.west) -- (h.east);
+}
+\end{tikzpicture}
+\caption{Estrela de entrada (\textit{in-degree} = 18) do \textit{hub} \texttt{cf:art.156-A}: 9~artigos da CF permanente à esquerda e 9~do ADCT à direita.}
+\label{fig:hub_156a}
+\end{figure}
+
+\section{Camada B: Verificação Formal em Lean~4}
+
+Implementamos o projeto \texttt{Cf88} em \textbf{Lean~4.36.0} (\texttt{lake build}, 29~jobs finais sem erros), estruturando premissas normativas codificadas e propriedades derivadas em seis módulos:
+\begin{itemize}[noitemsep]
+    \item \texttt{Cf88.ProcessoLegislativo} (14~jobs): hierarquia $3/5 \Rightarrow$ maioria absoluta $\Rightarrow$ maioria simples; impossibilidade de PEC em estado excepcional (art.~60, §~1º); vedação de MP em lei complementar (art.~62, §~1º, III); limiares de 257/308 (Câmara) e 41/49 (Senado).
+    \item \texttt{Cf88.Catalogo}, \texttt{Cf88.Competencias} e \texttt{Cf88.AdctTransicao} (23~jobs): catálogo automático de proveniência; competência privativa vs.\ local; soma de 23\% no Fundeb (art.~212-A, V + art.~60 ADCT) e retenção do IBS entre 2\% e 90\% de 2029 a~2077 (art.~131, §~1º, ADCT).
+    \item \texttt{Cf88.PrazosPenas} (26~jobs): tabela de prescrição do \textbf{art.~109, I a VI, do CP} (Lei nº~12.234/2010: 36 a 240~meses) e redução do art.~115 (18 a 120~meses); além de \textbf{provas formais de incompatibilidade entre parâmetros quantitativos codificados, condicionadas às premissas normativas adotadas}, incorporando a função temporal da \textbf{EC nº~141/2026}.
+    \item \texttt{Cf88.CivilPenal} (29~jobs): teto de 40~anos (480~meses) do art.~75 do CP e regra de concorrência sucessória do art.~1.832 do Código Civil.
+    \item \texttt{Cf88.PrevidenciaEC103} (32~jobs): formalização das regras de transição da EC nº~103/2019 (arts.~15, 16, 17, 18, 20 e~26), provando a assimetria normativa de 20~pontos percentuais para professores do magistério básico no mínimo contributivo (80\% nos arts.~15/16 vs.\ 100\% no Pedágio~100\% do art.~20, §~1º --- regra que exige cumprir o dobro do tempo faltante em 13/11/2019 mais idade mínima --- pois o art.~26 não reduz a base de cálculo para o magistério), a dominância da idade progressiva sobre pontos em 2026 e o aumento estrito da média pelo descarte de contribuições (art.~26, §~6º).
+    \item \texttt{Cf88.TributarioLC214} (35~jobs): formalização dos regimes de alíquota reduzida da LC nº~214/2025 (0\%, 30\%, 60\%, 100\%) e prova da invariante de soma constante ($100\%$) na transição IBS $\times$ ICMS/ISS entre 2029 e~2033. A auditoria das 33~ocorrências referenciais na LC nº~214/2025 (580~artigos, 4.510~dispositivos) mostrou predominância de artigos alteradores externos (arts.~515--543) e duplas redações em controle de alterações com a LC nº~227/2026; já a varredura de dominância da EC nº~103/2019 (\texttt{src/ec103\_dominance.py}, 532~perfis/sexo em 2026) quantificou as faixas exclusivas de cada regra (Figura~\ref{fig:dominancia_ec103_rel}).
+\end{itemize}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[scale=0.9]
+\draw[->] (0,0) -- (8.8,0) node[right,font=\scriptsize] {Perfis elegíveis em 2026 (grade $532$/sexo)};
+\draw[->] (0,0) -- (0,3.4);
+\node[left,font=\scriptsize\bfseries] at (0,2.35) {Mulheres (322)};
+\fill[blue!35] (0,2.0) rectangle (2.70,2.7);
+\node[font=\tiny\bfseries] at (1.35,2.35) {135 (Idade)};
+\fill[orange!55] (2.70,2.0) rectangle (2.82,2.7);
+\fill[teal!45] (2.82,2.0) rectangle (3.70,2.7);
+\node[font=\tiny\bfseries] at (3.26,2.35) {44};
+\fill[violet!40] (3.70,2.0) rectangle (6.44,2.7);
+\node[font=\tiny\bfseries] at (5.07,2.35) {137 (Ambas 15/16)};
+
+\node[left,font=\scriptsize\bfseries] at (0,1.05) {Homens (178)};
+\fill[blue!35] (0,0.7) rectangle (2.40,1.4);
+\node[font=\tiny\bfseries] at (1.20,1.05) {120 (Idade)};
+\fill[orange!55] (2.40,0.7) rectangle (2.52,1.4);
+\fill[teal!45] (2.52,0.7) rectangle (2.72,1.4);
+\fill[violet!40] (2.72,0.7) rectangle (3.56,1.4);
+\node[font=\tiny\bfseries] at (3.14,1.05) {42};
+
+\fill[blue!35] (0,-0.6) rectangle (0.3,-0.35); \node[right,font=\tiny] at (0.35,-0.48) {Só Idade (art.~18)};
+\fill[orange!55] (2.2,-0.6) rectangle (2.5,-0.35); \node[right,font=\tiny] at (2.55,-0.48) {Só Prog. sem Pontos (6 M / 6 H)};
+\fill[teal!45] (5.4,-0.6) rectangle (5.7,-0.35); \node[right,font=\tiny] at (5.75,-0.48) {Só Pontos (44 M / 10 H)};
+\fill[violet!40] (7.8,-0.6) rectangle (8.1,-0.35); \node[right,font=\tiny] at (8.15,-0.48) {Ambas};
+\end{tikzpicture}
+\caption{Distribuição dos perfis elegíveis na grade de 2026 da EC nº~103/2019 (532 combinações por sexo, escala $1\;\mathrm{cm} = 50\;\mathrm{perfis}$).}
+\label{fig:dominancia_ec103_rel}
+\end{figure}
+
+\subsection{Estudo de Caso Temporal (EC nº~141/2026) e Sucessão Legítima (Art.~1.832 CC)}
+
+Para ilustrar o encadeamento \textit{Dispositivo $\rightarrow$ Premissa Formal $\rightarrow$ Teorema $\rightarrow$ Interpretação}, apresentamos a modelagem temporal da jornada semanal do art.~7º, XIII, da CF/88 após a EC nº~141/2026 (44h $\rightarrow$ 42h $\rightarrow$ 40h) confrontada com o parâmetro de 48h do art.~413, I, da CLT:
+
+\begin{lstlisting}[caption={Trecho de \texttt{lean/Cf88/PrazosPenas.lean} modelando a transição da EC nº~141/2026.}]
+inductive FaseJornadaEC141 where | anteriorEC141 | transicao42h | plena40h
+def cfJornadaMaxSemanal : FaseJornadaEC141 -> Nat
+  | .anteriorEC141 => 44 | .transicao42h => 42 | .plena40h => 40
+theorem clt_art413_excede_teto_todas_fases (f : FaseJornadaEC141) :
+    !(48 <= cfJornadaMaxSemanal f) := by cases f <;> decide
+\end{lstlisting}
+
+O teorema prova que, sob a premissa de que o parâmetro de 48h se submete ao teto semanal constitucional, a divergência numérica persiste em todas as três fases temporais — sem dispensar, contudo, a análise jurídica da compensação especial do menor. De modo análogo, no art.~1.832 do Código Civil (calculado sobre a \textbf{parcela da herança legítima em concorrência}, correspondente à metade indisponível do art.~1.846 quando há herdeiros necessários), provou-se que, para $n \ge 4$ descendentes comuns, a reserva mínima de $1/4$ ao cônjuge e a divisão dos $3/4$ restantes aos $n$ descendentes fecham em 100\% ($n + 3n = 4n$) e garantem quinhão estritamente superior à divisão igualitária $1/(n+1)$: por exemplo, com 3~descendentes o cônjuge recebe $1/4$ (25\%, igual a $1/4$); com 4~descendentes recebe $1/4$ (25\% $>$ $20\%$ de $1/5$); e com 5~descendentes mantém $25\%$ ($>$ $16{,}67\%$ de $1/6$).
+
+\section{Limitações, Conclusão e Trabalhos Futuros}
+
+\subsection{Limitações do Estudo}
+Este trabalho apresenta limitações em cinco eixos:
+\begin{enumerate}[noitemsep]
+    \item \textbf{Documentais:} dependência dos textos compilados do Planalto (09/12/2026) e das peculiaridades de seu HTML, sem reconstrução integral a partir dos atos modificadores originais.
+    \item \textbf{De extração:} uso de heurísticas para segmentação, resolução de escopo e classificação de vigência, sujeitas a omissões em casos atípicos.
+    \item \textbf{Jurídicas:} remissões a dispositivos revogados não anulam automaticamente a norma citante, e possíveis incompatibilidades constitucionais dependem de interpretação sistemática, temporal e jurisprudencial.
+    \item \textbf{Da formalização:} escopo seletivo em Lean~4, no qual as propriedades provadas são estritamente condicionadas às premissas codificadas.
+    \item \textbf{Experimentais:} ausência de medição estatística de falsos negativos (\textit{recall}), validação cega completa (especialmente na CLT) e concordância entre especialistas jurídicos.
+\end{enumerate}
+
+\subsection{Conclusão e Agenda Futura Priorizada}
+A combinação de \textit{linting} determinístico e verificação formal seletiva mostrou-se tecnicamente viável e produtiva para auditar grandes diplomas brasileiros. Como agenda futura em ordem de prioridade científica, antes de expandir massivamente o \textit{corpus}, propomos:
+\begin{enumerate}[noitemsep]
+    \item \textbf{Benchmark e validação cega:} medir precisão, \textit{recall} e concordância (\textit{kappa} de Cohen) com especialistas sobre os 4 diplomas já analisados, além de testes de regressão do \textit{parser}.
+    \item \textbf{Grafo temporal e vigência:} substituir o booleano \texttt{revoked} por \texttt{NormativeStatus} datado, modelar revogações condicionadas (EC~126/2022 + LC~200/2023) e transições (EC~141/2026).
+    \item \textbf{Interoperabilidade (Akoma Ntoso / URN Lex):} emitir a AST no padrão OASIS Akoma Ntoso e integrar APIs do LexML/Senado.
+    \item \textbf{Expansão de \textit{corpus} e análise híbrida:} avançar para CTN, legislação previdenciária e leis da Reforma Tributária (com \textbf{Catala} para cálculos e LLMs apenas como geradores de hipóteses auditáveis para Lean~4).
+\end{enumerate}
+
+\section*{Referências}
+\begin{itemize}[noitemsep,leftmargin=*,label={}]
+    \item \textbf{Brasil.} \textit{Constituição da República Federativa do Brasil de 1988} (e ADCT), incluindo ECs~14/1996, 28/2000, 53/2006, 95/2016, 108/2020, 114/2021, 126/2022, 132/2023 e \textbf{141/2026}. Planalto (acesso em 09/12/2026): \url{https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm}.
+    \item \textbf{Brasil.} \textit{Lei Complementar nº~95/1998} (arts.~10--17); \textit{LC nº~200/2023}; \textit{Lei nº~9.610/1998} (art.~8º, IV); \textit{Lei nº~10.406/2002} (CC); \textit{Decreto-Lei nº~2.848/1940} (CP, redação até Leis nº~14.994/2024 e~15.353/2026); \textit{Decreto-Lei nº~5.452/1943} (CLT).
+    \item \textbf{STF.} \textit{Súmula Vinculante nº~4} (vedação de vinculação do salário mínimo como base de cálculo). Portal STF.
+    \item \textbf{Lexifina.} \textit{Formally detecting logical errors in US law} (dez.~2026). \url{https://lexifina.com/blog/logical-errors-in-us-law} (acesso em 09/12/2026).
+    \item \textbf{Merigoux, D. et al.} \textit{Catala: A Programming Language for the Law}. ACM ICFP, 2021.
+    \item \textbf{Lean FRO / OASIS / LexML.} \textit{Lean~4.36.0}; \textit{Akoma Ntoso v1.0}; \textit{LexML Brasil (URN Lex)}: \url{https://projeto.lexml.gov.br/}.
+    \item \textbf{Ferraz Jr., T. S.} \textit{Introdução ao Estudo do Direito}. 10ª~ed., Atlas, 2018; \textbf{Maximiliano, C.} \textit{Hermenêutica e Aplicação do Direito}. 21ª~ed., Forense, 2017.
+\end{itemize}
+
+\end{document}

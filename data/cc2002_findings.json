@@ -1,0 +1,58 @@
+[
+  {
+    "category": "reference_to_revoked",
+    "severity": "warning",
+    "node_id": "cc2002:art.1358-L:par.2",
+    "target_id": "cc2002:art.1358-J:par.5",
+    "snippet": "ções de que trata o § 5º do art. 1.358-J deste Código caso não obtenha a declaração de inexistência de débitos referente à fração de tempo no momento de sua aquisição. (Incluído pela Lei nº 13.777, de 2018) (Vigência)",
+    "detail": "Referência a dispositivo revogado: cc2002:art.1358-J:par.5"
+  },
+  {
+    "category": "reference_to_revoked",
+    "severity": "warning",
+    "node_id": "cc2002:art.1559",
+    "target_id": "cc2002:art.1557:inc.IV",
+    "snippet": "as as hipóteses dos incisos III e IV do art. 1.557.",
+    "detail": "Referência plural a inciso revogado: cc2002:art.1557:inc.IV"
+  },
+  {
+    "category": "reference_to_revoked",
+    "severity": "warning",
+    "node_id": "cc2002:art.1560:inc.III",
+    "target_id": "cc2002:art.1557:inc.IV",
+    "snippet": "anos, nos casos dos incisos I a IV do art. 1.557;",
+    "detail": "Referência plural a inciso revogado: cc2002:art.1557:inc.IV"
+  },
+  {
+    "category": "reference_to_revoked",
+    "severity": "warning",
+    "node_id": "cc2002:art.1781",
+    "target_id": "cc2002:art.1772",
+    "snippet": "curatela, com a restrição do art. 1.772 e as desta Seção.",
+    "detail": "Referência a artigo revogado: cc2002:art.1772"
+  },
+  {
+    "category": "external_revoked_law",
+    "severity": "warning",
+    "node_id": "cc2002:art.2038",
+    "target_id": "Lei nº 3.071/1916 (CC/1916, revogada pela Lei nº 10.406/2002)",
+    "detail": "Menção a diploma federal já revogado: Lei nº 3.071/1916 (CC/1916, revogada pela Lei nº 10.406/2002)",
+    "snippet": "Art. 2.038. Fica proibida a constituição de enfiteuses e subenfiteuses, subordinando-se as existentes, até sua extinção, às disposições do Código Civil anterior"
+  },
+  {
+    "category": "external_revoked_law",
+    "severity": "warning",
+    "node_id": "cc2002:art.2039",
+    "target_id": "Lei nº 3.071/1916 (CC/1916, revogada pela Lei nº 10.406/2002)",
+    "detail": "Menção a diploma federal já revogado: Lei nº 3.071/1916 (CC/1916, revogada pela Lei nº 10.406/2002)",
+    "snippet": "Art. 2.039. O regime de bens nos casamentos celebrados na vigência do Código Civil anterior, Lei n o 3.071, de 1 o de janeiro de 1916, é o por ele estabelecido."
+  },
+  {
+    "category": "external_revoked_law",
+    "severity": "warning",
+    "node_id": "cc2002:art.2040",
+    "target_id": "Lei nº 3.071/1916 (CC/1916, revogada pela Lei nº 10.406/2002)",
+    "detail": "Menção a diploma federal já revogado: Lei nº 3.071/1916 (CC/1916, revogada pela Lei nº 10.406/2002)",
+    "snippet": "Art. 2.040. A hipoteca legal dos bens do tutor ou curador, inscrita em conformidade com o inciso IV do art. 827 do Código Civil anterior, Lei n o 3.071, de 1 o "
+  }
+]

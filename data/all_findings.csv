@@ -1,0 +1,114 @@
+diploma,category,severity,node_id,target_id,detail
+cf88,reference_to_revoked,warning,adct:art.10:par.3,cf:art.233,Referência a artigo revogado: cf:art.233
+cf88,broken_reference,error,adct:art.71,adct:art.60:par.3,Referência a parágrafo inexistente: adct:art.60:par.3
+cf88,reference_to_revoked,warning,adct:art.107-A:par.6,adct:art.107,Referência a artigo revogado: adct:art.107
+cf88,reference_to_revoked,warning,adct:art.120:par.unico:inc.I:ali.b,adct:art.107,Referência a artigo revogado: adct:art.107
+cc2002,reference_to_revoked,warning,cc2002:art.1358-L:par.2,cc2002:art.1358-J:par.5,Referência a dispositivo revogado: cc2002:art.1358-J:par.5
+cc2002,reference_to_revoked,warning,cc2002:art.1559,cc2002:art.1557:inc.IV,Referência plural a inciso revogado: cc2002:art.1557:inc.IV
+cc2002,reference_to_revoked,warning,cc2002:art.1560:inc.III,cc2002:art.1557:inc.IV,Referência plural a inciso revogado: cc2002:art.1557:inc.IV
+cc2002,reference_to_revoked,warning,cc2002:art.1781,cc2002:art.1772,Referência a artigo revogado: cc2002:art.1772
+cc2002,external_revoked_law,warning,cc2002:art.2038,"Lei nº 3.071/1916 (CC/1916, revogada pela Lei nº 10.406/2002)","Menção a diploma federal já revogado: Lei nº 3.071/1916 (CC/1916, revogada pela Lei nº 10.406/2002)"
+cc2002,external_revoked_law,warning,cc2002:art.2039,"Lei nº 3.071/1916 (CC/1916, revogada pela Lei nº 10.406/2002)","Menção a diploma federal já revogado: Lei nº 3.071/1916 (CC/1916, revogada pela Lei nº 10.406/2002)"
+cc2002,external_revoked_law,warning,cc2002:art.2040,"Lei nº 3.071/1916 (CC/1916, revogada pela Lei nº 10.406/2002)","Menção a diploma federal já revogado: Lei nº 3.071/1916 (CC/1916, revogada pela Lei nº 10.406/2002)"
+cp1940,paragrafo_unico_com_outros,error,cp1940:art.216-A,,Artigo possui 'Parágrafo único' junto com outros 1 parágrafos
+cp1940,numbering_gap,warning,cp1940:art.216-A:par.2,,Salto na numeração de parágrafos: de § 0 para § 2
+cp1940,reference_to_revoked,warning,cp1940:art.147-A:par.1:inc.II,cp1940:art.121:par.2-A,Referência a dispositivo revogado: cp1940:art.121:par.2-A
+cp1940,obsolete_currency_or_index,info,cp1940:art.11,,Menção a moeda/indexador extinto (cruzeiro) em dispositivo vigente
+clt1943,duplicate_id,error,clt1943:art.73:par.4,,ID duplicado na AST: clt1943:art.73:par.4
+clt1943,duplicate_id,error,clt1943:art.187:par.unico,,ID duplicado na AST: clt1943:art.187:par.unico
+clt1943,duplicate_id,error,clt1943:art.196:par.unico,,ID duplicado na AST: clt1943:art.196:par.unico
+clt1943,duplicate_id,error,clt1943:art.570:par.unico,,ID duplicado na AST: clt1943:art.570:par.unico
+clt1943,numbering_gap,warning,clt1943:art.131:inc.III,,Salto na numeração de incisos: de 1 para III (3)
+clt1943,paragrafo_unico_com_outros,error,clt1943:art.187,,Artigo possui 'Parágrafo único' junto com outros 4 parágrafos
+clt1943,paragrafo_unico_com_outros,error,clt1943:art.196,,Artigo possui 'Parágrafo único' junto com outros 1 parágrafos
+clt1943,paragrafo_unico_com_outros,error,clt1943:art.433,,Artigo possui 'Parágrafo único' junto com outros 1 parágrafos
+clt1943,numbering_gap,warning,clt1943:art.433:par.2,,Salto na numeração de parágrafos: de § 0 para § 2
+clt1943,paragrafo_unico_com_outros,error,clt1943:art.526,,Artigo possui 'Parágrafo único' junto com outros 1 parágrafos
+clt1943,numbering_gap,warning,clt1943:art.526:par.2,,Salto na numeração de parágrafos: de § 0 para § 2
+clt1943,paragrafo_unico_com_outros,error,clt1943:art.570,,Artigo possui 'Parágrafo único' junto com outros 1 parágrafos
+clt1943,paragrafo_unico_com_outros,error,clt1943:art.574,,Artigo possui 'Parágrafo único' junto com outros 2 parágrafos
+clt1943,numbering_gap,warning,clt1943:art.580:inc.III,,Salto na numeração de incisos: de 1 para III (3)
+clt1943,paragrafo_unico_com_outros,error,clt1943:art.634,,Artigo possui 'Parágrafo único' junto com outros 2 parágrafos
+clt1943,numbering_gap,warning,clt1943:art.652:inc.V:ali.b,,Salto na numeração de alíneas: de 0 para b
+clt1943,numbering_gap,warning,clt1943:art.659:inc.IX,,Salto na numeração de incisos: de 7 para IX (9)
+clt1943,numbering_gap,warning,clt1943:art.682:inc.II,,Salto na numeração de incisos: de 0 para II (2)
+clt1943,numbering_gap,warning,clt1943:art.682:inc.XIII,,Salto na numeração de incisos: de 10 para XIII (13)
+clt1943,paragrafo_unico_com_outros,error,clt1943:art.894,,Artigo possui 'Parágrafo único' junto com outros 3 parágrafos
+clt1943,numbering_gap,warning,clt1943:art.894:par.2,,Salto na numeração de parágrafos: de § 0 para § 2
+clt1943,paragrafo_unico_com_outros,error,clt1943:art.904,,Artigo possui 'Parágrafo único' junto com outros 1 parágrafos
+clt1943,numbering_gap,warning,clt1943:art.904:par.2,,Salto na numeração de parágrafos: de § 0 para § 2
+clt1943,reference_to_revoked,warning,clt1943:art.131,clt1943:art.130-A,Referência relativa ('artigo anterior') aponta para artigo revogado: clt1943:art.130-A
+clt1943,broken_self_reference,error,clt1943:art.133:par.3,clt1943:art.133:inc.LIL,Autorreferência inexistente: clt1943:art.133:inc.LIL
+clt1943,reference_to_revoked,warning,clt1943:art.311,clt1943:art.310,Referência relativa ('artigo anterior') aponta para artigo revogado: clt1943:art.310
+clt1943,reference_to_revoked,warning,clt1943:art.388,clt1943:art.387,Referência relativa ('artigo anterior') aponta para artigo revogado: clt1943:art.387
+clt1943,reference_to_revoked,warning,clt1943:art.413:par.unico,clt1943:art.375,Referência a artigo revogado: clt1943:art.375
+clt1943,reference_to_revoked,warning,clt1943:art.413:par.unico,clt1943:art.376,Referência a artigo revogado: clt1943:art.376
+clt1943,reference_to_revoked,warning,clt1943:art.413:par.unico,clt1943:art.378,Referência a artigo revogado: clt1943:art.378
+clt1943,reference_to_revoked,warning,clt1943:art.413:par.unico,clt1943:art.384,Referência a artigo revogado: clt1943:art.384
+clt1943,reference_to_revoked,warning,clt1943:art.416,clt1943:art.422,Referência a artigo revogado: clt1943:art.422
+clt1943,broken_reference,error,clt1943:art.488:par.unico,clt1943:art.487:inc.LI,Referência a inciso inexistente: clt1943:art.487:inc.LI
+clt1943,reference_to_revoked,warning,clt1943:art.553:par.2:ali.b,clt1943:art.536,Referência a artigo revogado: clt1943:art.536
+clt1943,reference_to_revoked,warning,clt1943:art.570:par.unico,clt1943:art.569,Referência relativa ('artigo anterior') aponta para artigo revogado: clt1943:art.569
+clt1943,obsolete_institution,info,clt1943:art.39:par.1,,Menção a órgão/estrutura extinta ou transformada (Junta de Conciliação e Julgamento) em dispositivo vigente
+clt1943,obsolete_currency_or_index,info,clt1943:art.75,,Menção a moeda/indexador extinto (cruzeiros) em dispositivo vigente
+clt1943,obsolete_currency_or_index,info,clt1943:art.120,,Menção a moeda/indexador extinto (cruzeiros) em dispositivo vigente
+clt1943,obsolete_currency_or_index,info,clt1943:art.153,,Menção a moeda/indexador extinto (BTN) em dispositivo vigente
+clt1943,obsolete_institution,info,clt1943:art.160:par.1,,Menção a órgão/estrutura extinta ou transformada (Delegacia Regional do Trabalho) em dispositivo vigente
+clt1943,obsolete_institution,info,clt1943:art.160:par.2,,Menção a órgão/estrutura extinta ou transformada (Delegacia Regional do Trabalho) em dispositivo vigente
+clt1943,obsolete_institution,info,clt1943:art.161:par.2,,Menção a órgão/estrutura extinta ou transformada (Delegacia Regional do Trabalho) em dispositivo vigente
+clt1943,obsolete_currency_or_index,info,clt1943:art.327,,Menção a moeda/indexador extinto (cruzeiros) em dispositivo vigente
+clt1943,obsolete_currency_or_index,info,clt1943:art.347,,Menção a moeda/indexador extinto (cruzeiros) em dispositivo vigente
+clt1943,obsolete_currency_or_index,info,clt1943:art.351,,Menção a moeda/indexador extinto (cruzeiros) em dispositivo vigente
+clt1943,obsolete_currency_or_index,info,clt1943:art.360:par.1,,Menção a moeda/indexador extinto (cruzeiros) em dispositivo vigente
+clt1943,obsolete_currency_or_index,info,clt1943:art.364,,Menção a moeda/indexador extinto (cruzeiros) em dispositivo vigente
+clt1943,obsolete_institution,info,clt1943:art.389:par.2,,Menção a órgão/estrutura extinta ou transformada (LBA) em dispositivo vigente
+clt1943,obsolete_institution,info,clt1943:art.397,,Menção a órgão/estrutura extinta ou transformada (LBA) em dispositivo vigente
+clt1943,obsolete_currency_or_index,info,clt1943:art.401,,Menção a moeda/indexador extinto (cruzeiros) em dispositivo vigente
+clt1943,obsolete_currency_or_index,info,clt1943:art.477:par.8,,Menção a moeda/indexador extinto (BTN) em dispositivo vigente
+clt1943,obsolete_institution,info,clt1943:art.551:par.7,,Menção a órgão/estrutura extinta ou transformada (Delegacia Regional do Trabalho) em dispositivo vigente
+clt1943,obsolete_currency_or_index,info,clt1943:art.553:ali.a,,Menção a moeda/indexador extinto (cruzeiros) em dispositivo vigente
+clt1943,obsolete_currency_or_index,info,clt1943:art.580:par.2,,Menção a moeda/indexador extinto (cruzeiro) em dispositivo vigente
+clt1943,obsolete_institution,info,clt1943:art.580:par.5,,Menção a órgão/estrutura extinta ou transformada (Delegacia Regional do Trabalho) em dispositivo vigente
+clt1943,obsolete_currency_or_index,info,clt1943:art.598,,Menção a moeda/indexador extinto (cruzeiros) em dispositivo vigente
+clt1943,obsolete_institution,info,clt1943:art.644:ali.c,,Menção a órgão/estrutura extinta ou transformada (Juntas de Conciliação e Julgamento) em dispositivo vigente
+clt1943,obsolete_institution,info,clt1943:art.647,,Menção a órgão/estrutura extinta ou transformada (Junta de Conciliação e Julgamento) em dispositivo vigente
+clt1943,obsolete_institution,info,clt1943:art.650,,Menção a órgão/estrutura extinta ou transformada (Junta de Conciliação e Julgamento) em dispositivo vigente
+clt1943,obsolete_institution,info,clt1943:art.650:par.unico,,Menção a órgão/estrutura extinta ou transformada (Juntas de Conciliação e Julgamento) em dispositivo vigente
+clt1943,obsolete_institution,info,clt1943:art.651,,Menção a órgão/estrutura extinta ou transformada (Juntas de Conciliação e Julgamento) em dispositivo vigente
+clt1943,obsolete_institution,info,clt1943:art.651:par.2,,Menção a órgão/estrutura extinta ou transformada (Juntas de Conciliação e Julgamento) em dispositivo vigente
+clt1943,obsolete_institution,info,clt1943:art.653,,Menção a órgão/estrutura extinta ou transformada (Juntas de Conciliação e Julgamento) em dispositivo vigente
+clt1943,obsolete_institution,info,clt1943:art.656,,Menção a órgão/estrutura extinta ou transformada (Juntas de Conciliação e Julgamento) em dispositivo vigente
+clt1943,obsolete_institution,info,clt1943:art.662:par.6,,Menção a órgão/estrutura extinta ou transformada (Juntas de Conciliação e Julgamento) em dispositivo vigente
+clt1943,obsolete_institution,info,clt1943:art.668,,Menção a órgão/estrutura extinta ou transformada (Juntas de Conciliação e Julgamento) em dispositivo vigente
+clt1943,obsolete_institution,info,clt1943:art.669,,Menção a órgão/estrutura extinta ou transformada (Juntas de Conciliação e Julgamento) em dispositivo vigente
+clt1943,obsolete_institution,info,clt1943:art.670,,Menção a órgão/estrutura extinta ou transformada (juízes classistas) em dispositivo vigente
+clt1943,obsolete_institution,info,clt1943:art.670:par.4,,Menção a órgão/estrutura extinta ou transformada (juízes classistas) em dispositivo vigente
+clt1943,obsolete_institution,info,clt1943:art.670:par.5,,Menção a órgão/estrutura extinta ou transformada (Juiz classista) em dispositivo vigente
+clt1943,obsolete_institution,info,clt1943:art.682:par.3,,Menção a órgão/estrutura extinta ou transformada (Juízes classistas) em dispositivo vigente
+clt1943,obsolete_institution,info,clt1943:art.693:par.2,,Menção a órgão/estrutura extinta ou transformada (juízes classistas) em dispositivo vigente
+clt1943,obsolete_institution,info,clt1943:art.702:par.2:ali.a,,Menção a órgão/estrutura extinta ou transformada (juntas de conciliação e julgamento) em dispositivo vigente
+clt1943,obsolete_institution,info,clt1943:art.702:par.2:ali.b,,Menção a órgão/estrutura extinta ou transformada (Juntas de Conciliação e julgamento) em dispositivo vigente
+clt1943,obsolete_institution,info,clt1943:art.707:ali.g,,Menção a órgão/estrutura extinta ou transformada (Juntas de Conciliação e Julgamento) em dispositivo vigente
+clt1943,obsolete_institution,info,clt1943:art.712,,Menção a órgão/estrutura extinta ou transformada (Juntas de Conciliação e Julgamento) em dispositivo vigente
+clt1943,obsolete_institution,info,clt1943:art.713,,Menção a órgão/estrutura extinta ou transformada (Junta de Conciliação e Julgamento) em dispositivo vigente
+clt1943,obsolete_institution,info,clt1943:art.716,,Menção a órgão/estrutura extinta ou transformada (Juntas de Conciliação e Julgamento) em dispositivo vigente
+clt1943,obsolete_institution,info,clt1943:art.721,,Menção a órgão/estrutura extinta ou transformada (Juntas de Conciliação e Julgamento) em dispositivo vigente
+clt1943,obsolete_institution,info,clt1943:art.721:par.1,,Menção a órgão/estrutura extinta ou transformada (Junta de Conciliação e Julgamento) em dispositivo vigente
+clt1943,obsolete_currency_or_index,info,clt1943:art.722:ali.a,,Menção a moeda/indexador extinto (cruzeiros) em dispositivo vigente
+clt1943,obsolete_institution,info,clt1943:art.726,,Menção a órgão/estrutura extinta ou transformada (Junta de Conciliação e Julgamento) em dispositivo vigente
+clt1943,obsolete_currency_or_index,info,clt1943:art.726:ali.a,,Menção a moeda/indexador extinto (cruzeiros) em dispositivo vigente
+clt1943,obsolete_currency_or_index,info,clt1943:art.726:ali.b,,Menção a moeda/indexador extinto (cruzeiros) em dispositivo vigente
+clt1943,obsolete_institution,info,clt1943:art.727,,Menção a órgão/estrutura extinta ou transformada (Juntas de Conciliação e Julgamento) em dispositivo vigente
+clt1943,obsolete_currency_or_index,info,clt1943:art.729,,Menção a moeda/indexador extinto (cruzeiros) em dispositivo vigente
+clt1943,obsolete_currency_or_index,info,clt1943:art.729:par.1,,Menção a moeda/indexador extinto (cruzeiros) em dispositivo vigente
+clt1943,obsolete_currency_or_index,info,clt1943:art.730,,Menção a moeda/indexador extinto (cruzeiros) em dispositivo vigente
+clt1943,obsolete_currency_or_index,info,clt1943:art.733,,Menção a moeda/indexador extinto (cruzeiros) em dispositivo vigente
+clt1943,obsolete_institution,info,clt1943:art.783,,Menção a órgão/estrutura extinta ou transformada (Juntas de Conciliação e Julgamento) em dispositivo vigente
+clt1943,obsolete_institution,info,clt1943:art.802:par.1,,Menção a órgão/estrutura extinta ou transformada (Juntas de Conciliação e Julgamento) em dispositivo vigente
+clt1943,obsolete_institution,info,clt1943:art.803:ali.a,,Menção a órgão/estrutura extinta ou transformada (Juntas de Conciliação e Julgamento) em dispositivo vigente
+clt1943,obsolete_institution,info,clt1943:art.837,,Menção a órgão/estrutura extinta ou transformada (Junta de Conciliação e Julgamento) em dispositivo vigente
+clt1943,obsolete_institution,info,clt1943:art.852-B:inc.III,,Menção a órgão/estrutura extinta ou transformada (Junta de Conciliação e Julgamento) em dispositivo vigente
+clt1943,external_revoked_law,warning,clt1943:art.836,"Lei nº 5.869/1973 (CPC/1973, revogada pela Lei nº 13.105/2015)","Menção a diploma federal já revogado: Lei nº 5.869/1973 (CPC/1973, revogada pela Lei nº 13.105/2015)"
+clt1943,external_revoked_law,warning,clt1943:art.896-B,"Lei nº 5.869/1973 (CPC/1973, revogada pela Lei nº 13.105/2015)","Menção a diploma federal já revogado: Lei nº 5.869/1973 (CPC/1973, revogada pela Lei nº 13.105/2015)"
+clt1943,external_revoked_law,warning,clt1943:art.896-C:par.8,"Lei nº 5.869/1973 (CPC/1973, revogada pela Lei nº 13.105/2015)","Menção a diploma federal já revogado: Lei nº 5.869/1973 (CPC/1973, revogada pela Lei nº 13.105/2015)"
+clt1943,external_revoked_law,warning,clt1943:art.896-C:par.14,"Lei nº 5.869/1973 (CPC/1973, revogada pela Lei nº 13.105/2015)","Menção a diploma federal já revogado: Lei nº 5.869/1973 (CPC/1973, revogada pela Lei nº 13.105/2015)"

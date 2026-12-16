@@ -1,0 +1,161 @@
+{
+  "cf88": {
+    "diploma": "cf88",
+    "artigos": 428,
+    "arestas_unicas": 415,
+    "artigos_conectados": 236,
+    "artigos_isolados": 192,
+    "top_5_hubs": [
+      {
+        "id": "cf:art.195",
+        "in_degree": 24
+      },
+      {
+        "id": "cf:art.156-A",
+        "in_degree": 18
+      },
+      {
+        "id": "cf:art.37",
+        "in_degree": 13
+      },
+      {
+        "id": "cf:art.155",
+        "in_degree": 13
+      },
+      {
+        "id": "cf:art.158",
+        "in_degree": 12
+      }
+    ],
+    "revogados_ainda_citados": [
+      {
+        "id": "adct:art.107",
+        "in_degree": 2
+      },
+      {
+        "id": "cf:art.233",
+        "in_degree": 1
+      }
+    ]
+  },
+  "cc2002": {
+    "diploma": "cc2002",
+    "artigos": 2082,
+    "arestas_unicas": 213,
+    "artigos_conectados": 313,
+    "artigos_isolados": 1769,
+    "top_5_hubs": [
+      {
+        "id": "cc2002:art.1031",
+        "in_degree": 5
+      },
+      {
+        "id": "cc2002:art.1584",
+        "in_degree": 4
+      },
+      {
+        "id": "cc2002:art.1814",
+        "in_degree": 4
+      },
+      {
+        "id": "cc2002:art.997",
+        "in_degree": 3
+      },
+      {
+        "id": "cc2002:art.1242",
+        "in_degree": 3
+      }
+    ],
+    "revogados_ainda_citados": [
+      {
+        "id": "cc2002:art.1772",
+        "in_degree": 1
+      }
+    ]
+  },
+  "cp1940": {
+    "diploma": "cp1940",
+    "artigos": 432,
+    "arestas_unicas": 94,
+    "artigos_conectados": 101,
+    "artigos_isolados": 331,
+    "top_5_hubs": [
+      {
+        "id": "cp1940:art.2",
+        "in_degree": 8
+      },
+      {
+        "id": "cp1940:art.121",
+        "in_degree": 6
+      },
+      {
+        "id": "cp1940:art.44",
+        "in_degree": 4
+      },
+      {
+        "id": "cp1940:art.70",
+        "in_degree": 4
+      },
+      {
+        "id": "cp1940:art.121-A",
+        "in_degree": 4
+      }
+    ],
+    "revogados_ainda_citados": []
+  },
+  "clt1943": {
+    "diploma": "clt1943",
+    "artigos": 1009,
+    "arestas_unicas": 187,
+    "artigos_conectados": 256,
+    "artigos_isolados": 753,
+    "top_5_hubs": [
+      {
+        "id": "clt1943:art.325",
+        "in_degree": 8
+      },
+      {
+        "id": "clt1943:art.29",
+        "in_degree": 5
+      },
+      {
+        "id": "clt1943:art.477",
+        "in_degree": 5
+      },
+      {
+        "id": "clt1943:art.577",
+        "in_degree": 4
+      },
+      {
+        "id": "clt1943:art.405",
+        "in_degree": 3
+      }
+    ],
+    "revogados_ainda_citados": [
+      {
+        "id": "clt1943:art.422",
+        "in_degree": 1
+      },
+      {
+        "id": "clt1943:art.536",
+        "in_degree": 1
+      },
+      {
+        "id": "clt1943:art.384",
+        "in_degree": 1
+      },
+      {
+        "id": "clt1943:art.375",
+        "in_degree": 1
+      },
+      {
+        "id": "clt1943:art.378",
+        "in_degree": 1
+      },
+      {
+        "id": "clt1943:art.376",
+        "in_degree": 1
+      }
+    ]
+  }
+}

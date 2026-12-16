@@ -1,0 +1,22 @@
+{
+  "M": {
+    "counts": {
+      "total_pares": 532,
+      "elegivel_alguma": 322,
+      "so_idade_art18": 135,
+      "prog_sem_pontos": 6,
+      "pontos_sem_prog": 44,
+      "ambas_15_16": 137
+    }
+  },
+  "H": {
+    "counts": {
+      "total_pares": 532,
+      "elegivel_alguma": 178,
+      "so_idade_art18": 120,
+      "prog_sem_pontos": 6,
+      "pontos_sem_prog": 10,
+      "ambas_15_16": 42
+    }
+  }
+}

@@ -1,0 +1,10 @@
+name = "Cf88"
+version = "0.1.0"
+defaultTargets = ["cf88"]
+
+[[lean_lib]]
+name = "Cf88"
+
+[[lean_exe]]
+name = "cf88"
+root = "Main"

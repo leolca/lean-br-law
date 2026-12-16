@@ -1,0 +1,681 @@
+[
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "clt1943:art.73:par.4",
+    "detail": "ID duplicado na AST: clt1943:art.73:par.4"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "clt1943:art.187:par.unico",
+    "detail": "ID duplicado na AST: clt1943:art.187:par.unico"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "clt1943:art.196:par.unico",
+    "detail": "ID duplicado na AST: clt1943:art.196:par.unico"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "clt1943:art.570:par.unico",
+    "detail": "ID duplicado na AST: clt1943:art.570:par.unico"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "clt1943:art.131:inc.III",
+    "detail": "Salto na numeração de incisos: de 1 para III (3)"
+  },
+  {
+    "category": "paragrafo_unico_com_outros",
+    "severity": "error",
+    "node_id": "clt1943:art.187",
+    "detail": "Artigo possui 'Parágrafo único' junto com outros 4 parágrafos"
+  },
+  {
+    "category": "paragrafo_unico_com_outros",
+    "severity": "error",
+    "node_id": "clt1943:art.196",
+    "detail": "Artigo possui 'Parágrafo único' junto com outros 1 parágrafos"
+  },
+  {
+    "category": "paragrafo_unico_com_outros",
+    "severity": "error",
+    "node_id": "clt1943:art.433",
+    "detail": "Artigo possui 'Parágrafo único' junto com outros 1 parágrafos"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "clt1943:art.433:par.2",
+    "detail": "Salto na numeração de parágrafos: de § 0 para § 2"
+  },
+  {
+    "category": "paragrafo_unico_com_outros",
+    "severity": "error",
+    "node_id": "clt1943:art.526",
+    "detail": "Artigo possui 'Parágrafo único' junto com outros 1 parágrafos"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "clt1943:art.526:par.2",
+    "detail": "Salto na numeração de parágrafos: de § 0 para § 2"
+  },
+  {
+    "category": "paragrafo_unico_com_outros",
+    "severity": "error",
+    "node_id": "clt1943:art.570",
+    "detail": "Artigo possui 'Parágrafo único' junto com outros 1 parágrafos"
+  },
+  {
+    "category": "paragrafo_unico_com_outros",
+    "severity": "error",
+    "node_id": "clt1943:art.574",
+    "detail": "Artigo possui 'Parágrafo único' junto com outros 2 parágrafos"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "clt1943:art.580:inc.III",
+    "detail": "Salto na numeração de incisos: de 1 para III (3)"
+  },
+  {
+    "category": "paragrafo_unico_com_outros",
+    "severity": "error",
+    "node_id": "clt1943:art.634",
+    "detail": "Artigo possui 'Parágrafo único' junto com outros 2 parágrafos"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "clt1943:art.652:inc.V:ali.b",
+    "detail": "Salto na numeração de alíneas: de 0 para b"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "clt1943:art.659:inc.IX",
+    "detail": "Salto na numeração de incisos: de 7 para IX (9)"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "clt1943:art.682:inc.II",
+    "detail": "Salto na numeração de incisos: de 0 para II (2)"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "clt1943:art.682:inc.XIII",
+    "detail": "Salto na numeração de incisos: de 10 para XIII (13)"
+  },
+  {
+    "category": "paragrafo_unico_com_outros",
+    "severity": "error",
+    "node_id": "clt1943:art.894",
+    "detail": "Artigo possui 'Parágrafo único' junto com outros 3 parágrafos"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "clt1943:art.894:par.2",
+    "detail": "Salto na numeração de parágrafos: de § 0 para § 2"
+  },
+  {
+    "category": "paragrafo_unico_com_outros",
+    "severity": "error",
+    "node_id": "clt1943:art.904",
+    "detail": "Artigo possui 'Parágrafo único' junto com outros 1 parágrafos"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "clt1943:art.904:par.2",
+    "detail": "Salto na numeração de parágrafos: de § 0 para § 2"
+  },
+  {
+    "category": "reference_to_revoked",
+    "severity": "warning",
+    "node_id": "clt1943:art.131",
+    "target_id": "clt1943:art.130-A",
+    "snippet": "para os efeitos do artigo anterior, a ausência do empregado: (Redação dada",
+    "detail": "Referência relativa ('artigo anterior') aponta para artigo revogado: clt1943:art.130-A"
+  },
+  {
+    "category": "broken_self_reference",
+    "severity": "error",
+    "node_id": "clt1943:art.133:par.3",
+    "target_id": "clt1943:art.133:inc.LIL",
+    "snippet": "s fins previstos no inciso lIl deste artigo a empresa comunicará ao órgão local do",
+    "detail": "Autorreferência inexistente: clt1943:art.133:inc.LIL"
+  },
+  {
+    "category": "reference_to_revoked",
+    "severity": "warning",
+    "node_id": "clt1943:art.311",
+    "target_id": "clt1943:art.310",
+    "snippet": "stro de que trata o artigo anterior, deve o requerente exibir os seguintes",
+    "detail": "Referência relativa ('artigo anterior') aponta para artigo revogado: clt1943:art.310"
+  },
+  {
+    "category": "reference_to_revoked",
+    "severity": "warning",
+    "node_id": "clt1943:art.388",
+    "target_id": "clt1943:art.387",
+    "snippet": "ições a que alude o artigo anterior, quando tiver desaparecido, nos serviço",
+    "detail": "Referência relativa ('artigo anterior') aponta para artigo revogado: clt1943:art.387"
+  },
+  {
+    "category": "reference_to_revoked",
+    "severity": "warning",
+    "node_id": "clt1943:art.413:par.unico",
+    "target_id": "clt1943:art.375",
+    "snippet": "abalho do menor o disposto no art. 375, no parágrafo único do art. 376, no art. 378 e no art. 384 desta Consolidação. (Incluído pelo Decreto-lei nº 229, de 28.2.1967)",
+    "detail": "Referência a artigo revogado: clt1943:art.375"
+  },
+  {
+    "category": "reference_to_revoked",
+    "severity": "warning",
+    "node_id": "clt1943:art.413:par.unico",
+    "target_id": "clt1943:art.376",
+    "snippet": "t. 375, no parágrafo único do art. 376, no art. 378 e no art. 384 desta Consolidação. (Incluído pelo Decreto-lei nº 229, de 28.2.1967)",
+    "detail": "Referência a artigo revogado: clt1943:art.376"
+  },
+  {
+    "category": "reference_to_revoked",
+    "severity": "warning",
+    "node_id": "clt1943:art.413:par.unico",
+    "target_id": "clt1943:art.378",
+    "snippet": "rágrafo único do art. 376, no art. 378 e no art. 384 desta Consolidação. (Incluído pelo Decreto-lei nº 229, de 28.2.1967)",
+    "detail": "Referência a artigo revogado: clt1943:art.378"
+  },
+  {
+    "category": "reference_to_revoked",
+    "severity": "warning",
+    "node_id": "clt1943:art.413:par.unico",
+    "target_id": "clt1943:art.384",
+    "snippet": "do art. 376, no art. 378 e no art. 384 desta Consolidação. (Incluído pelo Decreto-lei nº 229, de 28.2.1967)",
+    "detail": "Referência a artigo revogado: clt1943:art.384"
+  },
+  {
+    "category": "reference_to_revoked",
+    "severity": "warning",
+    "node_id": "clt1943:art.416",
+    "target_id": "clt1943:art.422",
+    "snippet": "anterior, salvo a hipótese do art. 422. (Vide Decreto-lei nº 926, de 10.10.1969)",
+    "detail": "Referência a artigo revogado: clt1943:art.422"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "clt1943:art.488:par.unico",
+    "target_id": "clt1943:art.487:inc.LI",
+    "snippet": "dos, na hipótese do inciso lI do art. 487 desta Consolidação. (Incluído pela Lei nº 7.093, de 25.4.1983)",
+    "detail": "Referência a inciso inexistente: clt1943:art.487:inc.LI"
+  },
+  {
+    "category": "reference_to_revoked",
+    "severity": "warning",
+    "node_id": "clt1943:art.553:par.2:ali.b",
+    "target_id": "clt1943:art.536",
+    "snippet": "o da faculdade conferida pelo art. 536; (Vide Decreto nº 229, de 1967)",
+    "detail": "Referência a artigo revogado: clt1943:art.536"
+  },
+  {
+    "category": "reference_to_revoked",
+    "severity": "warning",
+    "node_id": "clt1943:art.570:par.unico",
+    "target_id": "clt1943:art.569",
+    "snippet": "rendo a hipótese do artigo anterior, o Sindicato principal terá a denominaç",
+    "detail": "Referência relativa ('artigo anterior') aponta para artigo revogado: clt1943:art.569"
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.39:par.1",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (Junta de Conciliação e Julgamento) em dispositivo vigente",
+    "snippet": "§ 1º - Se não houver acôrdo, a Junta de Conciliação e Julgamento, em sua sentença ordenará que a Secretaria efetue as devidas anotações uma vez transitada em ju"
+  },
+  {
+    "category": "obsolete_currency_or_index",
+    "severity": "info",
+    "node_id": "clt1943:art.75",
+    "detail": "Menção a moeda/indexador extinto (cruzeiros) em dispositivo vigente",
+    "snippet": "Art. 75 - Os infratores dos dispositivos do presente Capítulo incorrerão na multa de cinquenta a cinco mil cruzeiros, segundo a natureza da infração, sua extens"
+  },
+  {
+    "category": "obsolete_currency_or_index",
+    "severity": "info",
+    "node_id": "clt1943:art.120",
+    "detail": "Menção a moeda/indexador extinto (cruzeiros) em dispositivo vigente",
+    "snippet": "Art. 120 - Aquele que infringir qualquer dispositivo concernente ao salário mínimo será passível da multa de cinquenta e dois mil cruzeiros, elevada ao dobro na"
+  },
+  {
+    "category": "obsolete_currency_or_index",
+    "severity": "info",
+    "node_id": "clt1943:art.153",
+    "detail": "Menção a moeda/indexador extinto (BTN) em dispositivo vigente",
+    "snippet": "Art. 153 - As infrações ao disposto neste Capítulo serão punidas com multas de valor igual a 160 BTN por empregado em situação irregular. (Redação dada pela Lei"
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.160:par.1",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (Delegacia Regional do Trabalho) em dispositivo vigente",
+    "snippet": "§ 1º - Nova inspeção deverá ser feita quando ocorrer modificação substancial nas instalações, inclusive equipamentos, que a empresa fica obrigada a comunicar, p"
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.160:par.2",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (Delegacia Regional do Trabalho) em dispositivo vigente",
+    "snippet": "§ 2º - É facultado às empresas solicitar prévia aprovação, pela Delegacia Regional do Trabalho, dos projetos de construção e respectivas instalações. (Incluído "
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.161:par.2",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (Delegacia Regional do Trabalho) em dispositivo vigente",
+    "snippet": "§ 2º - A interdição ou embargo poderão ser requeridos pelo serviço competente da Delegacia Regional do Trabalho e, ainda, por agente da inspeção do trabalho ou "
+  },
+  {
+    "category": "obsolete_currency_or_index",
+    "severity": "info",
+    "node_id": "clt1943:art.327",
+    "detail": "Menção a moeda/indexador extinto (cruzeiros) em dispositivo vigente",
+    "snippet": "Art. 327 - Além dos emolumentos fixados no Capítulo \"Da Identificação Profissional\", o registro do diploma fica sujeito à taxa de Cr$ 30,00 (trinta cruzeiros)."
+  },
+  {
+    "category": "obsolete_currency_or_index",
+    "severity": "info",
+    "node_id": "clt1943:art.347",
+    "detail": "Menção a moeda/indexador extinto (cruzeiros) em dispositivo vigente",
+    "snippet": "Art. 347 - Aqueles que exercerem a profissão de químico sem ter preenchido as condições do art. 325 e suas alíneas, nem promovido o seu registro, nos termos do "
+  },
+  {
+    "category": "obsolete_currency_or_index",
+    "severity": "info",
+    "node_id": "clt1943:art.351",
+    "detail": "Menção a moeda/indexador extinto (cruzeiros) em dispositivo vigente",
+    "snippet": "Art. 351 - Os infratores dos dispositivos do presente Capítulo incorrerão na multa de cinquenta a cinco mil cruzeiros, segundo a natureza da infração, sua exten"
+  },
+  {
+    "category": "obsolete_currency_or_index",
+    "severity": "info",
+    "node_id": "clt1943:art.360:par.1",
+    "detail": "Menção a moeda/indexador extinto (cruzeiros) em dispositivo vigente",
+    "snippet": "§ 1º - As relações terão, na primeira via, o selo de três cruzeiros pela folha inicial e dois cruzeiros por folha excedente, além do selo do Fundo de Educação, "
+  },
+  {
+    "category": "obsolete_currency_or_index",
+    "severity": "info",
+    "node_id": "clt1943:art.364",
+    "detail": "Menção a moeda/indexador extinto (cruzeiros) em dispositivo vigente",
+    "snippet": "Art. 364 - As infrações do presente Capítulo serão punidas com a multa de cem a dez mil cruzeiros."
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.389:par.2",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (LBA) em dispositivo vigente",
+    "snippet": "§ 2º - A exigência do § 1º poderá ser suprida por meio de creches distritais mantidas, diretamente ou mediante convênios, com outras entidades públicas ou priva"
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.397",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (LBA) em dispositivo vigente",
+    "snippet": "Art. 397 - O SESI, o SESC, a LBA e outras entidades públicas destinadas à assistência à infância manterão ou subvencionarão, de acordo com suas possibilidades f"
+  },
+  {
+    "category": "obsolete_currency_or_index",
+    "severity": "info",
+    "node_id": "clt1943:art.401",
+    "detail": "Menção a moeda/indexador extinto (cruzeiros) em dispositivo vigente",
+    "snippet": "Art. 401 - Pela infração de qualquer dispositivo deste Capítulo, será imposta ao empregador a multa de cem a mil cruzeiros, aplicada, nesta Capital, pela autori"
+  },
+  {
+    "category": "obsolete_currency_or_index",
+    "severity": "info",
+    "node_id": "clt1943:art.477:par.8",
+    "detail": "Menção a moeda/indexador extinto (BTN) em dispositivo vigente",
+    "snippet": "§ 8º - A inobservância do disposto no § 6º deste artigo sujeitará o infrator à multa de 160 BTN, por trabalhador, bem assim ao pagamento da multa a favor do emp"
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.551:par.7",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (Delegacia Regional do Trabalho) em dispositivo vigente",
+    "snippet": "§ 7º As entidades sindicais manterão registro específico dos bens de qualquer natureza, de sua propriedade, em livros ou fichas próprias, que atenderão às mesma"
+  },
+  {
+    "category": "obsolete_currency_or_index",
+    "severity": "info",
+    "node_id": "clt1943:art.553:ali.a",
+    "detail": "Menção a moeda/indexador extinto (cruzeiros) em dispositivo vigente",
+    "snippet": "a) multa de Cr$ 100 (cem cruzeiros) e 5.000 (cinco mil cruzeiros), dobrada na reincidência;"
+  },
+  {
+    "category": "obsolete_currency_or_index",
+    "severity": "info",
+    "node_id": "clt1943:art.580:par.2",
+    "detail": "Menção a moeda/indexador extinto (cruzeiro) em dispositivo vigente",
+    "snippet": "§ 2º Para efeito do cálculo de que trata a tabela progressiva inserta no item III deste artigo, considerar-se-á o valor de referência fixado pelo Poder Executiv"
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.580:par.5",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (Delegacia Regional do Trabalho) em dispositivo vigente",
+    "snippet": "§ 5º As entidades ou instituições que não estejam obrigadas ao registro de capital social, consideração, como capital, para efeito do cálculo de que trata a tab"
+  },
+  {
+    "category": "obsolete_currency_or_index",
+    "severity": "info",
+    "node_id": "clt1943:art.598",
+    "detail": "Menção a moeda/indexador extinto (cruzeiros) em dispositivo vigente",
+    "snippet": "Art. 598 - Sem prejuízo da ação criminal e das penalidades previstas no art. 553, serão aplicadas multas de Cr$ 10,00 (dez cruzeiros) a Cr$ 10.000,00 (dez mil c"
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.644:ali.c",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (Juntas de Conciliação e Julgamento) em dispositivo vigente",
+    "snippet": "c) as Juntas de Conciliação e Julgamento ou os Juízos de Direito. (Redação dada pelo Decreto-lei nº 9.797, de 9.9.1946)"
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.647",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (Junta de Conciliação e Julgamento) em dispositivo vigente",
+    "snippet": "Art. 647 - Cada Junta de Conciliação e Julgamento terá a seguinte composição: (Redação dada pelo Decreto-lei nº 9.797, de 9.9.1946)(Vide Constituição Federal de"
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.650",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (Junta de Conciliação e Julgamento) em dispositivo vigente",
+    "snippet": "Art. 650 - A jurisdição de cada Junta de Conciliação e Julgamento abrange todo o território da Comarca em que tem sede, só podendo ser estendida ou restringida "
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.650:par.unico",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (Juntas de Conciliação e Julgamento) em dispositivo vigente",
+    "snippet": "Parágrafo único. As leis locais de Organização Judiciária não influirão sôbre a competência de Juntas de Conciliação e Julgamento já criadas até que lei federal"
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.651",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (Juntas de Conciliação e Julgamento) em dispositivo vigente",
+    "snippet": "Art. 651 - A competência das Juntas de Conciliação e Julgamento é determinada pela localidade onde o empregado, reclamante ou reclamado, prestar serviços ao emp"
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.651:par.2",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (Juntas de Conciliação e Julgamento) em dispositivo vigente",
+    "snippet": "§ 2º - A competência das Juntas de Conciliação e Julgamento, estabelecida neste artigo, estende-se aos dissídios ocorridos em agência ou filial no estrangeiro, "
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.653",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (Juntas de Conciliação e Julgamento) em dispositivo vigente",
+    "snippet": "Art. 653 - Compete, ainda, às Juntas de Conciliação e Julgamento: (Vide Constituição Federal de 1988)"
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.656",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (Juntas de Conciliação e Julgamento) em dispositivo vigente",
+    "snippet": "Art. 656 - O Juiz do Trabalho Substituto, sempre que não estiver substituindo o Juiz-Presidente de Junta, poderá ser designado para atuar nas Juntas de Concilia"
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.662:par.6",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (Juntas de Conciliação e Julgamento) em dispositivo vigente",
+    "snippet": "§ 6º - Em falta de indicação pelos Sindicatos, de nomes para representantes das respectivas categorias profissionais e econômicas nas Juntas de Conciliação e Ju"
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.668",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (Juntas de Conciliação e Julgamento) em dispositivo vigente",
+    "snippet": "Art. 668 - Nas localidades não compreendidas na jurisdição das Juntas de Conciliação e Julgamento, os Juízos de Direito são os órgãos de administração da Justiç"
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.669",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (Juntas de Conciliação e Julgamento) em dispositivo vigente",
+    "snippet": "Art. 669 - A competência dos Juízos de Direito, quando investidos na administração da Justiça do Trabalho, é a mesma das Juntas de Conciliação e Julgamento, na "
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.670",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (juízes classistas) em dispositivo vigente",
+    "snippet": "Art. 670 - Os Tribunais Regionais das 1ª e 2ª Regiões compor-se-ão de onze juízes togados, vitalícios, e de seis juízes classistas, temporários; os da 3ª e 4ª R"
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.670:par.4",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (juízes classistas) em dispositivo vigente",
+    "snippet": "§ 4º Os juízes classistas referidos neste artigo representarão, paritàriamente, empregadores e empregados. (Incluído pela Lei nº 5.442, de 24.5.1968)"
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.670:par.5",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (Juiz classista) em dispositivo vigente",
+    "snippet": "§ 5º Haverá um suplente para cada Juiz classista. (Incluído pela Lei nº 5.442, de 24.5.1968)"
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.682:par.3",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (Juízes classistas) em dispositivo vigente",
+    "snippet": "§ 3º - Na falta ou impedimento de qualquer Juiz representante classista e seu respectivo suplente, é facultado ao Presidente do Tribunal Regional designar um do"
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.693:par.2",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (juízes classistas) em dispositivo vigente",
+    "snippet": "§ 2º - Para nomeação trienal dos juízes classistas, o Presidente do Tribunal Superior do Trabalho publicará edital, com antecedência mínima de 15 (quinze) dias,"
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.702:par.2:ali.a",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (juntas de conciliação e julgamento) em dispositivo vigente",
+    "snippet": "a) julgar, em única instância, os conflitos de jurisdição entre Tribunais Regionais do Trabalho e os que se suscitarem entre juízes de direito ou juntas de conc"
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.702:par.2:ali.b",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (Juntas de Conciliação e julgamento) em dispositivo vigente",
+    "snippet": "b) julgar, em última instância, os recursos de revista interpostos de decisões dos Tribunais Regionais e das Juntas de Conciliação e julgamento ou juízes de dir"
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.707:ali.g",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (Juntas de Conciliação e Julgamento) em dispositivo vigente",
+    "snippet": "g) determinar as alterações que se fizerem necessárias na lotação do pessoal da Justiça do Trabalho, fazendo remoções ex-officio de servidores entre os Tribunai"
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.712",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (Juntas de Conciliação e Julgamento) em dispositivo vigente",
+    "snippet": "Art. 712. Compete especialmente aos secretários das Juntas de Conciliação e Julgamento: (Redação dada pelo Decreto-lei nº 8.737, de 19.1.1946)"
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.713",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (Junta de Conciliação e Julgamento) em dispositivo vigente",
+    "snippet": "Art. 713 - Nas localidades em que existir mais de uma Junta de Conciliação e Julgamento haverá um distribuidor."
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.716",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (Juntas de Conciliação e Julgamento) em dispositivo vigente",
+    "snippet": "Art. 716 - Os cartórios dos Juízos de Direito, investidos na administração da Justiça do Trabalho, têm, para esse fim, as mesmas atribuições e obrigações confer"
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.721",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (Juntas de Conciliação e Julgamento) em dispositivo vigente",
+    "snippet": "Art. 721 - Incumbe aos Oficiais de Justiça e Oficiais de Justiça Avaliadores da Justiça do Trabalho a realização dos atos decorrentes da execução dos julgados d"
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.721:par.1",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (Junta de Conciliação e Julgamento) em dispositivo vigente",
+    "snippet": "§ 1º Para efeito de distribuição dos referidos atos, cada Oficial de Justiça ou Oficial de Justiça Avaliador funcionará perante uma Junta de Conciliação e Julga"
+  },
+  {
+    "category": "obsolete_currency_or_index",
+    "severity": "info",
+    "node_id": "clt1943:art.722:ali.a",
+    "detail": "Menção a moeda/indexador extinto (cruzeiros) em dispositivo vigente",
+    "snippet": "a) multa de cinco mil cruzeiros a cinquenta mil cruzeiros; (Vide Leis nºs 6.986, de 1982 e 6.205, de 1975)"
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.726",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (Junta de Conciliação e Julgamento) em dispositivo vigente",
+    "snippet": "Art. 726 - Aquele que recusar o exercício da função de vogal de Junta de Conciliação e Julgamento ou de Tribunal Regional, sem motivo justificado, incorrerá nas"
+  },
+  {
+    "category": "obsolete_currency_or_index",
+    "severity": "info",
+    "node_id": "clt1943:art.726:ali.a",
+    "detail": "Menção a moeda/indexador extinto (cruzeiros) em dispositivo vigente",
+    "snippet": "a) sendo representante de empregadores, multa de Cr$ 100,00 (cem cruzeiros) a Cr$ 1.000,00 (mil cruzeiros) e suspensão do direito de representação profissional "
+  },
+  {
+    "category": "obsolete_currency_or_index",
+    "severity": "info",
+    "node_id": "clt1943:art.726:ali.b",
+    "detail": "Menção a moeda/indexador extinto (cruzeiros) em dispositivo vigente",
+    "snippet": "b) sendo representante de empregados, multa de Cr$ 100,00 (cem cruzeiros) e suspensão do direito de representação profissional por 2 (dois) a 5 (cinco) anos. (V"
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.727",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (Juntas de Conciliação e Julgamento) em dispositivo vigente",
+    "snippet": "Art. 727 - Os vogais das Juntas de Conciliação e Julgamento, ou dos Tribunais Regionais, que faltarem a 3 (três) reuniões ou sessões consecutivas, sem motivo ju"
+  },
+  {
+    "category": "obsolete_currency_or_index",
+    "severity": "info",
+    "node_id": "clt1943:art.729",
+    "detail": "Menção a moeda/indexador extinto (cruzeiros) em dispositivo vigente",
+    "snippet": "Art. 729 - O empregador que deixar de cumprir decisão passada em julgado sobre a readmissão ou reintegração de empregado, além do pagamento dos salários deste, "
+  },
+  {
+    "category": "obsolete_currency_or_index",
+    "severity": "info",
+    "node_id": "clt1943:art.729:par.1",
+    "detail": "Menção a moeda/indexador extinto (cruzeiros) em dispositivo vigente",
+    "snippet": "§ 1º - O empregador que impedir ou tentar impedir que empregado seu sirva como vogal em Tribunal de Trabalho, ou que perante este preste depoimento, incorrerá n"
+  },
+  {
+    "category": "obsolete_currency_or_index",
+    "severity": "info",
+    "node_id": "clt1943:art.730",
+    "detail": "Menção a moeda/indexador extinto (cruzeiros) em dispositivo vigente",
+    "snippet": "Art. 730 - Aqueles que se recusarem a depor como testemunhas, sem motivo justificado, incorrerão na multa de Cr$ 50,00 (cinquenta cruzeiros) a Cr$ 500,00 (quinh"
+  },
+  {
+    "category": "obsolete_currency_or_index",
+    "severity": "info",
+    "node_id": "clt1943:art.733",
+    "detail": "Menção a moeda/indexador extinto (cruzeiros) em dispositivo vigente",
+    "snippet": "Art. 733 - As infrações de disposições deste Título, para as quais não haja penalidades cominadas, serão punidas com a multa de Cr$ 50,00 (cinquenta cruzeiros) "
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.783",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (Juntas de Conciliação e Julgamento) em dispositivo vigente",
+    "snippet": "Art. 783 - A distribuição das reclamações será feita entre as Juntas de Conciliação e Julgamento, ou os Juízes de Direito do Cível, nos casos previstos no art. "
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.802:par.1",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (Juntas de Conciliação e Julgamento) em dispositivo vigente",
+    "snippet": "§ 1º - Nas Juntas de Conciliação e Julgamento e nos Tribunais Regionais, julgada procedente a exceção de suspeição, será logo convocado para a mesma audiência o"
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.803:ali.a",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (Juntas de Conciliação e Julgamento) em dispositivo vigente",
+    "snippet": "a) Juntas de Conciliação e Julgamento e Juízes de Direito investidos na administração da Justiça do Trabalho;"
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.837",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (Junta de Conciliação e Julgamento) em dispositivo vigente",
+    "snippet": "Art. 837 - Nas localidades em que houver apenas 1 (uma) Junta de Conciliação e Julgamento, ou 1 (um) escrivão do cível, a reclamação será apresentada diretament"
+  },
+  {
+    "category": "obsolete_institution",
+    "severity": "info",
+    "node_id": "clt1943:art.852-B:inc.III",
+    "detail": "Menção a órgão/estrutura extinta ou transformada (Junta de Conciliação e Julgamento) em dispositivo vigente",
+    "snippet": "III - a apreciação da reclamação deverá ocorrer no prazo máximo de quinze dias do seu ajuizamento, podendo constar de pauta especial, se necessário, de acordo c"
+  },
+  {
+    "category": "external_revoked_law",
+    "severity": "warning",
+    "node_id": "clt1943:art.836",
+    "target_id": "Lei nº 5.869/1973 (CPC/1973, revogada pela Lei nº 13.105/2015)",
+    "detail": "Menção a diploma federal já revogado: Lei nº 5.869/1973 (CPC/1973, revogada pela Lei nº 13.105/2015)",
+    "snippet": "Art. 836. É vedado aos órgãos da Justiça do Trabalho conhecer de questões já decididas, excetuados os casos expressamente previstos neste Título e a ação rescis"
+  },
+  {
+    "category": "external_revoked_law",
+    "severity": "warning",
+    "node_id": "clt1943:art.896-B",
+    "target_id": "Lei nº 5.869/1973 (CPC/1973, revogada pela Lei nº 13.105/2015)",
+    "detail": "Menção a diploma federal já revogado: Lei nº 5.869/1973 (CPC/1973, revogada pela Lei nº 13.105/2015)",
+    "snippet": "Art. 896-B. Aplicam-se ao recurso de revista, no que couber, as normas da Lei no 5.869, de 11 de janeiro de 1973 (Código de Processo Civil), relativas ao julgam"
+  },
+  {
+    "category": "external_revoked_law",
+    "severity": "warning",
+    "node_id": "clt1943:art.896-C:par.8",
+    "target_id": "Lei nº 5.869/1973 (CPC/1973, revogada pela Lei nº 13.105/2015)",
+    "detail": "Menção a diploma federal já revogado: Lei nº 5.869/1973 (CPC/1973, revogada pela Lei nº 13.105/2015)",
+    "snippet": "§ 8o O relator poderá admitir manifestação de pessoa, órgão ou entidade com interesse na controvérsia, inclusive como assistente simples, na forma da Lei nº 5.8"
+  },
+  {
+    "category": "external_revoked_law",
+    "severity": "warning",
+    "node_id": "clt1943:art.896-C:par.14",
+    "target_id": "Lei nº 5.869/1973 (CPC/1973, revogada pela Lei nº 13.105/2015)",
+    "detail": "Menção a diploma federal já revogado: Lei nº 5.869/1973 (CPC/1973, revogada pela Lei nº 13.105/2015)",
+    "snippet": "§ 14. Aos recursos extraordinários interpostos perante o Tribunal Superior do Trabalho será aplicado o procedimento previsto no art. 543-B da Lei nº 5.869, de 1"
+  }
+]

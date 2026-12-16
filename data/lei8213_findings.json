@@ -1,0 +1,79 @@
+[
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lei8213:art.122",
+    "detail": "ID duplicado na AST: lei8213:art.122"
+  },
+  {
+    "category": "paragrafo_unico_com_outros",
+    "severity": "error",
+    "node_id": "lei8213:art.71",
+    "detail": "Artigo possui 'Parágrafo único' junto com outros 2 parágrafos"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lei8213:art.71:par.2",
+    "detail": "Salto na numeração de parágrafos: de § 0 para § 2"
+  },
+  {
+    "category": "paragrafo_unico_com_outros",
+    "severity": "error",
+    "node_id": "lei8213:art.96",
+    "detail": "Artigo possui 'Parágrafo único' junto com outros 2 parágrafos"
+  },
+  {
+    "category": "reference_to_revoked",
+    "severity": "warning",
+    "node_id": "lei8213:art.43",
+    "target_id": "lei8213:art.43:par.3",
+    "snippet": "vado o disposto nos §§ 1º, 2º e 3º deste artigo.",
+    "detail": "Autorreferência plural a parágrafo revogado: lei8213:art.43:par.3"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "lei8213:art.96:inc.IX",
+    "target_id": "lei8213:art.40:par.4",
+    "snippet": "eciais referidas no § 4º do art. 40 e no § 1º do art. 201 da Constituição Federal, os períodos reconhecidos pelo regime previdenciário de origem como de tempo especial, sem conversão em tempo comum, deverão estar in",
+    "detail": "Referência a parágrafo inexistente: lei8213:art.40:par.4"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lei8213:art.126:inc.I",
+    "target_id": "lei8213:art.126-A",
+    "snippet": "os recursos a que se refere o art. 126-A; (Redação dada pela Medida Provisória nº 1.113, de 2022)",
+    "detail": "Referência a artigo inexistente: lei8213:art.126-A"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lei8213:art.144",
+    "target_id": "lei8213:art.147",
+    "snippet": "Art. 144. a Art. 147. (Revogado pela Medida Provisória nº 2.187-13, de 2001)",
+    "detail": "Referência a artigo inexistente: lei8213:art.147"
+  },
+  {
+    "category": "obsolete_currency_or_index",
+    "severity": "info",
+    "node_id": "lei8213:art.66:inc.I",
+    "detail": "Menção a moeda/indexador extinto (cruzeiros) em dispositivo vigente",
+    "snippet": "I - Cr$ 1.360,00 (um mil trezentos e sessenta cruzeiros) , para o segurado com remuneração mensal não superior a Cr$ 51.000,00 (cinqüenta e um mil cruzeiros); A"
+  },
+  {
+    "category": "obsolete_currency_or_index",
+    "severity": "info",
+    "node_id": "lei8213:art.66:inc.II",
+    "detail": "Menção a moeda/indexador extinto (cruzeiros) em dispositivo vigente",
+    "snippet": "II - Cr$ 170,00 (cento e setenta cruzeiros), para o segurado com remuneração mensal superior a Cr$ 51.000,00 (cinqüenta e um mil cruzeiros). Atualizações decorr"
+  },
+  {
+    "category": "obsolete_currency_or_index",
+    "severity": "info",
+    "node_id": "lei8213:art.133",
+    "detail": "Menção a moeda/indexador extinto (cruzeiros) em dispositivo vigente",
+    "snippet": "Art. 133. A infração a qualquer dispositivo desta Lei, para a qual não haja penalidade expressamente cominada, sujeita o responsável, conforme a gravidade da in"
+  }
+]

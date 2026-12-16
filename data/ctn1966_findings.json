@@ -1,0 +1,112 @@
+[
+  {
+    "category": "paragrafo_unico_com_outros",
+    "severity": "error",
+    "node_id": "ctn1966:art.205",
+    "detail": "Artigo possui 'Parágrafo único' junto com outros 2 parágrafos"
+  },
+  {
+    "category": "reference_to_revoked",
+    "severity": "warning",
+    "node_id": "ctn1966:art.36",
+    "target_id": "ctn1966:art.35-A",
+    "snippet": "reitos referidos no artigo anterior:",
+    "detail": "Referência relativa ('artigo anterior') aponta para artigo revogado: ctn1966:art.35-A"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "ctn1966:art.74:inc.III",
+    "target_id": "ctn1966:art.52",
+    "snippet": "circulação, como definida no art. 52;",
+    "detail": "Referência a artigo inexistente: ctn1966:art.52"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "ctn1966:art.90",
+    "target_id": "ctn1966:art.88:inc.II",
+    "snippet": ", a que se refere o inciso II do art. 88, será estabelecido da seguinte forma:",
+    "detail": "Referência a inciso inexistente: ctn1966:art.88:inc.II"
+  },
+  {
+    "category": "reference_to_revoked",
+    "severity": "warning",
+    "node_id": "ctn1966:art.90",
+    "target_id": "ctn1966:art.88",
+    "snippet": "que se refere o inciso II do art. 88, será estabelecido da seguinte forma:",
+    "detail": "Referência a artigo revogado: ctn1966:art.88"
+  },
+  {
+    "category": "reference_to_revoked",
+    "severity": "warning",
+    "node_id": "ctn1966:art.91",
+    "target_id": "ctn1966:art.86",
+    "snippet": "Municípios a que se refere o art. 86, serão atribuídos: (Redação dada pelo Ato Complementar nº 35, de 1967)",
+    "detail": "Referência a artigo revogado: ctn1966:art.86"
+  },
+  {
+    "category": "reference_to_revoked",
+    "severity": "warning",
+    "node_id": "ctn1966:art.97:inc.II",
+    "target_id": "ctn1966:art.39",
+    "snippet": "ão, ressalvado o disposto nos arts. 21, 26, 39, 57 e 65;",
+    "detail": "Referência plural/intervalo a artigo revogado: ctn1966:art.39"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "ctn1966:art.97:inc.II",
+    "target_id": "ctn1966:art.57",
+    "snippet": "ão, ressalvado o disposto nos arts. 21, 26, 39, 57 e 65;",
+    "detail": "Referência plural/intervalo a artigo inexistente: ctn1966:art.57"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "ctn1966:art.97:inc.III",
+    "target_id": "ctn1966:art.52:par.3",
+    "snippet": "osto no inciso I do § 3º do art. 52, e do seu sujeito passivo;",
+    "detail": "Referência a parágrafo inexistente: ctn1966:art.52:par.3"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "ctn1966:art.97:inc.III",
+    "target_id": "ctn1966:art.52",
+    "snippet": "sposto no inciso I do § 3º do art. 52, e do seu sujeito passivo;",
+    "detail": "Referência a artigo inexistente: ctn1966:art.52"
+  },
+  {
+    "category": "reference_to_revoked",
+    "severity": "warning",
+    "node_id": "ctn1966:art.97:inc.IV",
+    "target_id": "ctn1966:art.39",
+    "snippet": "lo, ressalvado o disposto nos arts. 21, 26, 39, 57 e 65;",
+    "detail": "Referência plural/intervalo a artigo revogado: ctn1966:art.39"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "ctn1966:art.97:inc.IV",
+    "target_id": "ctn1966:art.57",
+    "snippet": "lo, ressalvado o disposto nos arts. 21, 26, 39, 57 e 65;",
+    "detail": "Referência plural/intervalo a artigo inexistente: ctn1966:art.57"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "ctn1966:art.217",
+    "target_id": "ctn1966:art.54",
+    "snippet": "arágrafo único, bem como a do art. 54 da Lei 5.025, de 10 de junho de 1966, não excluem a incidência e a exigibilidade: (Incluído pelo Decreto-lei nº 27, de 1966)",
+    "detail": "Referência a artigo inexistente: ctn1966:art.54"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "ctn1966:art.217:inc.V",
+    "target_id": "ctn1966:art.34:par.2",
+    "snippet": "ições enumeradas no § 2º do art. 34 da Lei 4.863, de 29 de novembro de 1965, com as alterações decorrentes do disposto nos arts 22 e 23 da Lei 5.107, de 13 de setembro de 1966, e outras de fins sociais criadas por l",
+    "detail": "Referência a parágrafo inexistente: ctn1966:art.34:par.2"
+  }
+]

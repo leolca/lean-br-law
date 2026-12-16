@@ -1,0 +1,29 @@
+[
+  {
+    "category": "paragrafo_unico_com_outros",
+    "severity": "error",
+    "node_id": "cp1940:art.216-A",
+    "detail": "Artigo possui 'Parágrafo único' junto com outros 1 parágrafos"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "cp1940:art.216-A:par.2",
+    "detail": "Salto na numeração de parágrafos: de § 0 para § 2"
+  },
+  {
+    "category": "reference_to_revoked",
+    "severity": "warning",
+    "node_id": "cp1940:art.147-A:par.1:inc.II",
+    "target_id": "cp1940:art.121:par.2-A",
+    "snippet": "nino, nos termos do § 2º-A do art. 121 deste Código; (Incluído pela Lei nº 14.132, de 2021)",
+    "detail": "Referência a dispositivo revogado: cp1940:art.121:par.2-A"
+  },
+  {
+    "category": "obsolete_currency_or_index",
+    "severity": "info",
+    "node_id": "cp1940:art.11",
+    "detail": "Menção a moeda/indexador extinto (cruzeiro) em dispositivo vigente",
+    "snippet": "Art. 11 - Desprezam-se, nas penas privativas de liberdade e nas restritivas de direitos, as frações de dia, e, na pena de multa, as frações de cruzeiro. (Redaçã"
+  }
+]

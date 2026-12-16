@@ -1,0 +1,2311 @@
+[
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.11:par.8",
+    "detail": "ID duplicado na AST: lc214:art.11:par.8"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.22:par.8",
+    "detail": "ID duplicado na AST: lc214:art.22:par.8"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.22:par.9",
+    "detail": "ID duplicado na AST: lc214:art.22:par.9"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.26:par.7",
+    "detail": "ID duplicado na AST: lc214:art.26:par.7"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.33:par.5",
+    "detail": "ID duplicado na AST: lc214:art.33:par.5"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.57:par.4",
+    "detail": "ID duplicado na AST: lc214:art.57:par.4"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.57:par.6",
+    "detail": "ID duplicado na AST: lc214:art.57:par.6"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.57:par.7",
+    "detail": "ID duplicado na AST: lc214:art.57:par.7"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.64:par.5:inc.I:ali.b",
+    "detail": "ID duplicado na AST: lc214:art.64:par.5:inc.I:ali.b"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.64:par.7",
+    "detail": "ID duplicado na AST: lc214:art.64:par.7"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.80:par.2",
+    "detail": "ID duplicado na AST: lc214:art.80:par.2"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.80:par.3",
+    "detail": "ID duplicado na AST: lc214:art.80:par.3"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.80:par.6",
+    "detail": "ID duplicado na AST: lc214:art.80:par.6"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.149:par.3",
+    "detail": "ID duplicado na AST: lc214:art.149:par.3"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.233:par.1",
+    "detail": "ID duplicado na AST: lc214:art.233:par.1"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.233:par.2",
+    "detail": "ID duplicado na AST: lc214:art.233:par.2"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.233:par.4",
+    "detail": "ID duplicado na AST: lc214:art.233:par.4"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.233:par.5",
+    "detail": "ID duplicado na AST: lc214:art.233:par.5"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.233:par.7",
+    "detail": "ID duplicado na AST: lc214:art.233:par.7"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.233:par.8",
+    "detail": "ID duplicado na AST: lc214:art.233:par.8"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.444:par.4:inc.II",
+    "detail": "ID duplicado na AST: lc214:art.444:par.4:inc.II"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.462:par.4:inc.II",
+    "detail": "ID duplicado na AST: lc214:art.462:par.4:inc.II"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.481:par.3",
+    "detail": "ID duplicado na AST: lc214:art.481:par.3"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.481:par.6",
+    "detail": "ID duplicado na AST: lc214:art.481:par.6"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.481:par.7",
+    "detail": "ID duplicado na AST: lc214:art.481:par.7"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.481:par.8",
+    "detail": "ID duplicado na AST: lc214:art.481:par.8"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.481:par.9",
+    "detail": "ID duplicado na AST: lc214:art.481:par.9"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.481:par.10",
+    "detail": "ID duplicado na AST: lc214:art.481:par.10"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.516:par.1",
+    "detail": "ID duplicado na AST: lc214:art.516:par.1"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.516:par.3",
+    "detail": "ID duplicado na AST: lc214:art.516:par.3"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.516:par.4-A",
+    "detail": "ID duplicado na AST: lc214:art.516:par.4-A"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.516:par.1",
+    "detail": "ID duplicado na AST: lc214:art.516:par.1"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.516:par.3",
+    "detail": "ID duplicado na AST: lc214:art.516:par.3"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.516:par.3:inc.II",
+    "detail": "ID duplicado na AST: lc214:art.516:par.3:inc.II"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.516:par.4",
+    "detail": "ID duplicado na AST: lc214:art.516:par.4"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.517:par.11",
+    "detail": "ID duplicado na AST: lc214:art.517:par.11"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.517:par.1",
+    "detail": "ID duplicado na AST: lc214:art.517:par.1"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.517:par.1-A",
+    "detail": "ID duplicado na AST: lc214:art.517:par.1-A"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.517:par.10",
+    "detail": "ID duplicado na AST: lc214:art.517:par.10"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.517:par.3",
+    "detail": "ID duplicado na AST: lc214:art.517:par.3"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.517:par.14-A",
+    "detail": "ID duplicado na AST: lc214:art.517:par.14-A"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.517:par.1",
+    "detail": "ID duplicado na AST: lc214:art.517:par.1"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.517:par.1-A",
+    "detail": "ID duplicado na AST: lc214:art.517:par.1-A"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.517:par.2",
+    "detail": "ID duplicado na AST: lc214:art.517:par.2"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.517:par.3",
+    "detail": "ID duplicado na AST: lc214:art.517:par.3"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.517:par.4",
+    "detail": "ID duplicado na AST: lc214:art.517:par.4"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.517:par.4:inc.I",
+    "detail": "ID duplicado na AST: lc214:art.517:par.4:inc.I"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.517:par.2",
+    "detail": "ID duplicado na AST: lc214:art.517:par.2"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.517:par.9",
+    "detail": "ID duplicado na AST: lc214:art.517:par.9"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.517:par.1",
+    "detail": "ID duplicado na AST: lc214:art.517:par.1"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.517:par.6",
+    "detail": "ID duplicado na AST: lc214:art.517:par.6"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.517:par.10",
+    "detail": "ID duplicado na AST: lc214:art.517:par.10"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.517:par.3",
+    "detail": "ID duplicado na AST: lc214:art.517:par.3"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.517:par.3",
+    "detail": "ID duplicado na AST: lc214:art.517:par.3"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.517:par.3",
+    "detail": "ID duplicado na AST: lc214:art.517:par.3"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.517:par.5",
+    "detail": "ID duplicado na AST: lc214:art.517:par.5"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.517:par.4",
+    "detail": "ID duplicado na AST: lc214:art.517:par.4"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.517:par.4:inc.I",
+    "detail": "ID duplicado na AST: lc214:art.517:par.4:inc.I"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.518:par.3",
+    "detail": "ID duplicado na AST: lc214:art.518:par.3"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.518:par.3",
+    "detail": "ID duplicado na AST: lc214:art.518:par.3"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.530:par.unico",
+    "detail": "ID duplicado na AST: lc214:art.530:par.unico"
+  },
+  {
+    "category": "duplicate_id",
+    "severity": "error",
+    "node_id": "lc214:art.530:par.unico:inc.II",
+    "detail": "ID duplicado na AST: lc214:art.530:par.unico:inc.II"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.496:inc.IV",
+    "detail": "Salto na numeração de incisos: de 0 para IV (4)"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.496:inc.IV:ali.b",
+    "detail": "Salto na numeração de alíneas: de 0 para b"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.499:inc.V",
+    "detail": "Salto na numeração de incisos: de 0 para V (5)"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.503:par.9-A",
+    "detail": "Salto na numeração de parágrafos: de § 0 para § 9-A"
+  },
+  {
+    "category": "paragrafo_unico_com_outros",
+    "severity": "error",
+    "node_id": "lc214:art.509",
+    "detail": "Artigo possui 'Parágrafo único' junto com outros 1 parágrafos"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.509:par.3",
+    "detail": "Salto na numeração de parágrafos: de § 0 para § 3"
+  },
+  {
+    "category": "paragrafo_unico_com_outros",
+    "severity": "error",
+    "node_id": "lc214:art.510",
+    "detail": "Artigo possui 'Parágrafo único' junto com outros 2 parágrafos"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.510:par.6",
+    "detail": "Salto na numeração de parágrafos: de § 0 para § 6"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.510:par.8",
+    "detail": "Salto na numeração de parágrafos: de § 6 para § 8"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.513:par.6",
+    "detail": "Salto na numeração de parágrafos: de § 0 para § 6"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.513:par.11",
+    "detail": "Salto na numeração de parágrafos: de § 6 para § 11"
+  },
+  {
+    "category": "paragrafo_unico_com_outros",
+    "severity": "error",
+    "node_id": "lc214:art.516",
+    "detail": "Artigo possui 'Parágrafo único' junto com outros 17 parágrafos"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.516:par.4-A",
+    "detail": "Salto na numeração de parágrafos: de § 0 para § 4-A"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.516:par.8",
+    "detail": "Salto na numeração de parágrafos: de § 4 para § 8"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.516:par.19",
+    "detail": "Salto na numeração de parágrafos: de § 8 para § 19"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.516:inc.IV",
+    "detail": "Salto na numeração de incisos: de 0 para IV (4)"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.516:par.4:inc.V",
+    "detail": "Salto na numeração de incisos: de 0 para V (5)"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.516:par.4:inc.XII",
+    "detail": "Salto na numeração de incisos: de 5 para XII (12)"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.516:par.3:inc.II",
+    "detail": "Salto na numeração de incisos: de 0 para II (2)"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.516:par.3:inc.XV",
+    "detail": "Salto na numeração de incisos: de 2 para XV (15)"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.516:par.unico:inc.II",
+    "detail": "Salto na numeração de incisos: de 0 para II (2)"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.516:par.4-A:inc.II",
+    "detail": "Salto na numeração de incisos: de 0 para II (2)"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.517:par.11",
+    "detail": "Salto na numeração de parágrafos: de § 1 para § 11"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.517:par.13",
+    "detail": "Salto na numeração de parágrafos: de § 11 para § 13"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.517:par.15",
+    "detail": "Salto na numeração de parágrafos: de § 13 para § 15"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.517:par.24",
+    "detail": "Salto na numeração de parágrafos: de § 17 para § 24"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.517:par.15:inc.IX",
+    "detail": "Salto na numeração de incisos: de 0 para IX (9)"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.517:par.1:inc.XII-A",
+    "detail": "Salto na numeração de incisos: de 0 para XII-A (12)"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.517:par.1:inc.XIV-A",
+    "detail": "Salto na numeração de incisos: de 12 para XIV-A (14)"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.517:par.3:inc.IV",
+    "detail": "Salto na numeração de incisos: de 0 para IV (4)"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.517:par.3:inc.V:ali.d",
+    "detail": "Salto na numeração de alíneas: de 0 para d"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.517:par.6:inc.II",
+    "detail": "Salto na numeração de incisos: de 0 para II (2)"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.517:par.5:inc.VI",
+    "detail": "Salto na numeração de incisos: de 0 para VI (6)"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.518:par.11",
+    "detail": "Salto na numeração de parágrafos: de § 0 para § 11"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.518:par.3:inc.IV",
+    "detail": "Salto na numeração de incisos: de 0 para IV (4)"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.518:par.3:inc.IV:ali.b",
+    "detail": "Salto na numeração de alíneas: de 0 para b"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.522:par.4",
+    "detail": "Salto na numeração de parágrafos: de § 0 para § 4"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.522:par.7",
+    "detail": "Salto na numeração de parágrafos: de § 4 para § 7"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.525:par.7",
+    "detail": "Salto na numeração de parágrafos: de § 0 para § 7"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.528:par.3",
+    "detail": "Salto na numeração de parágrafos: de § 0 para § 3"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.529:par.4",
+    "detail": "Salto na numeração de parágrafos: de § 0 para § 4"
+  },
+  {
+    "category": "paragrafo_unico_com_outros",
+    "severity": "error",
+    "node_id": "lc214:art.530",
+    "detail": "Artigo possui 'Parágrafo único' junto com outros 1 parágrafos"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.530:inc.III",
+    "detail": "Salto na numeração de incisos: de 0 para III (3)"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.530:par.unico:inc.II",
+    "detail": "Salto na numeração de incisos: de 0 para II (2)"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.532:par.2",
+    "detail": "Salto na numeração de parágrafos: de § 0 para § 2"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.532:par.8",
+    "detail": "Salto na numeração de parágrafos: de § 2 para § 8"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.533:par.3",
+    "detail": "Salto na numeração de parágrafos: de § 0 para § 3"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.535:inc.IV",
+    "detail": "Salto na numeração de incisos: de 0 para IV (4)"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.537:par.4",
+    "detail": "Salto na numeração de parágrafos: de § 1 para § 4"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.537:par.10",
+    "detail": "Salto na numeração de parágrafos: de § 4 para § 10"
+  },
+  {
+    "category": "numbering_gap",
+    "severity": "warning",
+    "node_id": "lc214:art.537:par.1:inc.IV",
+    "detail": "Salto na numeração de incisos: de 0 para IV (4)"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.6ºO:inc.III",
+    "target_id": "lc214:art.5",
+    "snippet": "sto no inciso III do caput do art. 5º desta Lei Complementar;",
+    "detail": "Referência a artigo inexistente: lc214:art.5"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.6ºO:inc.IV",
+    "target_id": "lc214:art.5",
+    "snippet": "osto no inciso III do caputdo art. 5º desta Lei Complementar;",
+    "detail": "Referência a artigo inexistente: lc214:art.5"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.6ºO:inc.VI",
+    "target_id": "lc214:art.5",
+    "snippet": "osto no inciso III do caputdo art. 5º desta Lei Complementar;",
+    "detail": "Referência a artigo inexistente: lc214:art.5"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.6ºO:inc.XI",
+    "target_id": "lc214:art.5",
+    "snippet": "osto no inciso III do caputdo art. 5º desta Lei Complementar.",
+    "detail": "Referência a artigo inexistente: lc214:art.5"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.12:par.4:inc.IV",
+    "target_id": "lc214:art.5",
+    "snippet": "ermos do inciso IV do caputdo art. 5º, observado o disposto nos seus §§ 2º a 7º.",
+    "detail": "Referência a artigo inexistente: lc214:art.5"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "lc214:art.24:par.1",
+    "target_id": "lc214:art.9:par.1",
+    "snippet": "dade de que trata o § 1º do art. 9º desta Lei Complementar não exime a empresa pública prestadora de serviço postal da responsabilidade solidária nas hipóteses previstas no inciso II do caput deste artigo.",
+    "detail": "Referência a parágrafo inexistente: lc214:art.9:par.1"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.24:par.1",
+    "target_id": "lc214:art.9",
+    "snippet": "nidade de que trata o § 1º do art. 9º desta Lei Complementar não exime a empresa pública prestadora de serviço postal da responsabilidade solidária nas hipóteses previstas no inciso II do caput deste artigo.",
+    "detail": "Referência a artigo inexistente: lc214:art.9"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.51:par.2:inc.II",
+    "target_id": "lc214:art.9",
+    "snippet": "os incisos IV e VI do caputdo art. 9º desta Lei Complementar.",
+    "detail": "Referência a artigo inexistente: lc214:art.9"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.156:par.unico:inc.II",
+    "target_id": "lc214:art.9",
+    "snippet": "ista no inciso III do caputdo art. 9º desta Lei Complementar para as operações realizadas por instituições de educação e de assistência social sem fins lucrativos.",
+    "detail": "Referência a artigo inexistente: lc214:art.9"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.232:par.2",
+    "target_id": "lc214:art.5",
+    "snippet": "me definidas no §§ 2º a 6o do art. 5º desta Lei Complementar.",
+    "detail": "Referência a artigo inexistente: lc214:art.5"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.232:par.2",
+    "target_id": "lc214:art.5:par.2",
+    "snippet": "nforme definidas no §§ 2º a 6o do art. 5º desta Lei Complementar.",
+    "detail": "Referência plural a parágrafo inexistente: lc214:art.5:par.2"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.232:par.2",
+    "target_id": "lc214:art.5:par.3",
+    "snippet": "nforme definidas no §§ 2º a 6o do art. 5º desta Lei Complementar.",
+    "detail": "Referência plural a parágrafo inexistente: lc214:art.5:par.3"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.232:par.2",
+    "target_id": "lc214:art.5:par.4",
+    "snippet": "nforme definidas no §§ 2º a 6o do art. 5º desta Lei Complementar.",
+    "detail": "Referência plural a parágrafo inexistente: lc214:art.5:par.4"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.232:par.2",
+    "target_id": "lc214:art.5:par.5",
+    "snippet": "nforme definidas no §§ 2º a 6o do art. 5º desta Lei Complementar.",
+    "detail": "Referência plural a parágrafo inexistente: lc214:art.5:par.5"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.232:par.2",
+    "target_id": "lc214:art.5:par.6",
+    "snippet": "nforme definidas no §§ 2º a 6o do art. 5º desta Lei Complementar.",
+    "detail": "Referência plural a parágrafo inexistente: lc214:art.5:par.6"
+  },
+  {
+    "category": "reference_to_revoked",
+    "severity": "warning",
+    "node_id": "lc214:art.252:par.7",
+    "target_id": "lc214:art.57:par.4",
+    "snippet": "ca-se o disposto no § 4º do art. 57 desta Lei Complementar às operações de alienação, locação, cessão onerosa e arrendamento de bem imóvel de propriedade de pessoa física sujeita ao regime regular do IBS e da CBS qu",
+    "detail": "Referência a dispositivo revogado: lc214:art.57:par.4"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.343:par.unico:inc.I",
+    "target_id": "lc214:art.156-B",
+    "snippet": "Gestor do IBS, nos termos do art. 156-B, § 2º, III, da Constituição Federal; e",
+    "detail": "Referência a artigo inexistente: lc214:art.156-B"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.387:inc.II",
+    "target_id": "lc214:art.1193",
+    "snippet": "il, e observado o disposto no art. 1.193 do mesmo diploma legal;",
+    "detail": "Referência a artigo inexistente: lc214:art.1193"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "lc214:art.412:inc.I",
+    "target_id": "lc214:art.4:par.2",
+    "snippet": "incisos I a VIII do § 2º do art. 4º desta Lei Complementar;",
+    "detail": "Referência a parágrafo inexistente: lc214:art.4:par.2"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.412:inc.I",
+    "target_id": "lc214:art.4",
+    "snippet": "s incisos I a VIII do § 2º do art. 4º desta Lei Complementar;",
+    "detail": "Referência a artigo inexistente: lc214:art.4"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.416:par.unico",
+    "target_id": "lc214:art.5",
+    "snippet": "as definidas no §§ 2º a 5º do art. 5º desta Lei Complementar.",
+    "detail": "Referência a artigo inexistente: lc214:art.5"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.416:par.unico",
+    "target_id": "lc214:art.5:par.2",
+    "snippet": "quelas definidas no §§ 2º a 5º do art. 5º desta Lei Complementar.",
+    "detail": "Referência plural a parágrafo inexistente: lc214:art.5:par.2"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.416:par.unico",
+    "target_id": "lc214:art.5:par.3",
+    "snippet": "quelas definidas no §§ 2º a 5º do art. 5º desta Lei Complementar.",
+    "detail": "Referência plural a parágrafo inexistente: lc214:art.5:par.3"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.416:par.unico",
+    "target_id": "lc214:art.5:par.4",
+    "snippet": "quelas definidas no §§ 2º a 5º do art. 5º desta Lei Complementar.",
+    "detail": "Referência plural a parágrafo inexistente: lc214:art.5:par.4"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.416:par.unico",
+    "target_id": "lc214:art.5:par.5",
+    "snippet": "quelas definidas no §§ 2º a 5º do art. 5º desta Lei Complementar.",
+    "detail": "Referência plural a parágrafo inexistente: lc214:art.5:par.5"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.457",
+    "target_id": "cf:art.92-B",
+    "snippet": "conforme previsão do caputdo art. 92-B do ADCT da Constituição Federal, devendo observar que:",
+    "detail": "Referência a artigo inexistente: cf:art.92-B"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "lc214:art.471-C:inc.VI",
+    "target_id": "lc214:art.5:par.7",
+    "snippet": "adas, nos termos do § 7º do art. 5º desta Lei Complementar; (Incluído pela Lei Complementar nº 227, de 2026)",
+    "detail": "Referência a parágrafo inexistente: lc214:art.5:par.7"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.471-C:inc.VI",
+    "target_id": "lc214:art.5",
+    "snippet": "onadas, nos termos do § 7º do art. 5º desta Lei Complementar; (Incluído pela Lei Complementar nº 227, de 2026)",
+    "detail": "Referência a artigo inexistente: lc214:art.5"
+  },
+  {
+    "category": "reference_to_revoked",
+    "severity": "warning",
+    "node_id": "lc214:art.481:par.7",
+    "target_id": "lc214:art.481:par.6",
+    "snippet": "eleito na forma dos §§ 5º e 6º deste artigo poderá ser: (Revogado pela Lei Compleme",
+    "detail": "Autorreferência plural a parágrafo revogado: lc214:art.481:par.6"
+  },
+  {
+    "category": "reference_to_revoked",
+    "severity": "warning",
+    "node_id": "lc214:art.482:par.2:inc.II",
+    "target_id": "lc214:art.481:par.7",
+    "snippet": "a forma prevista no § 7º do art. 481 desta Lei Complementar; e (Revogado pela Lei Complementar nº 227, de 2026)",
+    "detail": "Referência a dispositivo revogado: lc214:art.481:par.7"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "lc214:art.485:par.6",
+    "target_id": "lc214:art.4:par.4",
+    "snippet": "a forma prevista no § 4º do art. 4º da Lei Federal nº 10.931 de 2004 deverão ser estornados pela incorporadora.",
+    "detail": "Referência a parágrafo inexistente: lc214:art.4:par.4"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.485:par.6",
+    "target_id": "lc214:art.4",
+    "snippet": "na forma prevista no § 4º do art. 4º da Lei Federal nº 10.931 de 2004 deverão ser estornados pela incorporadora.",
+    "detail": "Referência a artigo inexistente: lc214:art.4"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "lc214:art.510:par.unico",
+    "target_id": "lc214:art.4:par.6",
+    "snippet": "nto) de que trata o § 6º do art. 4º será considerado para os fins do caput:",
+    "detail": "Referência a parágrafo inexistente: lc214:art.4:par.6"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.510:par.unico",
+    "target_id": "lc214:art.4",
+    "snippet": "cento) de que trata o § 6º do art. 4º será considerado para os fins do caput:",
+    "detail": "Referência a artigo inexistente: lc214:art.4"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.515:par.1",
+    "target_id": "lc214:art.2",
+    "snippet": "s as condições de que trata o art. 2º desta Lei, observado que:",
+    "detail": "Referência a artigo inexistente: lc214:art.2"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.515:par.1:inc.I",
+    "target_id": "lc214:art.2",
+    "snippet": "de exportações de que trata o art. 2º desta Lei será apurado considerando-se a média obtida, a partir do ano-calendário subsequente ao do início de utilização dos bens adquiridos no âmbito do Repes, durante o período",
+    "detail": "Referência a artigo inexistente: lc214:art.2"
+  },
+  {
+    "category": "broken_self_reference",
+    "severity": "error",
+    "node_id": "lc214:art.515:par.1:inc.II",
+    "target_id": "lc214:art.515:inc.I",
+    "snippet": "o a que se refere o inciso I deste artigo não poderá ser superior a 1 (um) ano, c",
+    "detail": "Autorreferência inexistente: lc214:art.515:inc.I"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.516:par.19",
+    "target_id": "lc214:art.18-A",
+    "snippet": "dades de que trata o capute o art. 18-A, ainda que em inscrições cadastrais distintas ou na qualidade de contribuinte individual, em um mesmo ano-calendário.” (NR)",
+    "detail": "Referência a artigo inexistente: lc214:art.18-A"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.516:par.unico:inc.II",
+    "target_id": "lc214:art.25-B",
+    "snippet": "cessórias a que se referem os arts. 25 e 25-B desta Lei Complementar enquanto não decorrido o prazo decadencial e não prescritas eventu",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.25-B"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.516:par.3",
+    "target_id": "lc214:art.25-B",
+    "snippet": "clarações a que se referem os arts. 25 e 25-B não desobriga a prestação de informações relativas a terceiros.",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.25-B"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "lc214:art.516:par.12-A:inc.I",
+    "target_id": "lc214:art.18:par.15",
+    "snippet": "culo de que trata o § 15 do art. 18, ainda que integralmente pago, no caso de ausência de prestação de informações ou sua efetuação após o prazo, limitada a 20% (vinte por cento), observado o disposto no § 2º deste",
+    "detail": "Referência a parágrafo inexistente: lc214:art.18:par.15"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.516:par.4",
+    "target_id": "lc214:art.25-B",
+    "snippet": "clarações a que se referem os arts. 25 e 25-B.” (NR)",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.25-B"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.517:par.11",
+    "target_id": "lc214:art.13-A",
+    "snippet": "excesso do limite previsto no art. 13-A, caso a receita bruta auferida pela empresa durante o ano-calendário de início de atividade ultrapasse 1/12 (um doze avos) do limite estabelecido multiplicado pelo número de meses",
+    "detail": "Referência a artigo inexistente: lc214:art.13-A"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "lc214:art.517:par.15",
+    "target_id": "lc214:art.18:par.1",
+    "snippet": "uota de que trata o § 1º do art. 18, da base de cálculo prevista em seu § 3º e da aplicação de alíquota sobre a parcela excedente de receita bruta prevista em seus §§ 16, 16-A, 17, 17-A, 17-B e 17-C, serão considera",
+    "detail": "Referência a parágrafo inexistente: lc214:art.18:par.1"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "lc214:art.517:par.11",
+    "target_id": "lc214:art.16:par.3",
+    "snippet": "e a que se refere o § 3º do art. 16 desta Lei Complementar, desde que exercida nos termos, prazo e condições a serem estabelecidos em ato do CGSN. (Redação dada pela Lei Complementar nº 227, de 2026)",
+    "detail": "Referência a parágrafo inexistente: lc214:art.16:par.3"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "lc214:art.517:par.4:inc.II",
+    "target_id": "cf:art.126:inc.III",
+    "snippet": "os da alínea “a” do inciso III do art. 126 do Ato das Disposições Constitucionais Transitórias da Constituição Federal, de",
+    "detail": "Referência a inciso inexistente: cf:art.126:inc.III"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "lc214:art.517:par.5",
+    "target_id": "cf:art.126:inc.III",
+    "snippet": "os da alínea “a” do inciso III do art. 126 do Ato das Disposições Constitucionais Transitórias da Constituição Federal, de",
+    "detail": "Referência a inciso inexistente: cf:art.126:inc.III"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "lc214:art.517:par.16",
+    "target_id": "lc214:art.3:par.12",
+    "snippet": "16. Na hipótese do § 12 do art. 3º, a parcela de receita bruta que exceder o montante determinado no § 10 daquele artigo será tributada conjuntamente com a parcela que não o exceder, conforme alíquotas efetivas de",
+    "detail": "Referência a parágrafo inexistente: lc214:art.3:par.12"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.517:par.16",
+    "target_id": "lc214:art.3",
+    "snippet": "§ 16. Na hipótese do § 12 do art. 3º, a parcela de receita bruta que exceder o montante determinado no § 10 daquele artigo será tributada conjuntamente com a parcela que não o exceder, conforme alíquotas efetivas de",
+    "detail": "Referência a artigo inexistente: lc214:art.3"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "lc214:art.517:par.17",
+    "target_id": "lc214:art.3:par.13",
+    "snippet": "7-B, na hipótese do § 13 do art. 3º, a parcela de receita bruta que exceder o montante determinado no § 11 daquele artigo, em relação aos percentuais aplicáveis ao ICMS e ao ISS, será tributada conjuntamente com a p",
+    "detail": "Referência a parágrafo inexistente: lc214:art.3:par.13"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.517:par.17",
+    "target_id": "lc214:art.3",
+    "snippet": "17-B, na hipótese do § 13 do art. 3º, a parcela de receita bruta que exceder o montante determinado no § 11 daquele artigo, em relação aos percentuais aplicáveis ao ICMS e ao ISS, será tributada conjuntamente com a p",
+    "detail": "Referência a artigo inexistente: lc214:art.3"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "lc214:art.517:par.17-B",
+    "target_id": "lc214:art.3:par.13",
+    "snippet": "7-B. Na hipótese do § 13 do art. 3º, a parcela de receita bruta que exceder o montante determinado no § 11 daquele artigo estará sujeita, em relação aos percentuais aplicáveis ao IBS, será tributada conjuntamente co",
+    "detail": "Referência a parágrafo inexistente: lc214:art.3:par.13"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.517:par.17-B",
+    "target_id": "lc214:art.3",
+    "snippet": "17-B. Na hipótese do § 13 do art. 3º, a parcela de receita bruta que exceder o montante determinado no § 11 daquele artigo estará sujeita, em relação aos percentuais aplicáveis ao IBS, será tributada conjuntamente co",
+    "detail": "Referência a artigo inexistente: lc214:art.3"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.517:par.17-C",
+    "target_id": "lc214:art.13-A",
+    "snippet": "da, à hipótese de que trata o art. 13-A, a partir do mês em que ocorrer o excesso do limite da receita bruta anual e até o mês anterior aos efeitos do impedimento.",
+    "detail": "Referência a artigo inexistente: lc214:art.13-A"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "lc214:art.517:par.3:inc.IV:ali.a",
+    "target_id": "lc214:art.13:par.1",
+    "snippet": "rida no inciso X do § 1º do art. 13 desta Lei Complementar na forma prevista no § 2º do art. 21 da Lei nº 8.212, de 24 de julho de 1991;",
+    "detail": "Referência a parágrafo inexistente: lc214:art.13:par.1"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.517:par.3",
+    "target_id": "lc214:art.13-A",
+    "snippet": "mite estabelecido na forma do art. 13-A.",
+    "detail": "Referência a artigo inexistente: lc214:art.13-A"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.517:par.3",
+    "target_id": "lc214:art.13-A",
+    "snippet": "m do limite a que se refere o art. 13-A.” (NR)",
+    "detail": "Referência a artigo inexistente: lc214:art.13-A"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.518:par.11",
+    "target_id": "lc214:art.13-A",
+    "snippet": "excesso do limite previsto no art. 13-A, caso a receita bruta auferida pela empresa durante o ano-calendário de início de atividade ultrapasse 1/12 (um doze avos) do limite estabelecido multiplicado pelo número de meses",
+    "detail": "Referência a artigo inexistente: lc214:art.13-A"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.518:par.3",
+    "target_id": "lc214:art.13-A",
+    "snippet": "mite estabelecido na forma do art. 13-A.",
+    "detail": "Referência a artigo inexistente: lc214:art.13-A"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.518:par.3",
+    "target_id": "lc214:art.13-A",
+    "snippet": "m do limite a que se refere o art. 13-A.” (NR)",
+    "detail": "Referência a artigo inexistente: lc214:art.13-A"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "lc214:art.535:inc.IV:ali.a",
+    "target_id": "lc214:art.195:inc.II",
+    "snippet": "a” do inciso I e no inciso II do art. 195, e no art. 239 da Constituição;",
+    "detail": "Referência a inciso inexistente: lc214:art.195:inc.II"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.537:par.4-D:inc.I",
+    "target_id": "lc214:art.5",
+    "snippet": "alíquota prevista no caputdo art. 5º.",
+    "detail": "Referência a artigo inexistente: lc214:art.5"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.III:ali.a",
+    "target_id": "lc214:art.1",
+    "snippet": "a) os arts. 1º a 6º; e",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.1"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.III:ali.a",
+    "target_id": "lc214:art.2",
+    "snippet": "a) os arts. 1º a 6º; e",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.2"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.III:ali.a",
+    "target_id": "lc214:art.3",
+    "snippet": "a) os arts. 1º a 6º; e",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.3"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.III:ali.a",
+    "target_id": "lc214:art.4",
+    "snippet": "a) os arts. 1º a 6º; e",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.4"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.III:ali.a",
+    "target_id": "lc214:art.5",
+    "snippet": "a) os arts. 1º a 6º; e",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.5"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.III:ali.a",
+    "target_id": "lc214:art.6",
+    "snippet": "a) os arts. 1º a 6º; e",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.6"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.III:ali.b",
+    "target_id": "lc214:art.9",
+    "snippet": "b) os arts. 9º e 10;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.9"
+  },
+  {
+    "category": "reference_to_revoked",
+    "severity": "warning",
+    "node_id": "lc214:art.542:inc.V:ali.a",
+    "target_id": "lc214:art.64:par.7",
+    "snippet": "a) os §§ 7 e 8º do art. 64; e",
+    "detail": "Referência plural a parágrafo revogado: lc214:art.64:par.7"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.V:ali.a",
+    "target_id": "lc214:art.64:par.8",
+    "snippet": "a) os §§ 7 e 8º do art. 64; e",
+    "detail": "Referência plural a parágrafo inexistente: lc214:art.64:par.8"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.IX:ali.a",
+    "target_id": "lc214:art.2",
+    "snippet": "a) do art. 2º:",
+    "detail": "Referência a artigo inexistente: lc214:art.2"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.IX:ali.b",
+    "target_id": "lc214:art.3",
+    "snippet": "b) o art. 3º;",
+    "detail": "Referência a artigo inexistente: lc214:art.3"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.IX:ali.c",
+    "target_id": "lc214:art.5",
+    "snippet": "c) os arts. 5º e 6º;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.5"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.IX:ali.c",
+    "target_id": "lc214:art.6",
+    "snippet": "c) os arts. 5º e 6º;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.6"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XII:ali.a",
+    "target_id": "lc214:art.1",
+    "snippet": "a) o art. 1º;",
+    "detail": "Referência a artigo inexistente: lc214:art.1"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XII:ali.b",
+    "target_id": "lc214:art.4",
+    "snippet": "b) os arts. 4º e 5º;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.4"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XII:ali.b",
+    "target_id": "lc214:art.5",
+    "snippet": "b) os arts. 4º e 5º;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.5"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XII:ali.e",
+    "target_id": "lc214:art.23:inc.I",
+    "snippet": "e) o inciso I do art. 23;",
+    "detail": "Referência a inciso inexistente: lc214:art.23:inc.I"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XVI:ali.a",
+    "target_id": "lc214:art.1",
+    "snippet": "a) os arts. 1º a 3º; e",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.1"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XVI:ali.a",
+    "target_id": "lc214:art.2",
+    "snippet": "a) os arts. 1º a 3º; e",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.2"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XVI:ali.a",
+    "target_id": "lc214:art.3",
+    "snippet": "a) os arts. 1º a 3º; e",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.3"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XVI:ali.b",
+    "target_id": "lc214:art.5",
+    "snippet": "b) os art. 5º e 6º;",
+    "detail": "Referência a artigo inexistente: lc214:art.5"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XVIII:ali.a",
+    "target_id": "lc214:art.1",
+    "snippet": "a) os arts. 1º a 5º-A;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.1"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XVIII:ali.a",
+    "target_id": "lc214:art.5-A",
+    "snippet": "a) os arts. 1º a 5º-A;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.5-A"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XVIII:ali.b",
+    "target_id": "lc214:art.7",
+    "snippet": "b) os arts. 7º e 8º;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.7"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXI:ali.a",
+    "target_id": "lc214:art.1",
+    "snippet": "a) os arts. 1º a 16;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.1"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXI:ali.a",
+    "target_id": "lc214:art.2",
+    "snippet": "a) os arts. 1º a 16;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.2"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXI:ali.a",
+    "target_id": "lc214:art.3",
+    "snippet": "a) os arts. 1º a 16;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.3"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXI:ali.a",
+    "target_id": "lc214:art.4",
+    "snippet": "a) os arts. 1º a 16;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.4"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXI:ali.a",
+    "target_id": "lc214:art.5",
+    "snippet": "a) os arts. 1º a 16;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.5"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXI:ali.a",
+    "target_id": "lc214:art.6",
+    "snippet": "a) os arts. 1º a 16;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.6"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXI:ali.a",
+    "target_id": "lc214:art.7",
+    "snippet": "a) os arts. 1º a 16;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.7"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXI:ali.a",
+    "target_id": "lc214:art.9",
+    "snippet": "a) os arts. 1º a 16;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.9"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXIII:ali.a",
+    "target_id": "lc214:art.1",
+    "snippet": "a) os arts. 1º a 20;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.1"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXIII:ali.a",
+    "target_id": "lc214:art.2",
+    "snippet": "a) os arts. 1º a 20;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.2"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXIII:ali.a",
+    "target_id": "lc214:art.3",
+    "snippet": "a) os arts. 1º a 20;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.3"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXIII:ali.a",
+    "target_id": "lc214:art.4",
+    "snippet": "a) os arts. 1º a 20;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.4"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXIII:ali.a",
+    "target_id": "lc214:art.5",
+    "snippet": "a) os arts. 1º a 20;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.5"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXIII:ali.a",
+    "target_id": "lc214:art.6",
+    "snippet": "a) os arts. 1º a 20;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.6"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXIII:ali.a",
+    "target_id": "lc214:art.7",
+    "snippet": "a) os arts. 1º a 20;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.7"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXIII:ali.a",
+    "target_id": "lc214:art.9",
+    "snippet": "a) os arts. 1º a 20;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.9"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXV:ali.a",
+    "target_id": "lc214:art.1",
+    "snippet": "a) o art. 1º;",
+    "detail": "Referência a artigo inexistente: lc214:art.1"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXV:ali.b",
+    "target_id": "lc214:art.7",
+    "snippet": "b) os arts. 7º a 9º-A; e",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.7"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXV:ali.b",
+    "target_id": "lc214:art.9-A",
+    "snippet": "b) os arts. 7º a 9º-A; e",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.9-A"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXVI:ali.a",
+    "target_id": "lc214:art.4",
+    "snippet": "s incisos II e IV do caput do art. 4º; e",
+    "detail": "Referência a artigo inexistente: lc214:art.4"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXIX:ali.a",
+    "target_id": "lc214:art.2",
+    "snippet": "a) o art. 2º;",
+    "detail": "Referência a artigo inexistente: lc214:art.2"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXIX:ali.b",
+    "target_id": "lc214:art.7",
+    "snippet": "b) os arts. 7º a 10; e",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.7"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXIX:ali.b",
+    "target_id": "lc214:art.9",
+    "snippet": "b) os arts. 7º a 10; e",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.9"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXIX:ali.c",
+    "target_id": "lc214:art.30-A",
+    "snippet": "c) os arts. 30 e 30-A;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.30-A"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXXIII:ali.a",
+    "target_id": "lc214:art.3",
+    "snippet": "a) arts. 3º a 9º; e",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.3"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXXIII:ali.a",
+    "target_id": "lc214:art.4",
+    "snippet": "a) arts. 3º a 9º; e",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.4"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXXIII:ali.a",
+    "target_id": "lc214:art.5",
+    "snippet": "a) arts. 3º a 9º; e",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.5"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXXIII:ali.a",
+    "target_id": "lc214:art.6",
+    "snippet": "a) arts. 3º a 9º; e",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.6"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXXIII:ali.a",
+    "target_id": "lc214:art.7",
+    "snippet": "a) arts. 3º a 9º; e",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.7"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXXIII:ali.a",
+    "target_id": "lc214:art.9",
+    "snippet": "a) arts. 3º a 9º; e",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.9"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXXIV:ali.a",
+    "target_id": "lc214:art.4",
+    "snippet": "a) o arts. 4º a 6º;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.4"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXXIV:ali.a",
+    "target_id": "lc214:art.5",
+    "snippet": "a) o arts. 4º a 6º;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.5"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXXIV:ali.a",
+    "target_id": "lc214:art.6",
+    "snippet": "a) o arts. 4º a 6º;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.6"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXXIV:ali.b",
+    "target_id": "lc214:art.8:par.1",
+    "snippet": "b) os §§ 1º, 3º e 5º do art. 8º;",
+    "detail": "Referência plural a parágrafo inexistente: lc214:art.8:par.1"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXXIV:ali.b",
+    "target_id": "lc214:art.8:par.3",
+    "snippet": "b) os §§ 1º, 3º e 5º do art. 8º;",
+    "detail": "Referência plural a parágrafo inexistente: lc214:art.8:par.3"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXXIV:ali.b",
+    "target_id": "lc214:art.8:par.5",
+    "snippet": "b) os §§ 1º, 3º e 5º do art. 8º;",
+    "detail": "Referência plural a parágrafo inexistente: lc214:art.8:par.5"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXXIV:ali.c",
+    "target_id": "lc214:art.9",
+    "snippet": "c) o art. 9º;",
+    "detail": "Referência a artigo inexistente: lc214:art.9"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXXIV:ali.k",
+    "target_id": "lc214:art.110:par.4",
+    "snippet": "k) o § 4º do art. 110;",
+    "detail": "Referência a parágrafo inexistente: lc214:art.110:par.4"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXXVI:ali.a",
+    "target_id": "lc214:art.13:inc.IV",
+    "snippet": "a) os incisos IV e V do art. 13;",
+    "detail": "Referência plural a inciso inexistente: lc214:art.13:inc.IV"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXXVI:ali.a",
+    "target_id": "lc214:art.13:inc.V",
+    "snippet": "a) os incisos IV e V do art. 13;",
+    "detail": "Referência plural a inciso inexistente: lc214:art.13:inc.V"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXXVI:ali.d",
+    "target_id": "lc214:art.18-A:par.3",
+    "snippet": "“c” do inciso V do § 3º do art. 18-A; e",
+    "detail": "Referência a parágrafo inexistente: lc214:art.18-A:par.3"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXXVI:ali.d",
+    "target_id": "lc214:art.18-A",
+    "snippet": "e “c” do inciso V do § 3º do art. 18-A; e",
+    "detail": "Referência a artigo inexistente: lc214:art.18-A"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXXVI:ali.f",
+    "target_id": "lc214:art.18:par.15-A",
+    "snippet": "f) o § 15-A do art. 18;",
+    "detail": "Referência a parágrafo inexistente: lc214:art.18:par.15-A"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXXVI:ali.g",
+    "target_id": "lc214:art.25:par.3",
+    "snippet": "g) os §§ 3ºa 5º do art. 25;",
+    "detail": "Referência plural a parágrafo inexistente: lc214:art.25:par.3"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXXVI:ali.g",
+    "target_id": "lc214:art.25:par.5",
+    "snippet": "g) os §§ 3ºa 5º do art. 25;",
+    "detail": "Referência plural a parágrafo inexistente: lc214:art.25:par.5"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXXVII:ali.a",
+    "target_id": "lc214:art.3",
+    "snippet": "os incisos I e II do caputdo art. 3º;",
+    "detail": "Referência a artigo inexistente: lc214:art.3"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXXVII:ali.c",
+    "target_id": "lc214:art.4-B:par.2",
+    "snippet": "c) o inciso I do § 2º do art. 4º-B; e",
+    "detail": "Referência a parágrafo inexistente: lc214:art.4-B:par.2"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXXVII:ali.c",
+    "target_id": "lc214:art.4-B",
+    "snippet": "c) o inciso I do § 2º do art. 4º-B; e",
+    "detail": "Referência a artigo inexistente: lc214:art.4-B"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXXVIII:ali.a",
+    "target_id": "lc214:art.3",
+    "snippet": "os incisos I e II do caput do art. 3º; e",
+    "detail": "Referência a artigo inexistente: lc214:art.3"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXXVIII:ali.b",
+    "target_id": "lc214:art.4",
+    "snippet": "os incisos I e II do caput do art. 4º;",
+    "detail": "Referência a artigo inexistente: lc214:art.4"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXXVIII:ali.c",
+    "target_id": "lc214:art.6",
+    "snippet": "c) o art. 6º;",
+    "detail": "Referência a artigo inexistente: lc214:art.6"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXXIX:ali.a",
+    "target_id": "lc214:art.6-A",
+    "snippet": "incisos III a VI do caput do art. 6º-A;",
+    "detail": "Referência a artigo inexistente: lc214:art.6-A"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXXIX:ali.b",
+    "target_id": "lc214:art.6-B",
+    "snippet": "incisos III a VI do caput do art. 6º-B;",
+    "detail": "Referência a artigo inexistente: lc214:art.6-B"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXXIX:ali.c",
+    "target_id": "lc214:art.6-D",
+    "snippet": "c) o art. 6º-D; e",
+    "detail": "Referência a artigo inexistente: lc214:art.6-D"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXXIX:ali.d",
+    "target_id": "lc214:art.6-H:inc.II",
+    "snippet": "d) o inciso II do art. 6º-H;",
+    "detail": "Referência a inciso inexistente: lc214:art.6-H:inc.II"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XXXIX:ali.d",
+    "target_id": "lc214:art.6-H",
+    "snippet": "d) o inciso II do art. 6º-H;",
+    "detail": "Referência a artigo inexistente: lc214:art.6-H"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XL:ali.a",
+    "target_id": "lc214:art.5",
+    "snippet": "a) os arts. 5º a 7º;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.5"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XL:ali.a",
+    "target_id": "lc214:art.6",
+    "snippet": "a) os arts. 5º a 7º;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.6"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XL:ali.a",
+    "target_id": "lc214:art.7",
+    "snippet": "a) os arts. 5º a 7º;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.7"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XL:ali.b",
+    "target_id": "lc214:art.9",
+    "snippet": "b) os arts. 9 a 12;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.9"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XLIII:ali.a",
+    "target_id": "lc214:art.9",
+    "snippet": "incisos III e IV do caput do art. 9º; e",
+    "detail": "Referência a artigo inexistente: lc214:art.9"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XLIV:ali.a",
+    "target_id": "lc214:art.1:par.2",
+    "snippet": "a) o § 2º do art. 1º;",
+    "detail": "Referência a parágrafo inexistente: lc214:art.1:par.2"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XLIV:ali.a",
+    "target_id": "lc214:art.1",
+    "snippet": "a) o § 2º do art. 1º;",
+    "detail": "Referência a artigo inexistente: lc214:art.1"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XLIV:ali.b",
+    "target_id": "lc214:art.5",
+    "snippet": "b) o art. 5º;",
+    "detail": "Referência a artigo inexistente: lc214:art.5"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XLIV:ali.d",
+    "target_id": "lc214:art.12-A",
+    "snippet": "d) o art. 12-A; e",
+    "detail": "Referência a artigo inexistente: lc214:art.12-A"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XLVIII:ali.a",
+    "target_id": "lc214:art.1",
+    "snippet": "a) os arts. 1º a 14;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.1"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XLVIII:ali.a",
+    "target_id": "lc214:art.2",
+    "snippet": "a) os arts. 1º a 14;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.2"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XLVIII:ali.a",
+    "target_id": "lc214:art.3",
+    "snippet": "a) os arts. 1º a 14;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.3"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XLVIII:ali.a",
+    "target_id": "lc214:art.4",
+    "snippet": "a) os arts. 1º a 14;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.4"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XLVIII:ali.a",
+    "target_id": "lc214:art.5",
+    "snippet": "a) os arts. 1º a 14;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.5"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XLVIII:ali.a",
+    "target_id": "lc214:art.6",
+    "snippet": "a) os arts. 1º a 14;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.6"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XLVIII:ali.a",
+    "target_id": "lc214:art.7",
+    "snippet": "a) os arts. 1º a 14;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.7"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XLVIII:ali.a",
+    "target_id": "lc214:art.9",
+    "snippet": "a) os arts. 1º a 14;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.9"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XLVIII:ali.b",
+    "target_id": "lc214:art.30:par.8",
+    "snippet": "b) o § 8º do art. 30;",
+    "detail": "Referência a parágrafo inexistente: lc214:art.30:par.8"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XLIX:ali.a",
+    "target_id": "lc214:art.1",
+    "snippet": "a) os arts. 1º a 29;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.1"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XLIX:ali.a",
+    "target_id": "lc214:art.2",
+    "snippet": "a) os arts. 1º a 29;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.2"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XLIX:ali.a",
+    "target_id": "lc214:art.3",
+    "snippet": "a) os arts. 1º a 29;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.3"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XLIX:ali.a",
+    "target_id": "lc214:art.4",
+    "snippet": "a) os arts. 1º a 29;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.4"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XLIX:ali.a",
+    "target_id": "lc214:art.5",
+    "snippet": "a) os arts. 1º a 29;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.5"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XLIX:ali.a",
+    "target_id": "lc214:art.6",
+    "snippet": "a) os arts. 1º a 29;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.6"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XLIX:ali.a",
+    "target_id": "lc214:art.7",
+    "snippet": "a) os arts. 1º a 29;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.7"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.XLIX:ali.a",
+    "target_id": "lc214:art.9",
+    "snippet": "a) os arts. 1º a 29;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.9"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.L:ali.a",
+    "target_id": "lc214:art.16-A",
+    "snippet": "a) os arts. 16-A a 16-C; e",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.16-A"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.L:ali.a",
+    "target_id": "lc214:art.16-C",
+    "snippet": "a) os arts. 16-A a 16-C; e",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.16-C"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.LI:ali.a",
+    "target_id": "lc214:art.1",
+    "snippet": "a) os arts. 1º a 3º; e",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.1"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.LI:ali.a",
+    "target_id": "lc214:art.2",
+    "snippet": "a) os arts. 1º a 3º; e",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.2"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.LI:ali.a",
+    "target_id": "lc214:art.3",
+    "snippet": "a) os arts. 1º a 3º; e",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.3"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.LI:ali.b",
+    "target_id": "lc214:art.47-A",
+    "snippet": "b) os arts. 47-A e 47-B;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.47-A"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.LI:ali.b",
+    "target_id": "lc214:art.47-B",
+    "snippet": "b) os arts. 47-A e 47-B;",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.47-B"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.LII:ali.a",
+    "target_id": "lc214:art.9",
+    "snippet": "a) do art. 9º:",
+    "detail": "Referência a artigo inexistente: lc214:art.9"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.LII:ali.b",
+    "target_id": "lc214:art.9-A",
+    "snippet": "b) o art. 9º-A; e",
+    "detail": "Referência a artigo inexistente: lc214:art.9-A"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.LIII:ali.a",
+    "target_id": "lc214:art.5",
+    "snippet": "a) os arts. 5º a 7º-A; e",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.5"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.LIV:ali.c",
+    "target_id": "lc214:art.41:par.7",
+    "snippet": "c) o inciso I do § 7º do art. 41; e",
+    "detail": "Referência a parágrafo inexistente: lc214:art.41:par.7"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.LV:ali.a",
+    "target_id": "lc214:art.5",
+    "snippet": "a) os arts. 5º a 11; e",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.5"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.LV:ali.a",
+    "target_id": "lc214:art.6",
+    "snippet": "a) os arts. 5º a 11; e",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.6"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.LV:ali.a",
+    "target_id": "lc214:art.7",
+    "snippet": "a) os arts. 5º a 11; e",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.7"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.LV:ali.a",
+    "target_id": "lc214:art.9",
+    "snippet": "a) os arts. 5º a 11; e",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.9"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.LVI:ali.a",
+    "target_id": "lc214:art.2",
+    "snippet": "a) o art. 2º; e",
+    "detail": "Referência a artigo inexistente: lc214:art.2"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.LXIV:ali.a",
+    "target_id": "lc214:art.5",
+    "snippet": "a) do art. 5º:",
+    "detail": "Referência a artigo inexistente: lc214:art.5"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.542:inc.LXIV:ali.b",
+    "target_id": "lc214:art.6",
+    "snippet": "b) do art. 6º:",
+    "detail": "Referência a artigo inexistente: lc214:art.6"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.543:inc.II:ali.a",
+    "target_id": "lc214:art.1",
+    "snippet": "a) os arts. 1º a 12; e",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.1"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.543:inc.II:ali.a",
+    "target_id": "lc214:art.2",
+    "snippet": "a) os arts. 1º a 12; e",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.2"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.543:inc.II:ali.a",
+    "target_id": "lc214:art.3",
+    "snippet": "a) os arts. 1º a 12; e",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.3"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.543:inc.II:ali.a",
+    "target_id": "lc214:art.4",
+    "snippet": "a) os arts. 1º a 12; e",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.4"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.543:inc.II:ali.a",
+    "target_id": "lc214:art.5",
+    "snippet": "a) os arts. 1º a 12; e",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.5"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.543:inc.II:ali.a",
+    "target_id": "lc214:art.6",
+    "snippet": "a) os arts. 1º a 12; e",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.6"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.543:inc.II:ali.a",
+    "target_id": "lc214:art.7",
+    "snippet": "a) os arts. 1º a 12; e",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.7"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.543:inc.II:ali.a",
+    "target_id": "lc214:art.9",
+    "snippet": "a) os arts. 1º a 12; e",
+    "detail": "Referência plural/intervalo a artigo inexistente: lc214:art.9"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "lc214:art.543:inc.V:ali.c",
+    "target_id": "lc214:art.18-A:par.3",
+    "snippet": "“e” do inciso V do § 3º do art. 18-A;",
+    "detail": "Referência a parágrafo inexistente: lc214:art.18-A:par.3"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.543:inc.V:ali.c",
+    "target_id": "lc214:art.18-A",
+    "snippet": "ea “e” do inciso V do § 3º do art. 18-A;",
+    "detail": "Referência a artigo inexistente: lc214:art.18-A"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "lc214:art.543:inc.V:ali.d",
+    "target_id": "lc214:art.21:par.4-A",
+    "snippet": "d) os §§ 4º e § 4-A do art. 21;",
+    "detail": "Referência a parágrafo inexistente: lc214:art.21:par.4-A"
+  },
+  {
+    "category": "broken_art_reference",
+    "severity": "error",
+    "node_id": "lc214:art.543:inc.V:ali.e",
+    "target_id": "lc214:art.21-B",
+    "snippet": "e) o art. 21-B;",
+    "detail": "Referência a artigo inexistente: lc214:art.21-B"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "lc214:art.543:inc.V:ali.g",
+    "target_id": "lc214:art.23:par.5",
+    "snippet": "g) o § 5º do art. 23;",
+    "detail": "Referência a parágrafo inexistente: lc214:art.23:par.5"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.543:inc.V:ali.h",
+    "target_id": "lc214:art.26:par.12",
+    "snippet": "h) os §§ 12 a 14 do art. 26;",
+    "detail": "Referência plural a parágrafo inexistente: lc214:art.26:par.12"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.543:inc.V:ali.h",
+    "target_id": "lc214:art.26:par.13",
+    "snippet": "h) os §§ 12 a 14 do art. 26;",
+    "detail": "Referência plural a parágrafo inexistente: lc214:art.26:par.13"
+  },
+  {
+    "category": "broken_plural_reference",
+    "severity": "error",
+    "node_id": "lc214:art.543:inc.V:ali.h",
+    "target_id": "lc214:art.26:par.14",
+    "snippet": "h) os §§ 12 a 14 do art. 26;",
+    "detail": "Referência plural a parágrafo inexistente: lc214:art.26:par.14"
+  },
+  {
+    "category": "broken_reference",
+    "severity": "error",
+    "node_id": "lc214:art.543:inc.V:ali.j",
+    "target_id": "lc214:art.65:par.4",
+    "snippet": "j) inciso II do § 4º do art. 65;",
+    "detail": "Referência a parágrafo inexistente: lc214:art.65:par.4"
+  },
+  {
+    "category": "obsolete_currency_or_index",
+    "severity": "info",
+    "node_id": "lc214:art.459:inc.V",
+    "detail": "Menção a moeda/indexador extinto (Cruzeiro) em dispositivo vigente",
+    "snippet": "V - Brasiléia, com extensão a Epitaciolândia, e Cruzeiro do Sul, no Acre, criadas pela Lei nº 8.857, de 8 de março de 1994."
+  }
+]

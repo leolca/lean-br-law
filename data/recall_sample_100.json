@@ -1,0 +1,632 @@
+{
+  "seed": 2026,
+  "total_sample": 100,
+  "stats": {
+    "cf88": {
+      "sample_n": 25,
+      "com_citacao_numerica": 6,
+      "com_remissao_relativa": 8,
+      "com_mencao_externa": 20
+    },
+    "cc2002": {
+      "sample_n": 25,
+      "com_citacao_numerica": 10,
+      "com_remissao_relativa": 1,
+      "com_mencao_externa": 5
+    },
+    "cp1940": {
+      "sample_n": 25,
+      "com_citacao_numerica": 8,
+      "com_remissao_relativa": 3,
+      "com_mencao_externa": 12
+    },
+    "clt1943": {
+      "sample_n": 25,
+      "com_citacao_numerica": 12,
+      "com_remissao_relativa": 3,
+      "com_mencao_externa": 16
+    }
+  },
+  "sample": [
+    {
+      "diploma": "cf88",
+      "id": "cf:art.29-A:par.2:inc.I",
+      "kind": "inciso",
+      "text_preview": "I - efetuar repasse que supere os limites definidos neste artigo; (Incluído pela Emenda Constitucional nº 25, de 2000)"
+    },
+    {
+      "diploma": "cf88",
+      "id": "cf:art.109:inc.V-A",
+      "kind": "inciso",
+      "text_preview": "V-A as causas relativas a direitos humanos a que se refere o § 5º deste artigo;(Incluído pela Emenda Constitucional nº 45, de 2004)"
+    },
+    {
+      "diploma": "cf88",
+      "id": "cf:art.166-A:par.5",
+      "kind": "paragrafo",
+      "text_preview": "§ 5º Pelo menos 70% (setenta por cento) das transferências especiais de que trata o inciso I do caput deste artigo deverão ser aplicadas em "
+    },
+    {
+      "diploma": "cf88",
+      "id": "cf:art.167-A:par.1",
+      "kind": "paragrafo",
+      "text_preview": "§ 1º Apurado que a despesa corrente supera 85% (oitenta e cinco por cento) da receita corrente, sem exceder o percentual mencionado no caput"
+    },
+    {
+      "diploma": "cf88",
+      "id": "cf:art.235:inc.X",
+      "kind": "inciso",
+      "text_preview": "X - as nomeações que se seguirem às primeiras, para os cargos mencionados neste artigo, serão disciplinadas na Constituição Estadual;"
+    },
+    {
+      "diploma": "cf88",
+      "id": "cf:art.26",
+      "kind": "artigo",
+      "text_preview": "Art. 26. Incluem-se entre os bens dos Estados:"
+    },
+    {
+      "diploma": "cf88",
+      "id": "cf:art.73",
+      "kind": "artigo",
+      "text_preview": "Art. 73. O Tribunal de Contas da União, integrado por nove Ministros, tem sede no Distrito Federal, quadro próprio de pessoal e jurisdição e"
+    },
+    {
+      "diploma": "cf88",
+      "id": "cf:art.212-A:par.1",
+      "kind": "paragrafo",
+      "text_preview": "§ 1º O cálculo do VAAT, referido no inciso VI do caput deste artigo, deverá considerar, além dos recursos previstos no inciso II do caput de"
+    },
+    {
+      "diploma": "cf88",
+      "id": "cf:art.219-A",
+      "kind": "artigo",
+      "text_preview": "Art. 219-A. A União, os Estados, o Distrito Federal e os Municípios poderão firmar instrumentos de cooperação com órgãos e entidades público"
+    },
+    {
+      "diploma": "cf88",
+      "id": "cf:art.195:par.7",
+      "kind": "paragrafo",
+      "text_preview": "§ 7º São isentas de contribuição para a seguridade social as entidades beneficentes de assistência social que atendam às exigências estabele"
+    },
+    {
+      "diploma": "cf88",
+      "id": "cf:art.153:par.6:inc.VI",
+      "kind": "inciso",
+      "text_preview": "VI - terá suas alíquotas fixadas em lei ordinária, podendo ser específicas, por unidade de medida adotada, ou ad valorem; (Incluído pela Eme"
+    },
+    {
+      "diploma": "cf88",
+      "id": "adct:art.116:par.3:inc.II",
+      "kind": "inciso",
+      "text_preview": "II - juros reais de 0% a.a. (zero por cento ao ano) para os Municípios que, em até 18 (dezoito) meses após a promulgação deste inciso, quita"
+    },
+    {
+      "diploma": "cf88",
+      "id": "cf:art.201:par.3",
+      "kind": "paragrafo",
+      "text_preview": "§ 3º Todos os salários de contribuição considerados para o cálculo de benefício serão devidamente atualizados, na forma da lei. (Redação dad"
+    },
+    {
+      "diploma": "cf88",
+      "id": "cf:art.187:par.2",
+      "kind": "paragrafo",
+      "text_preview": "§ 2º Serão compatibilizadas as ações de política agrícola e de reforma agrária."
+    },
+    {
+      "diploma": "cf88",
+      "id": "adct:art.76-B:par.1:inc.III",
+      "kind": "inciso",
+      "text_preview": "III - transferências obrigatórias e voluntárias entre entes da Federação com destinação especificada em lei; (Incluído dada pela Emenda cons"
+    },
+    {
+      "diploma": "cf88",
+      "id": "adct:art.107-A:par.2",
+      "kind": "paragrafo",
+      "text_preview": "§ 2º Os precatórios que não forem pagos em razão do previsto neste artigo terão prioridade para pagamento em exercícios seguintes, observada"
+    },
+    {
+      "diploma": "cf88",
+      "id": "adct:art.101",
+      "kind": "artigo",
+      "text_preview": "Art. 101. Os Estados, o Distrito Federal e os Municípios que, em 25 de março de 2015, se encontravam em mora no pagamento de seus precatório"
+    },
+    {
+      "diploma": "cf88",
+      "id": "cf:art.165:par.20",
+      "kind": "paragrafo",
+      "text_preview": "§ 20. O disposto nos §§ 18 e 19 deste artigo não implicará revisão da base de cálculo dos limites individualizados estabelecidos na lei comp"
+    },
+    {
+      "diploma": "cf88",
+      "id": "adct:art.92-B:par.3:inc.II",
+      "kind": "inciso",
+      "text_preview": "II - preverá a possibilidade de utilização dos recursos do Fundo para compensar eventual perda de receita do Estado do Amazonas em função da"
+    },
+    {
+      "diploma": "cf88",
+      "id": "adct:art.104:inc.I",
+      "kind": "inciso",
+      "text_preview": "I - o Presidente do Tribunal de Justiça local determinará o sequestro, até o limite do valor não liberado, das contas do ente federado inadi"
+    },
+    {
+      "diploma": "cf88",
+      "id": "cf:art.208:inc.III",
+      "kind": "inciso",
+      "text_preview": "III - atendimento educacional especializado aos portadores de deficiência, preferencialmente na rede regular de ensino;"
+    },
+    {
+      "diploma": "cf88",
+      "id": "cf:art.156:par.3",
+      "kind": "paragrafo",
+      "text_preview": "§ 3º Em relação ao imposto previsto no inciso III do caput deste artigo, cabe à lei complementar: (Redação dada pela Emenda Constitucional n"
+    },
+    {
+      "diploma": "cf88",
+      "id": "cf:art.84:inc.XXIX",
+      "kind": "inciso",
+      "text_preview": "XXIX - fixar a Política Nacional de Inteligência. (Incluído pela Emenda Constitucional nº 142, de 2026)"
+    },
+    {
+      "diploma": "cf88",
+      "id": "cf:art.3:inc.II",
+      "kind": "inciso",
+      "text_preview": "II - garantir o desenvolvimento nacional;"
+    },
+    {
+      "diploma": "cf88",
+      "id": "cf:art.216-A:par.2",
+      "kind": "paragrafo",
+      "text_preview": "§ 2º Constitui a estrutura do Sistema Nacional de Cultura, nas respectivas esferas da Federação: Incluído pela Emenda Constitucional nº 71, "
+    },
+    {
+      "diploma": "cc2002",
+      "id": "cc2002:art.166:inc.VII",
+      "kind": "inciso",
+      "text_preview": "VII - a lei taxativamente o declarar nulo, ou proibir-lhe a prática, sem cominar sanção."
+    },
+    {
+      "diploma": "cc2002",
+      "id": "cc2002:art.215:par.4",
+      "kind": "paragrafo",
+      "text_preview": "§ 4 o Se qualquer dos comparecentes não souber a língua nacional e o tabelião não entender o idioma em que se expressa, deverá comparecer tr"
+    },
+    {
+      "diploma": "cc2002",
+      "id": "cc2002:art.742",
+      "kind": "artigo",
+      "text_preview": "Art. 742. O transportador, uma vez executado o transporte, tem direito de retenção sobre a bagagem de passageiro e outros objetos pessoais d"
+    },
+    {
+      "diploma": "cc2002",
+      "id": "cc2002:art.1783-A:par.6",
+      "kind": "paragrafo",
+      "text_preview": "§ 6 o Em caso de negócio jurídico que possa trazer risco ou prejuízo relevante, havendo divergência de opiniões entre a pessoa apoiada e um"
+    },
+    {
+      "diploma": "cc2002",
+      "id": "cc2002:art.205",
+      "kind": "artigo",
+      "text_preview": "Art. 205. A prescrição ocorre em dez anos, quando a lei não lhe haja fixado prazo menor."
+    },
+    {
+      "diploma": "cc2002",
+      "id": "cc2002:art.1134:par.1:inc.II",
+      "kind": "inciso",
+      "text_preview": "II - inteiro teor do contrato ou do estatuto;"
+    },
+    {
+      "diploma": "cc2002",
+      "id": "cc2002:art.24",
+      "kind": "artigo",
+      "text_preview": "Art. 24. O juiz, que nomear o curador, fixar-lhe-á os poderes e obrigações, conforme as circunstâncias, observando, no que for aplicável, o "
+    },
+    {
+      "diploma": "cc2002",
+      "id": "cc2002:art.1782",
+      "kind": "artigo",
+      "text_preview": "Art. 1.782. A interdição do pródigo só o privará de, sem curador, emprestar, transigir, dar quitação, alienar, hipotecar, demandar ou ser de"
+    },
+    {
+      "diploma": "cc2002",
+      "id": "cc2002:art.1963:inc.III",
+      "kind": "inciso",
+      "text_preview": "III - relações ilícitas com a mulher ou companheira do filho ou a do neto, ou com o marido ou companheiro da filha ou o da neta;"
+    },
+    {
+      "diploma": "cc2002",
+      "id": "cc2002:art.1529",
+      "kind": "artigo",
+      "text_preview": "Art. 1.529. Tanto os impedimentos quanto as causas suspensivas serão opostos em declaração escrita e assinada, instruída com as provas do fa"
+    },
+    {
+      "diploma": "cc2002",
+      "id": "cc2002:art.1225:inc.III",
+      "kind": "inciso",
+      "text_preview": "III - as servidões;"
+    },
+    {
+      "diploma": "cc2002",
+      "id": "cc2002:art.1521:inc.IV",
+      "kind": "inciso",
+      "text_preview": "IV - os irmãos, unilaterais ou bilaterais, e demais colaterais, até o terceiro grau inclusive;"
+    },
+    {
+      "diploma": "cc2002",
+      "id": "cc2002:art.859",
+      "kind": "artigo",
+      "text_preview": "Art. 859. Nos concursos que se abrirem com promessa pública de recompensa, é condição essencial, para valerem, a fixação de um prazo, observ"
+    },
+    {
+      "diploma": "cc2002",
+      "id": "cc2002:art.514",
+      "kind": "artigo",
+      "text_preview": "Art. 514. O vendedor pode também exercer o seu direito de prelação, intimando o comprador, quando lhe constar que este vai vender a coisa."
+    },
+    {
+      "diploma": "cc2002",
+      "id": "cc2002:art.1043:par.unico",
+      "kind": "paragrafo",
+      "text_preview": "Parágrafo único. Poderá fazê-lo quando:"
+    },
+    {
+      "diploma": "cc2002",
+      "id": "cc2002:art.631",
+      "kind": "artigo",
+      "text_preview": "Art. 631. Salvo disposição em contrário, a restituição da coisa deve dar-se no lugar em que tiver de ser guardada. As despesas de restituiçã"
+    },
+    {
+      "diploma": "cc2002",
+      "id": "cc2002:art.945",
+      "kind": "artigo",
+      "text_preview": "Art. 945. Se a vítima tiver concorrido culposamente para o evento danoso, a sua indenização será fixada tendo-se em conta a gravidade de sua"
+    },
+    {
+      "diploma": "cc2002",
+      "id": "cc2002:art.964:inc.VI",
+      "kind": "inciso",
+      "text_preview": "VI - sobre as alfaias e utensílios de uso doméstico, nos prédios rústicos ou urbanos, o credor de aluguéis, quanto às prestações do ano corr"
+    },
+    {
+      "diploma": "cc2002",
+      "id": "cc2002:art.1753:par.3",
+      "kind": "paragrafo",
+      "text_preview": "§ 3 o Os tutores respondem pela demora na aplicação dos valores acima referidos, pagando os juros legais desde o dia em que deveriam dar ess"
+    },
+    {
+      "diploma": "cc2002",
+      "id": "cc2002:art.997:inc.VI",
+      "kind": "inciso",
+      "text_preview": "VI - as pessoas naturais incumbidas da administração da sociedade, e seus poderes e atribuições;"
+    },
+    {
+      "diploma": "cc2002",
+      "id": "cc2002:art.1638:par.unico:inc.II:ali.a",
+      "kind": "alinea",
+      "text_preview": "a) homicídio, feminicídio ou lesão corporal de natureza grave ou seguida de morte, quando se tratar de crime doloso envolvendo violência dom"
+    },
+    {
+      "diploma": "cc2002",
+      "id": "cc2002:art.1271",
+      "kind": "artigo",
+      "text_preview": "Art. 1.271. Aos prejudicados, nas hipóteses dos arts. 1.269 e 1.270, se ressarcirá o dano que sofrerem, menos ao especificador de má-fé, no "
+    },
+    {
+      "diploma": "cc2002",
+      "id": "cc2002:art.1445:par.unico",
+      "kind": "paragrafo",
+      "text_preview": "Parágrafo único. Quando o devedor pretende alienar o gado empenhado ou, por negligência, ameace prejudicar o credor, poderá este requerer se"
+    },
+    {
+      "diploma": "cc2002",
+      "id": "cc2002:art.158:par.1",
+      "kind": "paragrafo",
+      "text_preview": "§ 1 o Igual direito assiste aos credores cuja garantia se tornar insuficiente."
+    },
+    {
+      "diploma": "cc2002",
+      "id": "cc2002:art.1584:par.1",
+      "kind": "paragrafo",
+      "text_preview": "§ 1º Na audiência de conciliação, o juiz informará ao pai e à mãe o significado da guarda compartilhada, a sua importância, a similitude de "
+    },
+    {
+      "diploma": "cp1940",
+      "id": "cp1940:art.158:par.1",
+      "kind": "paragrafo",
+      "text_preview": "§ 1º - Se o crime é cometido por duas ou mais pessoas, ou com emprego de arma, aumenta-se a pena de um terço até metade."
+    },
+    {
+      "diploma": "cp1940",
+      "id": "cp1940:art.61:inc.II:ali.e",
+      "kind": "alinea",
+      "text_preview": "e) contra ascendente, descendente, irmão ou cônjuge;"
+    },
+    {
+      "diploma": "cp1940",
+      "id": "cp1940:art.317",
+      "kind": "artigo",
+      "text_preview": "Art. 317 - Solicitar ou receber, para si ou para outrem, direta ou indiretamente, ainda que fora da função ou antes de assumi-la, mas em raz"
+    },
+    {
+      "diploma": "cp1940",
+      "id": "cp1940:art.303",
+      "kind": "artigo",
+      "text_preview": "Art. 303 - Reproduzir ou alterar selo ou peça filatélica que tenha valor para coleção, salvo quando a reprodução ou a alteração está visivel"
+    },
+    {
+      "diploma": "cp1940",
+      "id": "cp1940:art.150:par.5:inc.I",
+      "kind": "inciso",
+      "text_preview": "I - hospedaria, estalagem ou qualquer outra habitação coletiva, enquanto aberta, salvo a restrição do n.º II do parágrafo anterior;"
+    },
+    {
+      "diploma": "cp1940",
+      "id": "cp1940:art.150:par.1",
+      "kind": "paragrafo",
+      "text_preview": "§ 1º - Se o crime é cometido durante a noite, ou em lugar ermo, ou com o emprego de violência ou de arma, ou por duas ou mais pessoas:"
+    },
+    {
+      "diploma": "cp1940",
+      "id": "cp1940:art.249:par.2",
+      "kind": "paragrafo",
+      "text_preview": "§ 2º - No caso de restituição do menor ou do interdito, se este não sofreu maus-tratos ou privações, o juiz pode deixar de aplicar pena."
+    },
+    {
+      "diploma": "cp1940",
+      "id": "cp1940:art.92:inc.III",
+      "kind": "inciso",
+      "text_preview": "III - a inabilitação para dirigir veículo, quando utilizado como meio para a prática de crime doloso. (Redação dada pela Lei nº 7.209, de 11"
+    },
+    {
+      "diploma": "cp1940",
+      "id": "cp1940:art.334:par.3",
+      "kind": "paragrafo",
+      "text_preview": "§ 3o A pena aplica-se em dobro se o crime de descaminho é praticado em transporte aéreo, marítimo ou fluvial. (Redação dada pela Lei nº 13.0"
+    },
+    {
+      "diploma": "cp1940",
+      "id": "cp1940:art.155:par.4",
+      "kind": "paragrafo",
+      "text_preview": "§ 4º A pena é de reclusão, de 2 (dois) a 8 (oito) anos, e multa, se o crime é cometido:(Redação dada pela Lei nº 15.397, de 2026)"
+    },
+    {
+      "diploma": "cp1940",
+      "id": "cp1940:art.16",
+      "kind": "artigo",
+      "text_preview": "Art. 16 - Nos crimes cometidos sem violência ou grave ameaça à pessoa, reparado o dano ou restituída a coisa, até o recebimento da denúncia "
+    },
+    {
+      "diploma": "cp1940",
+      "id": "cp1940:art.171:par.2:inc.VI",
+      "kind": "inciso",
+      "text_preview": "VI - emite cheque, sem suficiente provisão de fundos em poder do sacado, ou lhe frustra o pagamento."
+    },
+    {
+      "diploma": "cp1940",
+      "id": "cp1940:art.169:par.unico:inc.I",
+      "kind": "inciso",
+      "text_preview": "I - quem acha tesouro em prédio alheio e se apropria, no todo ou em parte, da quota a que tem direito o proprietário do prédio;"
+    },
+    {
+      "diploma": "cp1940",
+      "id": "cp1940:art.250:par.1:inc.II:ali.d",
+      "kind": "alinea",
+      "text_preview": "d) em estação ferroviária ou aeródromo;"
+    },
+    {
+      "diploma": "cp1940",
+      "id": "cp1940:art.218-B",
+      "kind": "artigo",
+      "text_preview": "Art. 218-B. Submeter, induzir ou atrair à prostituição ou outra forma de exploração sexual alguém menor de 18 (dezoito) anos ou que, por enf"
+    },
+    {
+      "diploma": "cp1940",
+      "id": "cp1940:art.61:inc.II:ali.g",
+      "kind": "alinea",
+      "text_preview": "g) com abuso de poder ou violação de dever inerente a cargo, ofício, ministério ou profissão;"
+    },
+    {
+      "diploma": "cp1940",
+      "id": "cp1940:art.186:inc.II",
+      "kind": "inciso",
+      "text_preview": "II – ação penal pública incondicionada, nos crimes previstos nos §§ 1o e 2o do art. 184; (Incluído pela Lei nº 10.695, de 1º.7.2003)"
+    },
+    {
+      "diploma": "cp1940",
+      "id": "cp1940:art.337-A:inc.III",
+      "kind": "inciso",
+      "text_preview": "III – omitir, total ou parcialmente, receitas ou lucros auferidos, remunerações pagas ou creditadas e demais fatos geradores de contribuiçõe"
+    },
+    {
+      "diploma": "cp1940",
+      "id": "cp1940:art.313-B:par.unico",
+      "kind": "paragrafo",
+      "text_preview": "Parágrafo único. As penas são aumentadas de um terço até a metade se da modificação ou alteração resulta dano para a Administração Pública o"
+    },
+    {
+      "diploma": "cp1940",
+      "id": "cp1940:art.278",
+      "kind": "artigo",
+      "text_preview": "Art. 278 - Fabricar, vender, expor à venda, ter em depósito para vender ou, de qualquer forma, entregar a consumo coisa ou substância nociva"
+    },
+    {
+      "diploma": "cp1940",
+      "id": "cp1940:art.78:par.2:ali.c",
+      "kind": "alinea",
+      "text_preview": "c) comparecimento pessoal e obrigatório a juízo, mensalmente, para informar e justificar suas atividades. (Redação dada pela Lei nº 7.209, d"
+    },
+    {
+      "diploma": "cp1940",
+      "id": "cp1940:art.218-C:par.2",
+      "kind": "paragrafo",
+      "text_preview": "§ 2º Não há crime quando o agente pratica as condutas descritas no caput deste artigo em publicação de natureza jornalística, científica, cu"
+    },
+    {
+      "diploma": "cp1940",
+      "id": "cp1940:art.286",
+      "kind": "artigo",
+      "text_preview": "Art. 286 - Incitar, publicamente, a prática de crime:"
+    },
+    {
+      "diploma": "cp1940",
+      "id": "cp1940:art.337-M:par.2",
+      "kind": "paragrafo",
+      "text_preview": "§ 2º Incide na mesma pena do caput deste artigo aquele que, declarado inidôneo, venha a participar de licitação e, na mesma pena do § 1º des"
+    },
+    {
+      "diploma": "cp1940",
+      "id": "cp1940:art.273",
+      "kind": "artigo",
+      "text_preview": "Art. 273 - Falsificar, corromper, adulterar ou alterar produto destinado a fins terapêuticos ou medicinais: (Redação dada pela Lei nº 9.677,"
+    },
+    {
+      "diploma": "clt1943",
+      "id": "clt1943:art.614:par.3",
+      "kind": "paragrafo",
+      "text_preview": "§ 3o Não será permitido estipular duração de convenção coletiva ou acordo coletivo de trabalho superior a dois anos, sendo vedada a ultrativ"
+    },
+    {
+      "diploma": "clt1943",
+      "id": "clt1943:art.766",
+      "kind": "artigo",
+      "text_preview": "Art. 766 - Nos dissídios sobre estipulação de salários, serão estabelecidas condições que, assegurando justos salários aos trabalhadores, pe"
+    },
+    {
+      "diploma": "clt1943",
+      "id": "clt1943:art.481",
+      "kind": "artigo",
+      "text_preview": "Art. 481 - Aos contratos por prazo determinado, que contiverem cláusula asseguratória do direito recíproco de rescisão antes de expirado o t"
+    },
+    {
+      "diploma": "clt1943",
+      "id": "clt1943:art.639",
+      "kind": "artigo",
+      "text_preview": "Art. 639 - Não sendo provido o recurso, o depósito se converterá em pagamento."
+    },
+    {
+      "diploma": "clt1943",
+      "id": "clt1943:art.815:par.3",
+      "kind": "paragrafo",
+      "text_preview": "§ 3º Na hipótese do § 2º deste artigo, a audiência deverá ser remarcada pelo juiz ou presidente para a data mais próxima possível, vedada a "
+    },
+    {
+      "diploma": "clt1943",
+      "id": "clt1943:art.706",
+      "kind": "artigo",
+      "text_preview": "Art. 706 (Suprimido pelo Decreto-lei nº 8.737, de 19.1.1946)"
+    },
+    {
+      "diploma": "clt1943",
+      "id": "clt1943:art.750:ali.d",
+      "kind": "alinea",
+      "text_preview": "d) requerer e acompanhar perante as autoridades administrativas ou judiciárias as diligências necessárias à execução das medidas e providênc"
+    },
+    {
+      "diploma": "clt1943",
+      "id": "clt1943:art.757:ali.a",
+      "kind": "alinea",
+      "text_preview": "a) oficiar, por escrito, nos processos que tenham de ser sujeitos à decisão do Conselho Superior de Previdência Social; (Redação dada pelo D"
+    },
+    {
+      "diploma": "clt1943",
+      "id": "clt1943:art.55",
+      "kind": "artigo",
+      "text_preview": "Art. 55 - Incorrerá na multa de valor igual a 1 (um) salário-mínimo regional a emprêsa que infringir o art. 13 e seus parágrafos. (Redação d"
+    },
+    {
+      "diploma": "clt1943",
+      "id": "clt1943:art.838",
+      "kind": "artigo",
+      "text_preview": "Art. 838 - Nas localidades em que houver mais de 1 (uma) Junta ou mais de 1 (um) Juízo, ou escrivão do cível, a reclamação será, preliminarm"
+    },
+    {
+      "diploma": "clt1943",
+      "id": "clt1943:art.451",
+      "kind": "artigo",
+      "text_preview": "Art. 451 - O contrato de trabalho por prazo determinado que, tácita ou expressamente, for prorrogado mais de uma vez passará a vigorar sem d"
+    },
+    {
+      "diploma": "clt1943",
+      "id": "clt1943:art.244:par.4",
+      "kind": "paragrafo",
+      "text_preview": "§ 4º Quando, no estabelecimento ou dependência em que se achar o empregado, houver facilidade de alimentação, as doze horas do prontidão, a "
+    },
+    {
+      "diploma": "clt1943",
+      "id": "clt1943:art.120",
+      "kind": "artigo",
+      "text_preview": "Art. 120 - Aquele que infringir qualquer dispositivo concernente ao salário mínimo será passível da multa de cinquenta e dois mil cruzeiros,"
+    },
+    {
+      "diploma": "clt1943",
+      "id": "clt1943:art.764",
+      "kind": "artigo",
+      "text_preview": "Art. 764 - Os dissídios individuais ou coletivos submetidos à apreciação da Justiça do Trabalho serão sempre sujeitos à conciliação."
+    },
+    {
+      "diploma": "clt1943",
+      "id": "clt1943:art.223-G:inc.X",
+      "kind": "inciso",
+      "text_preview": "X - o perdão, tácito ou expresso; (Incluído pela Lei nº 13.467, de 2017)"
+    },
+    {
+      "diploma": "clt1943",
+      "id": "clt1943:art.895:par.1:inc.IV",
+      "kind": "inciso",
+      "text_preview": "IV - terá acórdão consistente unicamente na certidão de julgamento, com a indicação suficiente do processo e parte dispositiva, e das razões"
+    },
+    {
+      "diploma": "clt1943",
+      "id": "clt1943:art.652:ali.a",
+      "kind": "alinea",
+      "text_preview": "a) conciliar e julgar:"
+    },
+    {
+      "diploma": "clt1943",
+      "id": "clt1943:art.696:par.2",
+      "kind": "paragrafo",
+      "text_preview": "§ 2º Para os efeitos do parágrafo anterior, a designação do substituto será feita dentre os nomes constantes das listas de que trata o 2º do"
+    },
+    {
+      "diploma": "clt1943",
+      "id": "clt1943:art.312:par.2",
+      "kind": "paragrafo",
+      "text_preview": "§ 2º Aos diretores-proprietários regularmente inscritos será fornecido um certificado do qual deverão constar o livro e a folha em que houve"
+    },
+    {
+      "diploma": "clt1943",
+      "id": "clt1943:art.707:par.unico",
+      "kind": "paragrafo",
+      "text_preview": "Parágrafo único. O Presidente terá um secretário, por êle designado dentre os funcionários lotados no Tribunal, e será auxiliado por servido"
+    },
+    {
+      "diploma": "clt1943",
+      "id": "clt1943:art.453:par.1",
+      "kind": "paragrafo",
+      "text_preview": "§ 1º (Incluído pela Lei nº 9.528, de 10.12.1997)(Vide ADIN 1.770-4)"
+    },
+    {
+      "diploma": "clt1943",
+      "id": "clt1943:art.235-G",
+      "kind": "artigo",
+      "text_preview": "Art. 235-G. É permitida a remuneração do motorista em função da distância percorrida, do tempo de viagem ou da natureza e quantidade de prod"
+    },
+    {
+      "diploma": "clt1943",
+      "id": "clt1943:art.896:par.12",
+      "kind": "paragrafo",
+      "text_preview": "§ 12. Da decisão denegatória caberá agravo, no prazo de 8 (oito) dias. (Incluído pela Lei nº 13.015, de 2014)"
+    },
+    {
+      "diploma": "clt1943",
+      "id": "clt1943:art.678:inc.II:ali.b",
+      "kind": "alinea",
+      "text_preview": "b) julgar os agravos de petição e de instrumento, êstes de decisões denegatórias de recursos de sua alçada;"
+    },
+    {
+      "diploma": "clt1943",
+      "id": "clt1943:art.695",
+      "kind": "artigo",
+      "text_preview": "Art. 695. (Suprimido pelo Decreto-lei nº 9.797, de 9.9.1946)"
+    }
+  ]
+}

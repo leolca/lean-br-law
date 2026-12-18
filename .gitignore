@@ -5,3 +5,5 @@ paper/*.aux
 paper/*.log
 paper/*.out
 paper/*.toc
+paper/RIL_Cadastro_*
+paper/RIL_Termo_*

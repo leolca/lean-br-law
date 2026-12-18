@@ -33,7 +33,7 @@ Uma Metodologia em Duas Camadas}}
 \maketitle
 
 \begin{abstract}
-A crescente complexidade e o acúmulo de emendas na legislação federal brasileira dificultam a detecção manual de remissões pendentes, irregularidades estruturais e descontinuidades em regras quantitativas. Este artigo propõe e avalia uma metodologia em duas camadas complementares: (A)~um verificador determinístico de estrutura e remissões, que organiza o texto compilado segundo a hierarquia da Lei Complementar nº~95/1998 para localizar irregularidades de numeração, referências pendentes e indícios lexicais de desatualização; e (B)~uma camada de verificação matemática seletiva em \textit{Lean~4}, voltada a testar propriedades quantitativas, temporais e de quórum sob premissas jurídicas explicitadas. O método foi aplicado a oito diplomas federais coletados do Portal da Legislação da Presidência da República em dezembro de 2026 — quatro diplomas centrais (CF/88 e ADCT, Código Civil, Código Penal e CLT) e quatro diplomas complementares do eixo previdenciário e tributário (EC nº~103/2019, Lei nº~8.213/1991, CTN e LC nº~214/2025) — totalizando 17.992~dispositivos extraídos. Nos diplomas centrais, a CLT destaca-se como \textit{outlier} empírico (33,5~achados por 1.000~dispositivos, impulsionados por 59~indícios lexicais), enquanto CF/88, Código Civil e Código Penal apresentam taxas baixas e próximas entre si (1,2 a 2,9 por 1.000). Na Camada~B, 57~teoremas formalizados sem \textit{sorry} expõem descontinuidades de desenho legal e invariantes de transição. Ressalva-se que as provas da Camada~B dependem das premissas formalizadas e não constituem decisões sobre validade jurídica ou constitucionalidade. Código, HTMLs arquivados e módulos em \textit{Lean~4} estão disponíveis em \url{https://github.com/leolca/lean-br-law}.
+A crescente complexidade e o acúmulo de emendas na legislação federal brasileira dificultam a detecção manual de remissões pendentes, irregularidades estruturais e descontinuidades em regras quantitativas. Este artigo propõe e avalia uma metodologia em duas camadas complementares: (A)~um verificador determinístico de estrutura e remissões, que organiza o texto compilado segundo a hierarquia da Lei Complementar nº~95/1998 para localizar irregularidades de numeração, referências pendentes e indícios lexicais de desatualização; e (B)~uma camada de verificação matemática seletiva em \textit{Lean~4}, voltada a testar propriedades quantitativas, temporais e de quórum sob premissas jurídicas explicitadas. O método foi aplicado a oito diplomas federais coletados do Portal da Legislação da Presidência da República em dezembro de 2026 — quatro diplomas centrais (CF/88 e ADCT, Código Civil, Código Penal e CLT) e quatro diplomas complementares do eixo previdenciário e tributário (EC nº~103/2019, Lei nº~8.213/1991, CTN e LC nº~214/2025) — totalizando 17.740~ocorrências nativas extraídas (além de 2.456~blocos documentais de transcrição e texto tachado isolados separadamente). Nos diplomas centrais, a CLT apresenta a maior densidade descritiva de alertas (30,23~achados por 1.000~ocorrências nativas, impulsionados por 59~indícios lexicais), enquanto CF/88 (6,69), Código Penal (2,93) e Código Civil (1,81) exibem taxas menores. Na Camada~B, 57~teoremas formalizados sem \textit{sorry} testam propriedades condicionais e invariantes de transição. Ressalva-se que as provas da Camada~B dependem das premissas formalizadas e não constituem decisões sobre validade jurídica ou constitucionalidade. Código, HTMLs arquivados e módulos em \textit{Lean~4} estão disponíveis em \url{https://github.com/leolca/lean-br-law}.
 \end{abstract}
 
 \vspace{6pt}
@@ -41,15 +41,15 @@ A crescente complexidade e o acúmulo de emendas na legislação federal brasile
 
 \section{Introdução}
 
-O crescimento contínuo do estoque normativo e a sobreposição de emendas ao longo de décadas tornam custosa e sujeita a omissões a auditoria puramente manual da consistência estrutural das leis, mesmo com os fluxos de revisão mantidos pela Casa Civil e pelas consultorias legislativas. Embora a consolidação legislativa seja prevista na Lei Complementar nº~95/1998 (arts.~13 a~17) e no Decreto nº~9.191/2017, a verificação exaustiva de remissões internas e externas, irregularidades de numeração e propriedades de parâmetros numéricos demanda ferramentas computacionais reproduzíveis. Como motivação recente, o projeto norte-americano \textit{lean-us-law} (Lexifina, 2026) traduziu a legislação federal dos Estados Unidos para o sistema de prova matemática Lean~4, evidenciando tanto o potencial da auditoria automatizada quanto a necessidade de separar defeitos textuais objetivos de juízos hermenêuticos.
+O crescimento contínuo do estoque normativo e a sobreposição de emendas ao longo de décadas tornam custosa e sujeita a omissões a auditoria puramente manual da consistência estrutural das leis, mesmo com os fluxos de revisão mantidos pela Casa Civil e pelas consultorias legislativas. Embora a consolidação legislativa seja prevista na Lei Complementar nº~95/1998 (arts.~13 a~17) e no Decreto nº~12.002/2024, a verificação exaustiva de remissões internas e externas, irregularidades de numeração e propriedades de parâmetros numéricos demanda ferramentas computacionais reproduzíveis. Como motivação recente, o projeto norte-americano \textit{lean-us-law} (Lexifina, 2026) traduziu a legislação federal dos Estados Unidos para o sistema de prova matemática Lean~4, evidenciando tanto o potencial da auditoria automatizada quanto a necessidade de separar defeitos textuais objetivos de juízos hermenêuticos.
 
-No ordenamento brasileiro, duas características favorecem essa abordagem: a padronização hierárquica imposta pelos arts.~10 a~12 da LC nº~95/1998 (\textit{Artigo $\rightarrow$ Parágrafo $\rightarrow$ Inciso $\rightarrow$ Alínea $\rightarrow$ Item}) e o caráter de domínio público dos textos oficiais (Lei nº~9.610/1998, art.~8º, IV). Contudo, os textos compilados disponíveis no Portal da Legislação da Presidência da República são publicados em HTML legado (com a ressalva de que não substituem o publicado no Diário Oficial da União --- DOU), e os padrões XML estruturados existentes ainda não oferecem cobertura uniforme e atualizada de todos os códigos históricos. As principais contribuições deste artigo são: (i)~um \textit{pipeline} de extração em árvore sintática abstrata (AST) adaptado ao HTML do Planalto e à LC nº~95/1998; (ii)~um verificador determinístico de remissões, irregularidades estruturais e indícios lexicais de desatualização, avaliado também por teste de mutação sintética; (iii)~a formalização seletiva de propriedades universais e temporais em \textit{Lean~4}; e (iv)~a avaliação empírica em oito diplomas federais (17.992~dispositivos).
+No ordenamento brasileiro, duas características favorecem essa abordagem: a padronização hierárquica imposta pelos arts.~10 a~12 da LC nº~95/1998 (\textit{Artigo $\rightarrow$ Parágrafo $\rightarrow$ Inciso $\rightarrow$ Alínea $\rightarrow$ Item}) e o caráter de domínio público dos textos oficiais (Lei nº~9.610/1998, art.~8º, IV). Contudo, os textos compilados disponíveis no Portal da Legislação da Presidência da República são publicados em HTML legado (com a ressalva de que não substituem o publicado no Diário Oficial da União --- DOU), e os padrões XML estruturados existentes ainda não oferecem cobertura uniforme e atualizada de todos os códigos históricos. As principais contribuições deste artigo articulam quatro dimensões complementares — \textit{integridade documental}, \textit{correção computacional}, \textit{verificação matemática} e \textit{correspondência jurídica} — concretizadas em: (i)~um \textit{pipeline} de extração em AST (\texttt{schema\_version=2}) adaptado ao HTML do Planalto e à LC nº~95/1998, separando ocorrências nativas de blocos de transcrição; (ii)~um verificador determinístico de remissões, irregularidades estruturais e indícios lexicais de desatualização validado por 22~testes de regressão; (iii)~a formalização seletiva de propriedades universais e temporais em Lean~4; e (iv)~a avaliação empírica em oito diplomas federais (17.740~ocorrências nativas).
 
 \section{Trabalhos Relacionados}
 
 A interseção entre Direito e Computação articula quatro frentes complementares que fundamentam este estudo:
 \begin{itemize}[noitemsep]
-    \item \textbf{Informática Jurídica e Padrões Legislativos:} O padrão internacional Akoma Ntoso (OASIS v1.0) e a rede brasileira LexML (URN Lex) definem esquemas XML para representação estruturada e identificação persistente de normas. Entretanto, a cobertura em XML semântico completo e atualizado de diplomas históricos extensivamente emendados (como CLT, CTN e Código Penal) ainda é desigual frente ao portal HTML compilado do Planalto, justificando o desenvolvimento de extratores diretamente sobre o HTML (\texttt{BeautifulSoup4} e \texttt{lxml}). No Brasil, somam-se a técnica legislativa da LC nº~95/1998 e o Decreto nº~9.191/2017.
+    \item \textbf{Informática Jurídica e Padrões Legislativos:} O padrão internacional Akoma Ntoso (OASIS v1.0) e a rede brasileira LexML (URN Lex) definem esquemas XML para representação estruturada e identificação persistente de normas. Entretanto, a cobertura em XML semântico completo e atualizado de diplomas históricos extensivamente emendados (como CLT, CTN e Código Penal) ainda é desigual frente ao portal HTML compilado do Planalto, justificando o desenvolvimento de extratores diretamente sobre o HTML (\texttt{BeautifulSoup4} e \texttt{lxml}). No Brasil, somam-se a técnica legislativa da LC nº~95/1998 e o Decreto nº~12.002/2024.
     \item \textbf{Direito Computacional (\textit{Rules as Code}):} Desde a formalização clássica do \textit{British Nationality Act} em lógica de programação por Sergot et al.\ (1986), linguagens e plataformas como Catala (Merigoux, Chataing e Protzenko, 2021) e OpenFisca concentram-se na execução fiel de cálculos tributários e previdenciários a partir do texto legal.
     \item \textbf{Verificação Formal:} Assistentes de prova como o Lean~4 (Moura e Ullrich, 2021) permitem demonstrar propriedades universais e invariantes sobre modelos matemáticos, abordagem explorada no projeto \textit{lean-us-law} (Lexifina, 2026) e aqui adaptada à tradição romano-germânica e à LC nº~95/1998.
     \item \textbf{Processamento de Linguagem Natural Jurídico (\textit{Legal NLP}):} No contexto brasileiro, conjuntos e modelos como LeNER-Br (Luz de Araujo et al., 2018) e UlyssesNER-Br (Albuquerque et al., 2022) avançaram na extração de entidades e referências legislativas. Como métodos estatísticos introduzem incerteza na classificação, este trabalho adota regras determinísticas na Camada~A para preservar reprodutibilidade integral.
@@ -111,18 +111,18 @@ Os quatro diplomas centrais foram coletados em 09/12/2026 (já incorporando a EC
 \textbf{Diploma} & \textbf{Hash SHA-256 Integral} & \textbf{Artigos} & \textbf{Dispos.} & \textbf{Revog./Vet.\textsuperscript{a}} \\
 \midrule
 CF/88 + ADCT & \texttt{\tiny a6546043701a40eab2fd5b8c4e235ef1b16580ad8885d13373a531aa1b3a152e} & 428 & 3.436 & 54 (10 arts.) \\
-Código Civil & \texttt{\tiny 66277e7e7c1b11cb66729cf31b4deadb6b0dea3de7116cd9d1c94e4db830fd5e} & 2.082 & 3.856 & 92 (66 arts.) \\
-Código Penal & \texttt{\tiny a4090e0874e15926c7f56c79e61c2ff1ca38c183bce91de6fd98e4a3431edb26} & 432 & 1.365 & 58 (30 arts.) \\
-CLT          & \texttt{\tiny 3af2edf4dbb182c4e6d2a3815171630a542f99f56c3534a011ea94319e4742c1} & 1.009 & 2.927 & 267 (176 arts.) \\
+Código Civil & \texttt{\tiny 66277e7e7c1b11cb66729cf31b4deadb6b0dea3de7116cd9d1c94e4db830fd5e} & 2.083 & 3.857 & 92 (66 arts.) \\
+Código Penal & \texttt{\tiny a4090e0874e15926c7f56c79e61c2ff1ca38c183bce91de6fd98e4a3431edb26} & 434 & 1.367 & 58 (30 arts.) \\
+CLT          & \texttt{\tiny 3af2edf4dbb182c4e6d2a3815171630a542f99f56c3534a011ea94319e4742c1} & 1.027 & 2.944 & 267 (176 arts.) \\
 \midrule
-\multicolumn{2}{l}{\textbf{Subtotal (4~diplomas centrais, coleta 09/12/2026)}} & \textbf{3.951} & \textbf{11.584} & \textbf{471 (282 arts.)} \\
+\multicolumn{2}{l}{\textbf{Subtotal (4~diplomas centrais, coleta 09/12/2026)}} & \textbf{3.972} & \textbf{11.604} & \textbf{471 (282 arts.)} \\
 \midrule
-EC nº~103/2019 & \texttt{\tiny 75cdf15ec31aabf1e1c6e401ccae739fda74dab6bf9d3f5f17009cdc3a35ca67} & 36 & 295 & 2 (0 arts.) \\
+EC nº~103/2019 & \texttt{\tiny 75cdf15ec31aabf1e1c6e401ccae739fda74dab6bf9d3f5f17009cdc3a35ca67} & 36 & 217 & 2 (0 arts.) \\
 Lei nº~8.213/1991 & \texttt{\tiny 2d7e4dba1d1602bb24c4185b3030615abf9c6311d3e46c93883a905f3a942ec2} & 178 & 801 & 84 (25 arts.) \\
 CTN (Lei 5.172/66) & \texttt{\tiny 8510d0c74a476fa888b51697f9862a767def3098c207166ce8ebc18a07480fb4} & 231 & 802 & 23 (9 arts.) \\
-LC nº~214/2025 & \texttt{\tiny 9d145fea29da17b5e00c0781072a9aa6ad1325a25767d58274a08d9eadbb40f3} & 580 & 4.510 & 53 (4 arts.) \\
+LC nº~214/2025 & \texttt{\tiny 9d145fea29da17b5e00c0781072a9aa6ad1325a25767d58274a08d9eadbb40f3} & 580 & 4.316 & 53 (4 arts.) \\
 \midrule
-\textbf{Total Geral (8~diplomas)} & --- & \textbf{4.976} & \textbf{17.992} & \textbf{633 (320 arts.)} \\
+\textbf{Total Geral (8~diplomas, ocorrências nativas)} & --- & \textbf{4.997} & \textbf{17.740} & \textbf{633 (320 arts.)} \\
 \bottomrule
 \end{tabular}
 \vspace{3pt}
@@ -158,7 +158,7 @@ Em particular, embora o art.~107 do ADCT (Teto de Gastos) tenha tido sua revoga�
 \end{table}
 
 \subsection{Código Civil, Código Penal e CLT}
-Nos códigos infraconstitucionais, os dados normalizados por 1.000~dispositivos revelam que apenas a CLT é um \textit{outlier} expressivo (33,5~achados/1.000, impulsionados sobretudo por 59~indícios lexicais), enquanto CF/88 (1,2/1.000), Código Civil (1,8/1.000) e Código Penal (2,9/1.000) mantêm incidência baixa e próxima entre si:
+Nos códigos infraconstitucionais, os dados normalizados por 1.000~ocorrências nativas revelam que a CLT apresenta a maior densidade descritiva de alertas entre os quatro diplomas centrais (30,23~achados/1.000, impulsionados por 59~indícios lexicais), enquanto CF/88 (6,69/1.000, devido a 19~ambiguidades explícitas entre CF e ADCT), Código Penal (2,93/1.000) e Código Civil (1,81/1.000) exibem densidades menores:
 \begin{itemize}[noitemsep]
     \item \textbf{Código Civil (2002):} Apontaram-se 4~remissões internas a dispositivos vetados ou revogados (\texttt{art.~1.358-L, §~2º} $\rightarrow$ \texttt{art.~1.358-J, §~5º} vetado; \texttt{art.~1.559} e \texttt{art.~1.560, III} $\rightarrow$ \texttt{art.~1.557, IV}, revogado pela Lei nº~13.146/2015; e \texttt{art.~1.781} $\rightarrow$ \texttt{art.~1.772}, revogado pela Lei nº~13.105/2015 --- CPC/2015) e 3~citações intertemporais legítimas ao Código Civil de 1916 (arts.~2.038 a~2.040).
     \item \textbf{Código Penal (1940):} Classificando a gravidade conforme o impacto no tipo ou na pena, identificou-se uma remissão pendente com impacto material no art.~147-A, §~1º, II (crime de perseguição/\textit{stalking}, incluído pela Lei nº~14.132/2021), que remete ao §~2º-A do art.~121 (suprimido e relocalizado para o art.~121-A pela Lei nº~14.994/2024). Além disso, o art.~216-A concentra duas irregularidades estruturais (\textit{Parágrafo único (VETADO)} coexistindo com \textit{§~2º} e salto de numeração de \textit{§~0} para \textit{§~2º}), e o art.~11 menciona \textit{``frações de cruzeiro''}.
@@ -173,48 +173,29 @@ A partir de buscas lexicais sobre dispositivos da CLT sem marcação editorial d
     \item \textbf{Aplicação condicionada à jurisprudência e à negociação coletiva (Nível~4):} \texttt{art.~192} (salário mínimo como base da insalubridade, vedado pelo art.~7º, IV, da CF, mas com vedação de substituição judicial conforme a Súmula Vinculante nº~4 do STF) e \texttt{art.~503} (redução salarial de até 25\%, condicionada à negociação coletiva pelo art.~7º, VI, da CF).
 \end{enumerate}
 
-\subsection{Síntese Quantitativa, Validação, Mutação e Mapa de Citações}
-A Tabela~\ref{tab:sintese_geral} consolida os 113~registros dos quatro diplomas centrais, incluindo as taxas normalizadas por 1.000~dispositivos. A inspeção manual dos 28~achados de remissão (Tabela~\ref{tab:validacao_camada_a}) não encontrou falsos positivos; contudo, pelo intervalo exato de Clopper--Pearson a 95\%, 28/28 indica limite inferior de precisão de $\approx 87{,}7\%$. Na amostragem aleatória estratificada (\texttt{random.Random(2026)}, $n=300$~dispositivos vigentes, 75 por diploma, contendo 103~citações numéricas avaliadas com acesso à saída do verificador), o sistema detectou os 4~positivos esperados — sendo apenas 1~de remissão (\texttt{cc2002:art.1560:inc.III}), 1~irregularidade estrutural (\texttt{clt1943:art.894}) e 2~indícios lexicais (\texttt{clt1943:art.647} e \texttt{clt1943:art.729:par.1}). Com 4/4 positivos na amostra, o limite inferior de Clopper--Pearson para \textit{recall} é de apenas $\approx 39{,}8\%$, além do viés de confirmação pelo conhecimento prévio da saída. Para complementar a medição de sensibilidade sem custo de anotação massiva, executou-se um teste de mutação sintética em cópias das ASTs da CF/88 e do CC/2002 injetando 30~defeitos conhecidos (10~remissões a artigos inexistentes, 10~a artigos revogados e 10~saltos de numeração), obtendo taxa de detecção de 29/30 (96,7\%).
+\subsection{Síntese Quantitativa, Regressão Automatizada e Mapa de Citações}
+A Tabela~\ref{tab:sintese_geral} consolida os 123~registros gerados na linha saneada (\texttt{schema\_version=2}, \texttt{src/reproduce\_revision.py}) para os quatro diplomas centrais, incluindo as taxas normalizadas por 1.000~ocorrências nativas. A integridade da extração, a ausência de colisões físicas, a preservação de 272~blocos documentais de transcrição/tachados e a coerência do grafo condensado foram verificadas por uma suíte de \textbf{22~testes de regressão automatizados} (\texttt{tests/test\_revision.py}) e por duas execuções independentes com sementes de hash distintas (\texttt{PYTHONHASHSEED=1} e \texttt{7}), produzindo saídas idênticas. Ressalva-se explicitamente que os testes verificam a correção computacional e a invariância do \textit{pipeline}, não constituindo estimativa estatística de precisão ou \textit{recall} em face de um conjunto de referência anotado de forma cega por juristas independentes.
 
 \begin{table}[h!]
 \centering
 \scriptsize
-\caption{Síntese dos achados nos 4~diplomas centrais (113~registros em \texttt{data/all\_findings.csv}) e taxas por 1.000~dispositivos.}
+\caption{Síntese dos alertas nos 4~diplomas centrais (\texttt{schema\_version=2}, 123~registros) e taxas por 1.000~ocorrências nativas.}
 \label{tab:sintese_geral}
 \begin{tabular}{lrrrrrrrrr}
 \toprule
-\textbf{Diploma} & \textbf{Rem.\ Inv.} & \textbf{Rem.\ Hist.} & \textbf{Erros Tip.} & \textbf{Irreg.\ Texto} & \textbf{Anom.\ HTML} & \textbf{Desatualiz.} & \textbf{Total} & \textbf{Rem./1k} & \textbf{Tot./1k} \\
+\textbf{Diploma} & \textbf{Rem.\ Marc./Ext.} & \textbf{Rem.\ Aus.} & \textbf{Ambíg.} & \textbf{Irreg.\ Num.} & \textbf{Desatualiz.} & \textbf{Total} & \textbf{Rem./1k} & \textbf{Tot./1k} \\
 \midrule
-CF/88 + ADCT &  4 & 0 & 0 &  0 & 0 &  0 &  4 & 1,2 &  1,2 \\
-Código Civil &  4 & 3 & 0 &  0 & 0 &  0 &  7 & 1,0 &  1,8 \\
-Código Penal &  1 & 0 & 0 &  2 & 0 &  1 &  4 & 0,7 &  2,9 \\
-CLT          & 14 & 0 & 2 & 19 & 4 & 59 & 98 & 4,8 & 33,5 \\
+CF/88 + ADCT &  3 & 1 & 19 &  0 &  0 & 23 & 6,69 &  6,69 \\
+Código Civil &  7 & 0 &  0 &  0 &  0 &  7 & 1,81 &  1,81 \\
+Código Penal &  1 & 0 &  0 &  2 &  1 &  4 & 0,73 &  2,93 \\
+CLT          & 13 & 2 &  0 & 15 & 59 & 89 & 5,10 & 30,23 \\
 \midrule
-\textbf{Total} & \textbf{23} & \textbf{3} & \textbf{2} & \textbf{21} & \textbf{4} & \textbf{60} & \textbf{113} & \textbf{2,0} & \textbf{9,8} \\
+\textbf{Total} & \textbf{24} & \textbf{3} & \textbf{19} & \textbf{17} & \textbf{60} & \textbf{123} & \textbf{4,05} & \textbf{10,60} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{table}[h!]
-\centering
-\footnotesize
-\caption{Inspeção manual dos 28~achados de remissão nos quatro diplomas centrais.}
-\label{tab:validacao_camada_a}
-\begin{tabular}{lrrr}
-\toprule
-\textbf{Diploma} & \textbf{Achados automáticos} & \textbf{Confirmados manualmente} & \textbf{Falsos positivos} \\
-\midrule
-CF/88 e ADCT &  4 &  4 & 0 \\
-Código Civil &  7 &  7 & 0 \\
-Código Penal &  1 &  1 & 0 \\
-CLT          & 16 & 16 & 0 \\
-\midrule
-\textbf{Total} & \textbf{28} & \textbf{28} & \textbf{0} \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-O mapeamento em rede das citações internas (415~ligações na CF/88, 213 no CC, 94 no CP e 187 na CLT) permite visualizar tanto as ``remissões pendentes'' (Figura~\ref{fig:dangling_pointers}) quanto os artigos centrais mais citados na CF/88, liderados pelo art.~195 (24~citações) e pelo art.~156-A (18~citações explícitas diretas, Figura~\ref{fig:hub_156a}), além de 325~menções externas identificadas ao longo das oito ASTs.
+O mapeamento em rede das citações internas (402~ligações na CF/88, 213 no CC, 94 no CP e 187 na CLT) permite visualizar tanto as ``remissões pendentes'' (Figura~\ref{fig:dangling_pointers}) quanto os artigos centrais mais citados na CF/88, liderados pelo art.~195 e pelo art.~156-A (Figura~\ref{fig:hub_156a}).
 
 \begin{figure}[h!]
 \centering
@@ -282,7 +263,7 @@ O mapeamento em rede das citações internas (415~ligações na CF/88, 213 no CC
 
 \section{Camada B: Verificação Matemática Seletiva em \textit{Lean~4}}
 
-Na Camada~B, traduziram-se regras numéricas e procedimentais selecionadas para o sistema de prova Lean~4 (v4.36.0), gerando oito módulos (57~teoremas, sem nenhum \texttt{sorry}, verificados via \texttt{\#print axioms} com apenas os axiomas construtivos padrão \texttt{propext} e \texttt{Quot.sound}): \texttt{Cf88.ProcessoLegislativo} (10), \texttt{Cf88.Catalogo} (1), \texttt{Cf88.Competencias} (2), \texttt{Cf88.AdctTransicao} (9), \texttt{Cf88.PrazosPenas} (9), \texttt{Cf88.CivilPenal} (5), \texttt{Cf88.PrevidenciaEC103} (10) e \texttt{Cf88.TributarioLC214} (11). A compilação bem-sucedida demonstra a consistência formal das definições e proposições implementadas no ambiente \textit{Lean~4}, condicionada à correção das premissas e à correspondência entre o modelo computacional e as normas jurídicas interpretadas:
+Na Camada~B, traduziram-se regras numéricas e procedimentais selecionadas para o sistema de prova Lean~4 (v4.36.0), gerando oito módulos (57~teoremas, sem nenhum \texttt{sorry}, verificados via \texttt{\#print axioms}: 32~teoremas sem axiomas e 25~apenas com os axiomas construtivos padrão \texttt{propext} e \texttt{Quot.sound}): \texttt{Cf88.ProcessoLegislativo} (10), \texttt{Cf88.Catalogo} (1, projetado diretamente da AST constitucional com 3.436~ocorrências nativas), \texttt{Cf88.Competencias} (2), \texttt{Cf88.AdctTransicao} (9), \texttt{Cf88.PrazosPenas} (9), \texttt{Cf88.CivilPenal} (5), \texttt{Cf88.PrevidenciaEC103} (10) e \texttt{Cf88.TributarioLC214} (11). A compilação bem-sucedida demonstra a consistência formal das definições e proposições implementadas no ambiente \textit{Lean~4}, condicionada à correção das premissas e à correspondência entre o modelo computacional e as normas jurídicas interpretadas:
 \begin{itemize}[noitemsep]
     \item \textbf{Processo Legislativo (arts.~44, 47, 60, 62 e~69 da CF/88):} além dos limiares da Câmara (308~vs.\ 257) e do Senado (49~vs.\ 41), provou-se o teorema universal \texttt{tres\_quintos\_implica\_maioria\_absoluta\_geral}: para qualquer tamanho de Casa $N \ge 1$, atingir $3/5$ ($5f \ge 3N$) implica estritamente maioria absoluta ($2f > N$). Distinguiu-se, ademais, a maioria absoluta (sobre o total de membros) da maioria simples (sobre os presentes, respeitado o quórum de instalação); verificaram-se ainda as vedações circunstanciais de PEC (art.~60, §~1º) e material de MP (art.~62, §~1º, III).
     \item \textbf{Convergência Cruzada no Fundeb e Retenção no ADCT:} demonstrou-se propriedade de consistência cruzada entre dispositivos distintos: as parcelas do art.~212-A, V, da CF/88 ($10\% + 10{,}5\% + 2{,}5\%$) convergem exatamente para a meta de $23\%$ fixada para o 6º~ano no art.~60 do ADCT; além disso, a retenção do IBS no art.~131, §~1º, do ADCT (EC nº~132/2023) permanece estritamente entre $2\%$ e $90\%$ de 2029 a~2077.
@@ -320,23 +301,23 @@ Para testar a metodologia em domínios de alta densidade aritmética e normativa
 \begin{table}[h!]
 \centering
 \scriptsize
-\caption{Síntese dos alertas da Camada~A nos 4~diplomas complementares do eixo previdenciário e tributário.}
+\caption{Síntese dos alertas da Camada~A nos 4~diplomas complementares (\texttt{schema\_version=2}, 242~registros).}
 \label{tab:sintese_complementares}
 \begin{tabular}{lrrrrr}
 \toprule
-\textbf{Diploma} & \textbf{Alertas Referenciais} & \textbf{Irreg.\ Texto} & \textbf{Duplic.\ ID (HTML)} & \textbf{Desatualiz.\ Lexical} & \textbf{Total} \\
+\textbf{Diploma} & \textbf{Alertas Referenciais} & \textbf{Irreg.\ Num.} & \textbf{Ambíg.\ ID Lógico} & \textbf{Desatualiz.\ Lexical} & \textbf{Total} \\
 \midrule
-EC nº~103/2019    &  39 & 12 & 25 & 0 &  76 \\
+EC nº~103/2019    &  13 &  1 &  0 & 0 &  14 \\
 Lei nº~8.213/1991 &   4 &  3 &  1 & 3 &  11 \\
 CTN (Lei 5.172/66) & 13 &  1 &  0 & 0 &  14 \\
-LC nº~214/2025    & 203 & 51 & 62 & 1 & 317 \\
+LC nº~214/2025    & 173 &  1 & 28 & 1 & 203 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{itemize}[noitemsep]
     \item \textbf{Assimetria entre elegibilidade e cálculo na Regra de Professores (EC nº~103/2019, arts.~15, 16, 20 e~26):} Dando continuidade ao regime diferenciado do magistério básico (art.~201, §~8º, da CF/88), a EC nº~103/2019 reduziu em 5~anos o tempo mínimo de contribuição exigido na \textit{regra de pontos} (art.~15, §~3º) e na \textit{idade mínima progressiva} (art.~16, §~2º) para 25~anos (mulher) e 30~anos (homem). A fórmula de cálculo do art.~26, §~2º ($60\% + 2\%$ por ano excedente a 15M/20H), é \textit{idêntica} para professores e segurados comuns; entretanto, ao comparar cada categoria em seu respectivo tempo mínimo de elegibilidade (Tabela~\ref{tab:professores_ec103}), o professor atinge o mínimo com $60\% + 2\% \times 10 = 80\%$ da média, ao passo que o segurado comum somente atinge o seu mínimo aos 30M/35H ($90\%$) e o \textit{Pedágio 100\%} garante $100\%$ (art.~20, §~1º, c/c art.~26, §~3º, I). Essa comparação depende da escolha do ponto de referência (tempo mínimo de cada regra) e não constitui análise atuarial nem demonstração de inconstitucionalidade, mas sinaliza tensão normativa com o tratamento protetivo do art.~201, §~8º, da CF/88.
-    \item \textbf{Pedágios, degrau de 14~meses, dominância e descarte na EC nº~103/2019:} Na transição previdenciária, o \textit{Pedágio 50\%} (art.~17, restrito a quem estava a até 24~meses do tempo mínimo em 13/11/2019) exige adicional igual à metade do tempo faltante, sem idade mínima, com fator previdenciário; já o \textit{Pedágio 100\%} (art.~20) exige período adicional \textit{igual} ao tempo faltante naquela data (totalizando o dobro do faltante), somado à idade mínima (reduzida para 52M / 55H no magistério básico), garantindo 100\% da média. Provou-se em \textit{Lean~4} que: (i)~passar de 24 para 25~meses faltantes em nov./2019 gera um degrau de +14~meses adicionais comparando os dois pedágios (\texttt{ec103\_cliff\_pedagio50}: 36~vs.\ 50~meses); (ii)~em 2026, os pontos (93M/103H) exigem idade superior à da idade progressiva no tempo mínimo, e homens com 65~anos e menos de 38~anos de contribuição não atingem 103~pontos; (iii)~o Pedágio 50\% antecipa o requisito contributivo sempre que $f \ge 2$~meses; e (iv)~sob as condições do art.~26, §~6º, o descarte de contribuição inferior à média eleva estritamente a média final (\texttt{descarte\_aumenta\_media}).
+    \item \textbf{Pedágios, limite de tradução no art.~17, dominância e descarte na EC nº~103/2019:} Na transição previdenciária, o \textit{Pedágio 50\%} (art.~17, restrito a quem possuía mais de 28M/33H anos de contribuição e estava a até 2~anos do mínimo em 13/11/2019) exige adicional igual à metade do tempo faltante, sem idade mínima, com fator previdenciário; já o \textit{Pedágio 100\%} (art.~20) exige período adicional \textit{igual} ao tempo faltante naquela data (totalizando o dobro do faltante), somado à idade mínima (reduzida para 52M / 55H no magistério básico), garantindo 100\% da média. Como exemplo negativo ilustrativo de limite de tradução, a formalização simplificada em meses inteiros (\texttt{ec103\_cliff\_pedagio50}: degrau aritmético de 36~vs.\ 50~meses entre 24 e 25~meses) abstrai a condição prévia de tempo mínimo (28M/33H), a contagem em dias/frações e a opção pelas demais regras (arts.~15 e~16), razão pela qual tal degrau é suspenso como conclusão jurídica substantiva até validação previdenciária específica. Sob premissas explícitas, verificaram-se ainda: (i)~em 2026, os pontos (93M/103H) exigem idade superior à da idade progressiva no tempo mínimo, e homens com 65~anos e menos de 38~anos de contribuição não atingem 103~pontos; (ii)~o Pedágio 50\% antecipa o requisito contributivo frente ao art.~20 quando $f \ge 2$~meses; e (iii)~sob as condições do art.~26, §~6º, o descarte de contribuição inferior à média eleva estritamente a média final (\texttt{descarte\_aumenta\_media}).
     \item \textbf{CTN, Lei nº~8.213/1991 e auditoria da LC nº~214/2025:} No CTN (231~artigos, 802~dispositivos), a análise de citações apontou 3~artigos revogados ainda citados (\texttt{arts.~39, 86 e~88}, em \texttt{arts.~90, 91 e~97}) e 2~artigos ausentes no texto compilado citado (\texttt{arts.~52 e~57}, em \texttt{arts.~74 e~97}). Na Lei nº~8.213/1991, o art.~126, I, remete ao inexistente \texttt{art.~126-A} e os arts.~66 e~133 mantêm valores em cruzeiros. Na LC nº~214/2025, os alertas concentram-se nos artigos modificadores finais (arts.~515--543) e em duplas redações em controle de alterações com a LC nº~227/2026 (ex.: \texttt{art.~57, §~4º}); em \textit{Lean~4}, provou-se a invariante de partilha IBS + ICMS/ISS $= 100\%$ de 2029 a 2033 (\texttt{lc214\_transicao\_soma\_sempre\_100}) e a ausência de vácuo normativo na transição federal PIS/Cofins $\rightarrow$ CBS (\texttt{lc214\_transicao\_federal\_sem\_vacuo}).
     \item \textbf{Descontinuidade do limiar e riscos operacionais condicionados na LC nº~214/2025:} A formalização em \textit{Lean~4} expôs: (i)~\textit{descontinuidade de desenho legal do limiar de nanoempreendedor} (\texttt{art.~26, IV}: R\$~40.500/ano, ou $<$~R\$~162.000 brutos/ano para motoristas/entregadores de aplicativo pelo §~10 com base de 25\% da LC nº~227/2026): como a perda da isenção incide sobre a base integral (sem faixa de transição), há salto abrupto no ponto de corte (ilustrado em simulação simplificada sem créditos não cumulativos nem enquadramento em MEI/Simples pelo teorema \texttt{lc214\_cliff\_nanoempreendedor\_26pct}); (ii)~\textit{risco condicionado do tomador} (\texttt{art.~24, I} $\times$ \texttt{art.~26, IV}): condicionado simultaneamente à perda de isenção pelo prestador e à ausência de documento fiscal idôneo; (iii)~\textit{crédito condicionado} à extinção do débito pelo fornecedor e estorno por sinistro (\texttt{art.~47}); e (iv)~\textit{solidariedade ampliada} em plataformas e remessas internacionais (\texttt{art.~22, I--II} e \texttt{art.~97}).
     \item \textbf{Mapa de dominância em 2026 (EC nº~103/2019):} Varrendo uma grade uniforme de 532~combinações inteiras por sexo (idade $52$--$70 \times$ contribuição $15$--$42$~anos), particionaram-se os perfis elegíveis em categorias mutuamente exclusivas priorizando as regras de transição (arts.~15 e~16) sobre a aposentadoria por idade (art.~18). Entre mulheres (322~elegíveis), 135~dependem exclusivamente do art.~18, 6~atingem apenas a idade progressiva, 44~apenas os pontos e 137~ambas; entre homens (178~elegíveis), 120~dependem apenas do art.~18, 6~apenas da progressiva, 10~apenas dos pontos e 42~ambas (Figura~\ref{fig:dominancia_ec103}). Ressalva-se que a grade é puramente combinatória: inclui combinações etárias inviáveis (ex.: 52~anos com 42~de contribuição), desconsidera o requisito de filiação anterior a 13/11/2019 e não reflete pesos demográficos.
@@ -401,16 +382,16 @@ Pedágio de 100\% (art.~20, §~1º + art.~26, §~3º, I) & Idade 52M / 55H + ped
 Os resultados obtidos ilustram uma fronteira conceitual central para a verificação formal do Direito: demonstrar uma propriedade matemática de um modelo em \textit{Lean~4} não equivale a demonstrar a validade ou a inconstitucionalidade de uma norma no direito positivo. Este estudo possui seis limitações principais, diretamente vinculadas ao alcance dos resultados: (1)~\textbf{documentais}, por depender dos textos compilados do Planalto sem reconstrução histórica integral ato a ato nem captura de revogações tácitas; (2)~\textbf{de extração}, pelo uso de heurísticas sujeitas a casos atípicos de formatação; (3)~\textbf{lexicais}, pois a contagem de indícios de desatualização e de cláusulas abertas depende do dicionário de expressões utilizado (ex.: ortografia histórica \textit{solidàriamente} no CTN); (4)~\textbf{jurídicas}, pois remissões pendentes e incompatibilidades numéricas não equivalem automaticamente à invalidade sem exame sistemático e jurisprudencial; (5)~\textbf{da formalização}, uma vez que as provas da Camada~B permanecem condicionadas às premissas codificadas; e (6)~\textbf{experimentais}, pela ausência de medição estatística de \textit{recall} com anotação independente e cega por especialistas.
 
 \subsection{Conclusão e Agenda Futura}
-Conclui-se que a combinação de verificação determinística (Camada~A) e prova formal seletiva em \textit{Lean~4} (Camada~B) é tecnicamente viável e útil para apoiar consultorias legislativas e projetos de consolidação normativa (LC nº~95/1998, arts.~13 a~17). Empiricamente, os resultados mostram que a CLT atua como \textit{outlier} estrutural e lexical entre os diplomas centrais, enquanto a formalização em \textit{Lean~4} expôs propriedades quantitativas não triviais na EC nº~103/2019 e na transição tributária da LC nº~214/2025. Para reprodutibilidade integral, o código em Python~3.14.8, os HTMLs brutos arquivados e os módulos em \textit{Lean~4} (v4.36.0, \texttt{lakefile.toml}, \texttt{lake-manifest.json}) encontram-se versionados no GitHub com instruções de execução via \texttt{lake build}. Como agenda futura priorizada, propõe-se: (1)~construir um \textit{benchmark} anotado de forma cega por juristas (precisão, \textit{recall} e \textit{kappa} de Cohen); (2)~desenvolver um grafo temporal $G=(V,E,T)$ com o tipo \texttt{NormativeStatus} e rastreabilidade cronológica das alterações; (3)~exportar os identificadores para \textit{Akoma Ntoso} e \textit{URN Lex}; (4)~empregar o \textit{linter} na etapa de redação final, antes da votação definitiva, sanção ou promulgação, como controle preventivo de técnica legislativa; e (5)~ampliar a cobertura para leis ordinárias esparsas, regulamentos infralegais e RPPS.
+Conclui-se que a combinação de triagem documental determinística (Camada~A) e prova formal condicional em \textit{Lean~4} (Camada~B) é tecnicamente viável e útil para apoiar consultorias legislativas e projetos de consolidação normativa (LC nº~95/1998, arts.~13 a~17; Decreto nº~12.002/2024). Empiricamente, os resultados mostram que a CLT concentra a maior densidade descritiva de alertas entre os diplomas centrais, enquanto a formalização em \textit{Lean~4} expôs propriedades condicionais e limites de tradução na EC nº~103/2019 e na transição tributária da LC nº~214/2025. Para reprodutibilidade integral, o código em Python, os HTMLs brutos arquivados, a suíte de 22~testes de regressão e os módulos em \textit{Lean~4} (v4.36.0, \texttt{lakefile.toml}, \texttt{lake-manifest.json}) encontram-se versionados no GitHub com execução via \texttt{src/reproduce\_revision.py} e \texttt{lake build}. Como agenda futura priorizada, propõe-se: (1)~construir um \textit{benchmark} anotado de forma cega por juristas (precisão, \textit{recall} e \textit{kappa} de Cohen); (2)~desenvolver um grafo temporal $G=(V,E,T)$ com o tipo \texttt{NormativeStatus} e rastreabilidade cronológica das alterações; (3)~exportar os identificadores para \textit{Akoma Ntoso} e \textit{URN Lex}; (4)~empregar o \textit{linter} na etapa de redação final, antes da votação definitiva, sanção ou promulgação, como controle preventivo de técnica legislativa; e (5)~ampliar a cobertura para leis ordinárias esparsas, regulamentos infralegais e RPPS.
 
-Os achados complementares de pontos de indefinição, delegação pendente, métricas aprofundadas de grafo e prazos encontram-se consolidados nos Apêndices~A e~B.
+Os achados complementares de grafo condensado, prazos lexicais e menções a lei complementar encontram-se consolidados nos Apêndices~A e~B.
 
 \section*{Referências}
 \begin{itemize}[noitemsep,leftmargin=*,label={}]
     \item \textbf{ALBUQUERQUE, H. O. et al.} UlyssesNER-Br: a corpus of Brazilian legislative documents for named entity recognition. In: \textit{PROPOR}, Springer, 2022.
     \item \textbf{BEHNEL, Stefan et al.} \textit{lxml --- XML and HTML with Python}. Disponível em: \url{https://lxml.de/}. Acesso em: 9 dez.\ 2026.
     \item \textbf{BRASIL.} \textit{Constituição da República Federativa do Brasil de 1988} (e ADCT), incluindo ECs~14/1996, 28/2000, 53/2006, 95/2016, 103/2019, 108/2020, 114/2021, 126/2022, 132/2023 e EC nº~141, de 16 de outubro de 2026. Brasília, DF: Presidência da República. Disponível em: \url{https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm}. Acesso em: 9 dez.\ 2026.
-    \item \textbf{BRASIL.} \textit{Decreto-Lei nº~2.848, de 7 de dezembro de 1940} (Código Penal, alterado pelas Leis nº~7.209/1984, 12.234/2010, 13.964/2019, 14.132/2021 e 14.994/2024); \textit{Decreto-Lei nº~5.452, de 1º de maio de 1943} (CLT); \textit{Lei nº~5.172/1966} (CTN); \textit{Lei nº~8.213/1991}; \textit{Lei nº~9.610/1998}; \textit{Lei Complementar nº~95/1998}; \textit{Decreto nº~9.191/2017}; \textit{Lei nº~10.406/2002} (Código Civil); \textit{Lei nº~12.506/2011}; \textit{Lei nº~13.105/2015} (CPC/2015); \textit{Lei nº~13.146/2015}; \textit{LC nº~200/2023}; \textit{LC nº~214/2025}; e \textit{LC nº~227/2026}. Brasília, DF: Presidência da República. Acesso em: 9 e 16 dez.\ 2026.
+    \item \textbf{BRASIL.} \textit{Decreto-Lei nº~2.848, de 7 de dezembro de 1940} (Código Penal, alterado pelas Leis nº~7.209/1984, 12.234/2010, 13.964/2019, 14.132/2021 e 14.994/2024); \textit{Decreto-Lei nº~5.452, de 1º de maio de 1943} (CLT); \textit{Lei nº~5.172/1966} (CTN); \textit{Lei nº~8.213/1991}; \textit{Lei nº~9.610/1998}; \textit{Lei Complementar nº~95/1998}; \textit{Decreto nº~12.002/2024}; \textit{Lei nº~10.406/2002} (Código Civil); \textit{Lei nº~12.506/2011}; \textit{Lei nº~13.105/2015} (CPC/2015); \textit{Lei nº~13.146/2015}; \textit{LC nº~200/2023}; \textit{LC nº~214/2025}; e \textit{LC nº~227/2026}. Brasília, DF: Presidência da República. Acesso em: 9 e 16 dez.\ 2026.
     \item \textbf{BRASIL.} Supremo Tribunal Federal (STF). \textit{Súmula Vinculante nº~4} (2008) e \textit{ADI nº~2.446}. Brasília, DF: STF.
     \item \textbf{FERRAZ JR., Tércio Sampaio.} \textit{Introdução ao estudo do direito}. 10.~ed. São Paulo: Atlas, 2018.
     \item \textbf{FREITAS, A. E. de et al.} \textit{lean-br-law: Formal Verification and Structural Linting of Brazilian Federal Law}. GitHub, 2026. Disponível em: \url{https://github.com/leolca/lean-br-law}.
@@ -427,30 +408,9 @@ Os achados complementares de pontos de indefinição, delegação pendente, mét
 \end{itemize}
 
 \appendix
-\section{Catálogo de Pontos de Indefinição e Insegurança Jurídica}
+\section{Exemplos Qualitativos de Indefinição e Risco Operacional}
 
-Para complementar a auditoria estrutural e a verificação formal, realizou-se uma varredura lexical sobre os dispositivos ativos dos oito diplomas coletados, mapeando três vetores recorrentes de indeterminação ou risco operacional: (i)~delegações a lei ou regulamento futuro (\textit{``nos termos da lei''}, \textit{``na forma do regulamento''}); (ii)~cláusulas de responsabilidade solidária; e (iii)~presunções e equiparações legais (\textit{``presume-se''}, \textit{``considera-se''}). A Tabela~\ref{tab:indefinicoes} apresenta os quantitativos por diploma e a Tabela~\ref{tab:catalogo_armadilhas} detalha os principais casos concretos identificados, justificando a insegurança jurídica criada.
-
-\begin{table}[h!]
-\centering
-\footnotesize
-\caption{Distribuição de delegações, cláusulas de solidariedade e presunções nos dispositivos ativos.}
-\label{tab:indefinicoes}
-\begin{tabular}{lrrrr}
-\toprule
-\textbf{Diploma} & \textbf{Ativos} & \textbf{Delegações} & \textbf{Solidariedade} & \textbf{Presunções} \\
-\midrule
-CF/88 + ADCT      & 3.382 & 169 &  0 &  1 \\
-Código Civil      & 3.764 &  11 & 40 & 49 \\
-Código Penal      & 1.307 &   3 &  0 & 14 \\
-CLT               & 2.660 &  13 &  9 & 23 \\
-CTN               &   779 &   7 &  5 & 14 \\
-Lei nº~8.213/1991 &   717 &  10 &  0 &  6 \\
-EC nº~103/2019    &   293 &  12 &  0 &  2 \\
-LC nº~214/2025    & 4.457 &  26 &  9 & 71 \\
-\bottomrule
-\end{tabular}
-\end{table}
+Sem extrapolar quantitativos agregados fora do \textit{pipeline} reproduzível, a Tabela~\ref{tab:catalogo_armadilhas} reúne sete casos qualitativos verificados diretamente nos textos compilados dos diplomas analisados, ilustrando vetores de indefinição regulamentar, solidariedade condicionada e indeterminação deliberada.
 
 \begin{table}[h!]
 \centering
@@ -478,34 +438,33 @@ LC nº~214/2025    & 4.457 &  26 &  9 & 71 \\
 \end{tabular}
 \end{table}
 
-\section{Verificações Estruturais Complementares: Prazos, Ciclos, Definições e Descontinuidades}
+\section{Métricas Reproduzíveis de Grafo, Prazos e Lei Complementar}
 
-Estendendo a análise sobre as oito ASTs (após remoção de notas editoriais entre parênteses), verificaram-se quatro dimensões estruturais adicionais:
+A partir de \texttt{src/reproduce\_revision.py} (\texttt{schema\_version=2}, com notas editoriais parentéticas mascaradas preservando texto e deslocamentos), verificaram-se três dimensões complementares:
 
 \begin{enumerate}
-    \item \textbf{Prazos em dias (distribuição por diploma e contagem):} utilizando expressão regular para quantidades em dias associadas a termos como prazo, prescrição, decadência, recurso ou recolhimento, identificaram-se 116~ocorrências (CF/88: 30, sendo 1~em dias úteis; CC: 53; CLT: 23; Lei~8.213: 7; CP: 1; CTN: 1; LC~214: 1; EC~103: 0), das quais 115 não especificam no próprio dispositivo se a contagem é em dias úteis ou corridos. A ausência dessa especificação exige a identificação das regras gerais aplicáveis à respectiva categoria de prazo, não constituindo isoladamente uma lacuna normativa.
-    \item \textbf{Ciclos, cadeias longas e efeito dominó no grafo de remissões:} considerando exclusivamente arestas dirigidas internas a cada diploma (excluindo citações externas), a Tabela~\ref{tab:grafo_aprofundado} resume a topologia das remissões. Na coluna \textit{SCCs (maior)}, indica-se a quantidade de componentes fortemente conexos com mais de um vértice e, entre parênteses, o número de artigos do maior componente. A \textit{Maior cadeia} mede o maior caminho simples dirigido (sem repetição de vértices) entre vértices fora de ciclos no grafo condensado. Destaca-se a LC nº~214/2025, com 17~SCCs (maior ciclo com 27~artigos), 43~pares mútuos ($A \leftrightarrow B$) e cadeia simples de até 36~saltos --- contraste acentuado frente ao Código Civil (0~ciclos e cadeia máxima de 3~saltos). Na CF/88, o maior SCC (32~artigos) e a maior cadeia acíclica externa (32~saltos) coincidem numericamente por acaso, referindo-se a subconjuntos disjuntos. Observam-se ainda artigos revogados com citações ativas (\textit{in-degree} $> 0$) na CLT (6), no CTN (3), na CF/ADCT (2) e no CC/2002 (1).
-    \item \textbf{Termos definidos em múltiplos diplomas:} a busca por cláusulas definitórias (\textit{``considera-se''}, \textit{``para os fins/efeitos''}) identificou ocorrências compartilhadas sobre \textit{empresa/empregador/estabelecimento} (28~ocorrências: CLT~16, LC~214~6, CC~4, CTN~1, Lei~8.213~1), \textit{domicílio} (7~ocorrências: CC \texttt{art.~889, §~2º}, CTN \texttt{art.~127} e LC~214 \texttt{art.~11, §~3º}) e \textit{contribuinte/responsável} (7~ocorrências: CTN~3, LC~214~3, Lei~8.213~1), apontando pontos de interface terminológica interdiplomas.
-    \item \textbf{Menções a lei complementar (sem notas editoriais):} excluindo anotações editoriais entre parênteses, contabilizaram-se menções ativas a \textit{lei complementar} na CF/88 (136), na LC~214/2025 (650~remissões + 9~autorreferências \textit{``esta Lei Complementar''}), na EC nº~103/2019 (23), na Lei nº~8.213/1991 (4), no CTN (2), no CC/2002 (2) e nenhuma no CP ou na CLT.
+    \item \textbf{Prazos em dias (ocorrências lexicais):} utilizando expressão regular para quantidades em dias associadas a termos como prazo, prescrição, decadência, recurso ou recolhimento, identificaram-se 117~ocorrências (CF/88: 29~sem qualificação + 1~em dias úteis; CC: 53; CLT: 24; Lei~8.213: 7; CP: 1; CTN: 1; LC~214: 1; EC~103: 0), das quais 116 não especificam no próprio dispositivo se a contagem é em dias úteis ou corridos. A ausência dessa especificação exige a identificação das regras gerais aplicáveis à respectiva categoria de prazo, não constituindo isoladamente uma lacuna normativa.
+    \item \textbf{Ciclos e maior caminho no grafo condensado:} considerando exclusivamente arestas dirigidas internas entre ocorrências nativas de artigos (Tabela~\ref{tab:grafo_aprofundado}), a \textit{Maior cadeia} mede o maior caminho simples dirigido (em saltos) no DAG de componentes fortemente conexos (SCCs) calculado por programação dinâmica. Destaca-se a LC nº~214/2025, com 17~SCCs não triviais (maior SCC com 27~artigos) e caminho máximo de 13~saltos entre componentes no DAG condensado, frente ao Código Civil (0~SCCs e 3~saltos). Na CF/88, há 2~SCCs (tamanhos 32 e~2) e caminho máximo de 8~saltos no DAG condensado.
+    \item \textbf{Menções a lei complementar (limpas de notas editoriais):} excluindo anotações editoriais parentéticas, contabilizaram-se ocorrências nativas ativas com menção a \textit{lei complementar} na CF/88 (136~dispositivos; 139~ocorrências), na LC~214/2025 (641~dispositivos; 671~ocorrências), na EC nº~103/2019 (7), na Lei nº~8.213/1991 (4), no CTN (2), no CC/2002 (2) e nenhuma no CP ou na CLT.
 \end{enumerate}
 
 \begin{table}[h!]
 \centering
 \footnotesize
-\caption{Métricas topológicas aprofundadas do grafo de remissões internas nos oito diplomas.}
+\caption{Métricas topológicas do grafo de remissões internas (\texttt{schema\_version=2}, DAG condensado).}
 \label{tab:grafo_aprofundado}
-\begin{tabular}{lrrrrr}
+\begin{tabular}{lrrrr}
 \toprule
-\textbf{Diploma} & \textbf{Arestas} & \textbf{SCCs (maior)} & \textbf{Pares mútuos} & \textbf{Maior cadeia} & \textbf{Revog.\ citados} \\
+\textbf{Diploma} & \textbf{Arestas} & \textbf{SCCs (maior)} & \textbf{Maior cadeia (DAG)} & \textbf{Revog.\ citados} \\
 \midrule
-CF/88 + ADCT      &   415 &  2 (32) & 13 & 32 saltos & 2 \\
-Código Civil      &   213 &  0 (--) &  0 &  3 saltos & 1 \\
-Código Penal      &    94 &  1 (2)  &  1 &  4 saltos & 0 \\
-CLT               &   187 &  1 (2)  &  1 &  3 saltos & 6 \\
-CTN               &    46 &  0 (--) &  0 &  4 saltos & 3 \\
-Lei nº~8.213/1991 &    80 &  4 (3)  &  5 &  6 saltos & 0 \\
-EC nº~103/2019    &    19 &  1 (2)  &  1 &  2 saltos & 0 \\
-LC nº~214/2025    & 1.072 & 17 (27) & 43 & 36 saltos & 0 \\
+CF/88 + ADCT      &   402 &  2 (32) &  8 saltos & 2 \\
+Código Civil      &   213 &  0 (--) &  3 saltos & 1 \\
+Código Penal      &    94 &  1 (2)  &  4 saltos & 0 \\
+CLT               &   187 &  1 (2)  &  3 saltos & 6 \\
+CTN               &    46 &  0 (--) &  4 saltos & 3 \\
+Lei nº~8.213/1991 &    80 &  4 (3)  &  6 saltos & 0 \\
+EC nº~103/2019    &    19 &  1 (2)  &  1 salto  & 0 \\
+LC nº~214/2025    & 1.060 & 17 (27) & 13 saltos & 0 \\
 \bottomrule
 \end{tabular}
 \end{table}

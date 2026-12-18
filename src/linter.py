@@ -56,22 +56,69 @@ def base_letter_ord(label: str) -> int | None:
     return ord(m.group(1)) - ord("a") + 1 if m else None
 
 
-def build_index(ast: dict) -> tuple[dict[str, dict], list[str]]:
-    index: dict[str, dict] = {}
+def occurrence_id(n: dict) -> str:
+    return n.get("occurrence_id", f"{n['id']}@b{n.get('line_index', '?')}")
+
+
+def source_fields(n: dict) -> dict:
+    return {"node_id": n["id"], "source_occurrence_id": occurrence_id(n),
+            "source_block": n.get("line_index")}
+
+
+def build_index(ast: dict) -> tuple[dict[str, list[dict]], list[str]]:
+    """Multimap: all native occurrences; no last-wins and no temporal inference."""
+    index: dict[str, list[dict]] = {}
     duplicates: list[str] = []
 
     def walk(node: dict) -> None:
         nid = node["id"]
         if nid in index:
             duplicates.append(nid)
-        index[nid] = node
+        index.setdefault(nid, []).append(node)
         for ch in node["children"]:
             walk(ch)
 
     for art in ast["artigos"]:
         walk(art)
-
     return index, duplicates
+
+
+def resolve_target(index, target_ids, root_occurrence=None):
+    """Resolve only a unique native snapshot occurrence, not legal applicability."""
+    if isinstance(target_ids, str):
+        target_ids = [target_ids]
+    target_ids = sorted(set(target_ids))
+    candidates = []
+    for key in target_ids:
+        for n in index.get(key, []):
+            if root_occurrence is not None and n.get("root_occurrence_id") != root_occurrence:
+                continue
+            candidates.append({"logical_id": n["id"], "occurrence_id": occurrence_id(n),
+                               "line_index": n.get("line_index"),
+                               "marked": bool(n.get("revoked")),
+                               "ancestor_marked": bool(n.get("ancestor_marked"))})
+    candidates.sort(key=lambda d: (d["logical_id"], d["line_index"] or 0))
+    status = ("missing" if not candidates else "ambiguous" if len(candidates) > 1
+              else "marked" if candidates[0]["marked"] or candidates[0]["ancestor_marked"]
+              else "resolved")
+    return {"status": status, "requested_ids": target_ids, "candidates": candidates}
+
+
+def reference_targets(node: dict, after_text: str, suffix: str) -> list[str]:
+    """An unqualified ADCT reference may refer to either constitutional namespace.
+    Explicit indications take priority; retain competing candidates rather than guess.
+    """
+    cleaned = RE_EDITORIAL_NOTE.sub("", after_text)
+    local = re.split(r"\b(?:ou|e|bem como)\b|;|,(?=\s*(?:no|na|nos|nas|art\.|§))", cleaned, maxsplit=1)[0].lower()
+    if "ato das disposições constitucionais transitórias" in local or "adct" in local or "deste ato" in local:
+        parts = ["adct"]
+    elif "constituição" in local:
+        parts = ["cf"]
+    elif node["part"] == "adct":
+        parts = ["adct", "cf"]
+    else:
+        parts = [node["part"]]
+    return [f"{p}:{suffix}" for p in parts]
 
 
 def check_numbering(ast: dict) -> list[dict]:
@@ -88,22 +135,30 @@ def check_numbering(ast: dict) -> list[dict]:
                 findings.append({
                     "category": "numbering_order",
                     "severity": "error",
-                    "node_id": a["id"],
+                    **source_fields(a),
                     "detail": f"Artigo {a['label']} aparece fora de ordem após {prev_num}",
                 })
             elif num > prev_num + 1:
                 findings.append({
                     "category": "numbering_gap",
                     "severity": "warning",
-                    "node_id": a["id"],
+                    **source_fields(a),
                     "detail": f"Salto na numeração de artigos: de {prev_num} para {a['label']}",
                 })
             prev_num = max(prev_num, num)
 
     def check_children(parent: dict) -> None:
-        pars = [c for c in parent["children"] if c["kind"] == "paragrafo"]
-        incs = [c for c in parent["children"] if c["kind"] == "inciso"]
-        alis = [c for c in parent["children"] if c["kind"] == "alinea"]
+        def labels(kind):
+            # Structural checks work on sibling labels, not versions.
+            # This is not a selection of an applicable version.
+            seen = set()
+            result = []
+            for c in parent["children"]:
+                if c["kind"] == kind and c["label"] not in seen:
+                    seen.add(c["label"])
+                    result.append(c)
+            return result
+        pars, incs, alis = labels("paragrafo"), labels("inciso"), labels("alinea")
 
         if pars:
             has_unico = any(p["label"] == "unico" for p in pars)
@@ -111,7 +166,7 @@ def check_numbering(ast: dict) -> list[dict]:
                 findings.append({
                     "category": "paragrafo_unico_com_outros",
                     "severity": "error",
-                    "node_id": parent["id"],
+                    **source_fields(parent),
                     "detail": f"Artigo possui 'Parágrafo único' junto com outros {len(pars)-1} parágrafos",
                 })
             prev_p = 0
@@ -125,7 +180,7 @@ def check_numbering(ast: dict) -> list[dict]:
                     findings.append({
                         "category": "numbering_gap",
                         "severity": "warning",
-                        "node_id": p["id"],
+                        **source_fields(p),
                         "detail": f"Salto na numeração de parágrafos: de § {prev_p} para § {p['label']}",
                     })
                 prev_p = max(prev_p, n)
@@ -140,7 +195,7 @@ def check_numbering(ast: dict) -> list[dict]:
                     findings.append({
                         "category": "numbering_gap",
                         "severity": "warning",
-                        "node_id": inc["id"],
+                        **source_fields(inc),
                         "detail": f"Salto na numeração de incisos: de {prev_i} para {inc['label']} ({n})",
                     })
                 prev_i = max(prev_i, n)
@@ -158,7 +213,7 @@ def check_numbering(ast: dict) -> list[dict]:
                     findings.append({
                         "category": "numbering_gap",
                         "severity": "warning",
-                        "node_id": ali["id"],
+                        **source_fields(ali),
                         "detail": f"Salto na numeração de alíneas: de {prev_a} para {ali['label']}",
                     })
                 prev_a = max(prev_a, n)
@@ -206,6 +261,36 @@ RE_EDITORIAL_NOTE = re.compile(
     r"\(\s*(?:Vide|Reda[çc][ãa]o|Inclu[íi]d[oa]|Revogad[oa]|Vig[êe]ncia)[^)]*\)",
     re.IGNORECASE,
 )
+
+NOTE_PREFIX = re.compile(r"\(\s*(?:Vide|Reda[çc][ãa]o|Inclu[íi]d[oa]|Revogad[oa]|Vig[êe]ncia)\b", re.I)
+
+
+def editorial_spans(text: str) -> list[tuple[int, int]]:
+    """Balanced parenthetic editorial notes; unmatched parentheses retained."""
+    spans = []
+    pos = 0
+    while (m := NOTE_PREFIX.search(text, pos)) is not None:
+        depth = 0
+        for i in range(m.start(), len(text)):
+            if text[i] == "(":
+                depth += 1
+            elif text[i] == ")":
+                depth -= 1
+                if depth == 0:
+                    spans.append((m.start(), i+1))
+                    pos = i+1
+                    break
+        else:
+            pos = m.end()
+    return spans
+
+
+def strip_editorial_notes(text: str) -> str:
+    chars = list(text)
+    for a, b in editorial_spans(text):
+        chars[a:b] = " " * (b-a)
+    return "".join(chars)
+
 
 # Padrões plurais e intervalos
 RE_ARTS_PLURAL = re.compile(
@@ -258,46 +343,26 @@ def expand_roman_list(expr: str) -> list[str]:
     return [p.strip().upper() for p in parts if p.strip()]
 
 
-def guess_target_part(node: dict, after_text: str) -> str:
-    cleaned = RE_EDITORIAL_NOTE.sub("", after_text)
-    local = re.split(r"\b(?:ou|e|bem como)\b|;|,(?=\s*(?:no|na|nos|nas|art\.|§))", cleaned, maxsplit=1)[0].lower()
-    if "constituição" in local:
-        return "cf"
-    if "ato das disposições constitucionais transitórias" in local or "adct" in local or "deste ato" in local:
-        return "adct"
-    if node["part"] == "adct":
-        return "cf"
-    return node["part"]
-
-
-def record_target(
-    findings: list[dict],
-    index: dict[str, dict],
-    node: dict,
-    target_id: str,
-    ctx: str,
-    broken_cat: str,
-    broken_msg: str,
-    revoked_msg: str,
-) -> None:
-    if target_id not in index:
-        findings.append({
-            "category": broken_cat,
-            "severity": "error",
-            "node_id": node["id"],
-            "target_id": target_id,
-            "snippet": ctx.strip(),
-            "detail": f"{broken_msg}: {target_id}",
-        })
-    elif index[target_id]["revoked"]:
-        findings.append({
-            "category": "reference_to_revoked",
-            "severity": "warning",
-            "node_id": node["id"],
-            "target_id": target_id,
-            "snippet": ctx.strip(),
-            "detail": f"{revoked_msg}: {target_id}",
-        })
+def record_target(findings, index, node, target_id, ctx, broken_cat, broken_msg, revoked_msg,
+                  resolutions=None, root_occurrence=None):
+    resolution = resolve_target(index, target_id, root_occurrence)
+    ids = resolution["requested_ids"]
+    candidates = resolution["candidates"]
+    target_label = candidates[0]["logical_id"] if len(candidates) == 1 else " | ".join(ids)
+    row = {**source_fields(node), "target_id": target_label, "snippet": ctx.strip(),
+           "resolution": resolution}
+    if resolutions is not None:
+        resolutions.append(row)
+    status = resolution["status"]
+    if status == "missing":
+        findings.append({**row, "category": broken_cat, "severity": "warning",
+                         "detail": f"{broken_msg}: {target_label} (candidato documental)"})
+    elif status == "ambiguous":
+        findings.append({**row, "category": "ambiguous_reference", "severity": "warning",
+                         "detail": f"Remissão ambígua: {len(candidates)} ocorrências; nenhum alvo selecionado"})
+    elif status == "marked":
+        findings.append({**row, "category": "reference_to_revoked", "severity": "warning",
+                         "detail": f"{revoked_msg}: {target_label} (marcador editorial, não juízo de vigência)"})
 
 
 def is_external_context(text: str, start: int, end: int) -> bool:
@@ -315,15 +380,27 @@ def is_external_context(text: str, start: int, end: int) -> bool:
     return bool(RE_EXTERNAL_LAW.search(clause))
 
 
-def check_references(ast: dict, index: dict[str, dict]) -> list[dict]:
+def check_references(ast: dict, index: dict[str, list[dict]], resolutions=None) -> list[dict]:
     findings: list[dict] = []
-    art_order = [a["id"] for a in ast["artigos"]]
-    art_pos = {aid: i for i, aid in enumerate(art_order)}
+    # Physical article order; previous distinct logical article within part.
+    previous = {}
+    prior_by_part = {}
+    for art in ast["artigos"]:
+        last, prev = prior_by_part.get(art["part"], (None, None))
+        if art["id"] != last:
+            prev = last
+        previous[occurrence_id(art)] = prev
+        prior_by_part[art["part"]] = (art["id"], prev)
 
-    def walk(node: dict, cur_art_id: str) -> None:
+    def walk(node: dict, cur_art: dict) -> None:
+        cur_art_id = cur_art["id"]
+        root_occ = occurrence_id(cur_art)
         if node["revoked"]:
             return
-        text = node["text"]
+        text = strip_editorial_notes(node["text"])
+        def record(target, ctx, broken_cat, broken_msg, revoked_msg, self_ref=False):
+            record_target(findings, index, node, target, ctx, broken_cat, broken_msg, revoked_msg,
+                          resolutions=resolutions, root_occurrence=root_occ if self_ref else None)
 
         # 1. "§ X do art. Y"
         for m in RE_PAR_DO_ART.finditer(text):
@@ -331,9 +408,8 @@ def check_references(ast: dict, index: dict[str, dict]) -> list[dict]:
             after = text[m.end():min(len(text), m.end() + 70)]
             if is_external_context(text, m.start(), m.end()):
                 continue
-            part = guess_target_part(node, after)
-            target_id = f"{part}:art.{norm(m.group(2))}:par.{norm(m.group(1))}"
-            record_target(findings, index, node, target_id, ctx, "broken_reference", "Referência a parágrafo inexistente", "Referência a dispositivo revogado")
+            target_id = reference_targets(node, after, f"art.{norm(m.group(2))}:par.{norm(m.group(1))}")
+            record(target_id, ctx, "broken_reference", "Referência a parágrafo inexistente", "Referência a dispositivo revogado")
 
         # 2. "inciso X do art. Y"
         for m in RE_INC_DO_ART.finditer(text):
@@ -341,9 +417,8 @@ def check_references(ast: dict, index: dict[str, dict]) -> list[dict]:
             after = text[m.end():min(len(text), m.end() + 70)]
             if is_external_context(text, m.start(), m.end()):
                 continue
-            part = guess_target_part(node, after)
-            target_id = f"{part}:art.{norm(m.group(2))}:inc.{m.group(1).upper()}"
-            record_target(findings, index, node, target_id, ctx, "broken_reference", "Referência a inciso inexistente", "Referência a dispositivo revogado")
+            target_id = reference_targets(node, after, f"art.{norm(m.group(2))}:inc.{m.group(1).upper()}")
+            record(target_id, ctx, "broken_reference", "Referência a inciso inexistente", "Referência a dispositivo revogado")
 
         # 3. "inciso X deste artigo" ou "§ X deste artigo"
         for m in RE_DESTE_ARTIGO.finditer(text):
@@ -352,7 +427,7 @@ def check_references(ast: dict, index: dict[str, dict]) -> list[dict]:
                 target_id = f"{cur_art_id}:inc.{m.group(1).upper()}"
             else:
                 target_id = f"{cur_art_id}:par.{norm(m.group(2))}"
-            record_target(findings, index, node, target_id, ctx, "broken_self_reference", "Autorreferência inexistente", "Autorreferência a dispositivo revogado")
+            record(target_id, ctx, "broken_self_reference", "Autorreferência inexistente", "Autorreferência a dispositivo revogado", self_ref=True)
 
         # 4. "art. X" simples
         for m in RE_ART_REF.finditer(text):
@@ -362,9 +437,8 @@ def check_references(ast: dict, index: dict[str, dict]) -> list[dict]:
             after = text[m.end():min(len(text), m.end() + 70)]
             if is_external_context(text, m.start(), m.end()):
                 continue
-            part = guess_target_part(node, after)
-            target_id = f"{part}:art.{norm(m.group(1))}"
-            record_target(findings, index, node, target_id, ctx, "broken_art_reference", "Referência a artigo inexistente", "Referência a artigo revogado")
+            target_id = reference_targets(node, after, f"art.{norm(m.group(1))}")
+            record(target_id, ctx, "broken_art_reference", "Referência a artigo inexistente", "Referência a artigo revogado")
 
         # 5. Remissões plurais e intervalos: "arts. X, Y e Z" / "arts. X a Y"
         for m in RE_ARTS_PLURAL.finditer(text):
@@ -372,22 +446,9 @@ def check_references(ast: dict, index: dict[str, dict]) -> list[dict]:
             after = text[m.end():min(len(text), m.end() + 70)]
             if is_external_context(text, m.start(), m.end()):
                 continue
-            local = re.split(r"\b(?:ou|e|bem como)\b|;", after, maxsplit=1)[0].lower()
-            explicit_part = None
-            if "constituição" in local:
-                explicit_part = "cf"
-            elif "ato das disposições constitucionais transitórias" in local or "adct" in local or "deste ato" in local:
-                explicit_part = "adct"
             for art_num in expand_number_list(m.group(1)):
-                if explicit_part:
-                    target_id = f"{explicit_part}:art.{art_num}"
-                elif node["part"] == "adct":
-                    cf_id = f"cf:art.{art_num}"
-                    adct_id = f"adct:art.{art_num}"
-                    target_id = cf_id if (cf_id in index or adct_id not in index) else adct_id
-                else:
-                    target_id = f"{node['part']}:art.{art_num}"
-                record_target(findings, index, node, target_id, ctx, "broken_plural_reference", "Referência plural/intervalo a artigo inexistente", "Referência plural/intervalo a artigo revogado")
+                target_id = reference_targets(node, after, f"art.{art_num}")
+                record(target_id, ctx, "broken_plural_reference", "Referência plural/intervalo a artigo inexistente", "Referência plural/intervalo a artigo revogado")
 
         # 6. "§§ X, Y e Z do art. W" e "§§ X e Y deste artigo"
         for m in RE_PARS_PLURAL_ART.finditer(text):
@@ -395,17 +456,16 @@ def check_references(ast: dict, index: dict[str, dict]) -> list[dict]:
             after = text[m.end():min(len(text), m.end() + 70)]
             if is_external_context(text, m.start(), m.end()):
                 continue
-            part = guess_target_part(node, after)
             art_num = norm(m.group(2))
             for par_num in expand_number_list(m.group(1)):
-                target_id = f"{part}:art.{art_num}:par.{par_num}"
-                record_target(findings, index, node, target_id, ctx, "broken_plural_reference", "Referência plural a parágrafo inexistente", "Referência plural a parágrafo revogado")
+                target_id = reference_targets(node, after, f"art.{art_num}:par.{par_num}")
+                record(target_id, ctx, "broken_plural_reference", "Referência plural a parágrafo inexistente", "Referência plural a parágrafo revogado")
 
         for m in RE_PARS_PLURAL_DESTE.finditer(text):
             ctx = text[max(0, m.start() - 20):min(len(text), m.end() + 40)]
             for par_num in expand_number_list(m.group(1)):
                 target_id = f"{cur_art_id}:par.{par_num}"
-                record_target(findings, index, node, target_id, ctx, "broken_plural_reference", "Autorreferência plural a parágrafo inexistente", "Autorreferência plural a parágrafo revogado")
+                record(target_id, ctx, "broken_plural_reference", "Autorreferência plural a parágrafo inexistente", "Autorreferência plural a parágrafo revogado", self_ref=True)
 
         # 7. "incisos I, II e III do art. W" e "incisos I e II deste artigo"
         for m in RE_INCS_PLURAL_ART.finditer(text):
@@ -413,17 +473,16 @@ def check_references(ast: dict, index: dict[str, dict]) -> list[dict]:
             after = text[m.end():min(len(text), m.end() + 70)]
             if is_external_context(text, m.start(), m.end()):
                 continue
-            part = guess_target_part(node, after)
             art_num = norm(m.group(2))
             for inc_num in expand_roman_list(m.group(1)):
-                target_id = f"{part}:art.{art_num}:inc.{inc_num}"
-                record_target(findings, index, node, target_id, ctx, "broken_plural_reference", "Referência plural a inciso inexistente", "Referência plural a inciso revogado")
+                target_id = reference_targets(node, after, f"art.{art_num}:inc.{inc_num}")
+                record(target_id, ctx, "broken_plural_reference", "Referência plural a inciso inexistente", "Referência plural a inciso revogado")
 
         for m in RE_INCS_PLURAL_DESTE.finditer(text):
             ctx = text[max(0, m.start() - 20):min(len(text), m.end() + 40)]
             for inc_num in expand_roman_list(m.group(1)):
                 target_id = f"{cur_art_id}:inc.{inc_num}"
-                record_target(findings, index, node, target_id, ctx, "broken_plural_reference", "Autorreferência plural a inciso inexistente", "Autorreferência plural a inciso revogado")
+                record(target_id, ctx, "broken_plural_reference", "Autorreferência plural a inciso inexistente", "Autorreferência plural a inciso revogado", self_ref=True)
 
         # 8. "alínea 'a' do inciso II do art. X" ou "deste artigo"
         for m in RE_ALINEA_INC_ART.finditer(text):
@@ -432,61 +491,34 @@ def check_references(ast: dict, index: dict[str, dict]) -> list[dict]:
                 continue
             ali = m.group(1).lower()
             inc = m.group(2).upper()
-            if m.group(4):  # deste artigo
-                base_art = cur_art_id
-            else:
-                after = text[m.end():min(len(text), m.end() + 70)]
-                part = guess_target_part(node, after)
-                base_art = f"{part}:art.{norm(m.group(3))}"
-            cand_caput = f"{base_art}:inc.{inc}:ali.{ali}"
-            if cand_caput in index:
-                if index[cand_caput]["revoked"]:
-                    record_target(findings, index, node, cand_caput, ctx, "broken_alinea_reference", "Referência a alínea inexistente", "Referência a alínea revogada")
-            else:
-                prefix = f"{base_art}:par."
-                suffix = f":inc.{inc}:ali.{ali}"
-                matches = [k for k in index if k.startswith(prefix) and k.endswith(suffix)]
-                if not matches:
-                    record_target(findings, index, node, cand_caput, ctx, "broken_alinea_reference", "Referência a alínea inexistente", "Referência a alínea revogada")
-                elif all(index[m_id]["revoked"] for m_id in matches):
-                    record_target(findings, index, node, matches[0], ctx, "broken_alinea_reference", "Referência a alínea inexistente", "Referência a alínea revogada")
+            self_ref = bool(m.group(4))
+            bases = [cur_art_id] if self_ref else reference_targets(node, text[m.end():min(len(text), m.end() + 70)], f"art.{norm(m.group(3))}")
+            suffix = f":inc.{inc}:ali.{ali}"
+            caput = [b + suffix for b in bases]
+            # Syntax does not name a paragraph; consider all matching scopes.
+            matches = [k for b in bases for k in index if k.startswith(b + ":par.") and k.endswith(suffix)]
+            record(caput + matches, ctx, "broken_alinea_reference", "Referência a alínea inexistente",
+                   "Referência a alínea revogada", self_ref=self_ref)
 
         # 9. "parágrafo único deste artigo"
         for m in RE_PAR_UNICO_DESTE.finditer(text):
             ctx = text[max(0, m.start() - 20):min(len(text), m.end() + 40)]
             target_id = f"{cur_art_id}:par.unico"
-            record_target(findings, index, node, target_id, ctx, "broken_self_reference", "Autorreferência a parágrafo único inexistente", "Autorreferência a parágrafo único revogado")
+            record(target_id, ctx, "broken_self_reference", "Autorreferência a parágrafo único inexistente", "Autorreferência a parágrafo único revogado", self_ref=True)
 
         # 10. "artigo anterior" / "artigo antecedente"
         for m in RE_ART_ANTERIOR.finditer(text):
             ctx = text[max(0, m.start() - 20):min(len(text), m.end() + 40)]
-            pos = art_pos.get(cur_art_id, 0)
-            if pos == 0:
-                findings.append({
-                    "category": "broken_relative_reference",
-                    "severity": "error",
-                    "node_id": node["id"],
-                    "target_id": "(inexistente)",
-                    "snippet": ctx.strip(),
-                    "detail": "Referência a 'artigo anterior' no primeiro artigo do diploma",
-                })
-            else:
-                prev_id = art_order[pos - 1]
-                if index[prev_id]["revoked"]:
-                    findings.append({
-                        "category": "reference_to_revoked",
-                        "severity": "warning",
-                        "node_id": node["id"],
-                        "target_id": prev_id,
-                        "snippet": ctx.strip(),
-                        "detail": f"Referência relativa ('artigo anterior') aponta para artigo revogado: {prev_id}",
-                    })
+            prev_id = previous.get(root_occ)
+            record(prev_id or "(inexistente)", ctx, "broken_relative_reference",
+                   "Referência ao artigo anterior sem alvo no mesmo namespace",
+                   "Referência relativa a artigo marcado")
 
         for ch in node["children"]:
-            walk(ch, cur_art_id)
+            walk(ch, cur_art)
 
     for art in ast["artigos"]:
-        walk(art, art["id"])
+        walk(art, art)
 
     return findings
 
@@ -507,22 +539,22 @@ def check_obsolescence(ast: dict) -> list[dict]:
     def walk(node: dict) -> None:
         if node["revoked"]:
             return
-        m = RE_OBSOLETE_CURRENCY.search(node["text"])
+        m = RE_OBSOLETE_CURRENCY.search(strip_editorial_notes(node["text"]))
         if m:
             findings.append({
                 "category": "obsolete_currency_or_index",
                 "severity": "info",
-                "node_id": node["id"],
-                "detail": f"Menção a moeda/indexador extinto ({m.group(0)}) em dispositivo vigente",
+                **source_fields(node),
+                "detail": f"Menção a moeda/indexador extinto ({m.group(0)}) em texto sem marcador de revogação",
                 "snippet": node["text"][:160],
             })
-        m2 = RE_OBSOLETE_INSTITUTION.search(node["text"])
+        m2 = RE_OBSOLETE_INSTITUTION.search(strip_editorial_notes(node["text"]))
         if m2:
             findings.append({
                 "category": "obsolete_institution",
                 "severity": "info",
-                "node_id": node["id"],
-                "detail": f"Menção a órgão/estrutura extinta ou transformada ({m2.group(0)}) em dispositivo vigente",
+                **source_fields(node),
+                "detail": f"Menção a órgão/estrutura extinta ou transformada ({m2.group(0)}) em texto sem marcador de revogação",
                 "snippet": node["text"][:160],
             })
         for ch in node["children"]:
@@ -551,7 +583,7 @@ def check_external_revoked_laws(ast: dict) -> list[dict]:
     def walk(node: dict) -> None:
         if node["revoked"]:
             return
-        text = node["text"]
+        text = strip_editorial_notes(node["text"])
         # Ignora cláusulas que apenas revogam expressamente a lei ou regras de transição explícitas
         if not re.search(r"\bRevogam-se\b", text, re.IGNORECASE):
             for pat, desc in REVOKED_EXTERNAL_LAWS:
@@ -559,7 +591,7 @@ def check_external_revoked_laws(ast: dict) -> list[dict]:
                     findings.append({
                         "category": "external_revoked_law",
                         "severity": "warning",
-                        "node_id": node["id"],
+                        **source_fields(node),
                         "target_id": desc,
                         "detail": f"Menção a diploma federal já revogado: {desc}",
                         "snippet": text[:160],
@@ -573,46 +605,47 @@ def check_external_revoked_laws(ast: dict) -> list[dict]:
     return findings
 
 
+def lint(ast: dict, cf_ast: dict | None = None):
+    if ast.get("schema_version") != 2 or (cf_ast is not None and cf_ast.get("schema_version") != 2):
+        raise ValueError("Use revised schema 2: regenerate from HTML through reproduce_revision.py")
+    index, _ = build_index(ast)
+    duplicate_groups = [{"category": "ambiguous_logical_id", "severity": "info",
+                         **source_fields(nodes[0]), "detail": f"Endereço lógico com {len(nodes)} ocorrências nativas; preservar versões",
+                         "candidate_occurrences": [occurrence_id(n) for n in nodes],
+                         "surplus": len(nodes)-1}
+                        for key, nodes in sorted(index.items()) if len(nodes) > 1]
+    if cf_ast is not None:
+        cf_index, _ = build_index(cf_ast)
+        for k, v in cf_index.items():
+            if k in index:
+                raise ValueError(f"Unexpected namespace overlap across diplomas: {k}")
+            index[k] = v
+    resolutions = []
+    result = (duplicate_groups + check_numbering(ast) + check_references(ast, index, resolutions)
+              + check_obsolescence(ast) + check_external_revoked_laws(ast))
+    return result, resolutions
+
+
 def main() -> None:
     import argparse
     ap = argparse.ArgumentParser()
-    ap.add_argument("--input", default="data/cf88_ast.json")
-    ap.add_argument("--output", default="data/cf88_findings.json")
+    ap.add_argument("--input", default="revision_outputs/cf88_ast.json")
+    ap.add_argument("--output", default="revision_outputs/cf88_findings.json")
+    ap.add_argument("--cf-index", default="revision_outputs/cf88_ast.json")
+    ap.add_argument("--resolutions", help="Optional full journal of internal target checks")
     args = ap.parse_args()
-
     ast = json.loads(Path(args.input).read_text(encoding="utf-8"))
-    index, duplicates = build_index(ast)
-
-    # Carrega CF/88 como índice auxiliar para validar remissões "da Constituição Federal"
-    cf_path = Path("data/cf88_ast.json")
+    cf_path = Path(args.cf_index)
+    cf_ast = None
     if Path(args.input).resolve() != cf_path.resolve() and cf_path.exists():
         cf_ast = json.loads(cf_path.read_text(encoding="utf-8"))
-        cf_index, _ = build_index(cf_ast)
-        for k, v in cf_index.items():
-            index.setdefault(k, v)
-
-    dup_findings = [
-        {
-            "category": "duplicate_id",
-            "severity": "error",
-            "node_id": d,
-            "detail": f"ID duplicado na AST: {d}",
-        }
-        for d in duplicates
-    ]
-    num_findings = check_numbering(ast)
-    ref_findings = check_references(ast, index)
-    obs_findings = check_obsolescence(ast)
-    ext_findings = check_external_revoked_laws(ast)
-
-    all_findings = dup_findings + num_findings + ref_findings + obs_findings + ext_findings
-    out_path = Path(args.output)
-    out_path.write_text(json.dumps(all_findings, ensure_ascii=False, indent=2), encoding="utf-8")
-
-    counts = Counter(f["category"] for f in all_findings)
-    print(f"Total de achados: {len(all_findings)}")
-    for cat, cnt in counts.most_common():
-        print(f"  {cat}: {cnt}")
+    result, resolutions = lint(ast, cf_ast)
+    Path(args.output).write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    if args.resolutions:
+        Path(args.resolutions).write_text(json.dumps(resolutions, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Total de achados: {len(result)}")
+    print(dict(sorted(Counter(f["category"] for f in result).items())))
+    print("Resoluções (chamadas):", dict(sorted(Counter(r["resolution"]["status"] for r in resolutions).items())))
 
 
 if __name__ == "__main__":

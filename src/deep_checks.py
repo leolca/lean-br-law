@@ -14,9 +14,8 @@ from linter import (
     RE_ARTS_PLURAL,
     build_index,
     expand_number_list,
-    guess_target_part,
     is_external_context,
-    norm,
+    norm, occurrence_id, reference_targets, resolve_target, strip_editorial_notes, editorial_spans,
 )
 
 DIPLOMAS = (
@@ -69,38 +68,45 @@ def iter_active_nodes(ast: dict):
             yield from walk(ch, art_id)
 
     for art in ast["artigos"]:
-        yield from walk(art, art["id"])
+        yield from walk(art, occurrence_id(art))
 
 
-def build_citation_graph(ast: dict) -> tuple[dict, set[str], set[tuple[str, str]]]:
+def build_citation_graph(ast: dict, journal=None):
+    """Graph on native *article occurrences*. Ambiguous target sets produce
+    journal rows, never a guessed edge. Explicitly marked targets kept as
+    documentary signals; marked sources/ancestors excluded.
+    """
+    if ast.get("schema_version") != 2:
+        raise ValueError("Graph requires revised AST schema 2")
     index, _ = build_index(ast)
-    art_ids = {a["id"] for a in ast["artigos"]}
-    edges: set[tuple[str, str]] = set()
-
-    for node, cur_art_id in iter_active_nodes(ast):
-        text = node["text"]
-        for m in RE_ART_REF.finditer(text):
-            if node["kind"] == "artigo" and m.start() == 0:
-                continue
-            if is_external_context(text, m.start(), m.end()):
-                continue
-            after = text[m.end() : min(len(text), m.end() + 70)]
-            part = guess_target_part(node, after)
-            tgt = f"{part}:art.{norm(m.group(1))}"
-            if tgt in art_ids and tgt != cur_art_id:
-                edges.add((cur_art_id, tgt))
-
-        for m in RE_ARTS_PLURAL.finditer(text):
-            if is_external_context(text, m.start(), m.end()):
-                continue
-            after = text[m.end() : min(len(text), m.end() + 70)]
-            part = guess_target_part(node, after)
-            for num in expand_number_list(m.group(1)):
-                tgt = f"{part}:art.{num}"
-                if tgt in art_ids and tgt != cur_art_id:
-                    edges.add((cur_art_id, tgt))
-
-    return index, art_ids, edges
+    vertices = {occurrence_id(a): a for a in ast["artigos"]}
+    edges = set()
+    for node, source in iter_active_nodes(ast):
+        text = strip_editorial_notes(node["text"])
+        for kind, pattern in (("single", RE_ART_REF), ("plural", RE_ARTS_PLURAL)):
+            for m in pattern.finditer(text):
+                if kind == "single" and node["kind"] == "artigo" and m.start() == 0:
+                    continue
+                if is_external_context(text, m.start(), m.end()):
+                    if journal is not None:
+                        journal.append({"source": source, "source_node": occurrence_id(node),
+                                        "pattern": kind, "span": [m.start(), m.end()], "status": "external_heuristic"})
+                    continue
+                after = text[m.end():min(len(text), m.end()+70)]
+                labels = [norm(m.group(1))] if kind == "single" else expand_number_list(m.group(1))
+                for num in labels:
+                    res = resolve_target(index, reference_targets(node, after, f"art.{num}"))
+                    target = None
+                    if res["status"] in ("resolved", "marked"):
+                        candidate = res["candidates"][0]["occurrence_id"]
+                        if candidate in vertices and candidate != source:
+                            target = candidate
+                            edges.add((source, target))
+                    if journal is not None:
+                        journal.append({"source": source, "source_node": occurrence_id(node),
+                                        "pattern": kind, "span": [m.start(), m.end()],
+                                        **res, "edge_target": target})
+    return vertices, set(vertices), edges
 
 
 def tarjan_sccs(nodes: set[str], adj: dict[str, list[str]]) -> list[list[str]]:
@@ -121,7 +127,7 @@ def tarjan_sccs(nodes: set[str], adj: dict[str, list[str]]) -> list[list[str]]:
         stack.append(v)
         on_stack.add(v)
 
-        for w in adj.get(v, []):
+        for w in sorted(adj.get(v, [])):
             if w not in indices:
                 strongconnect(w)
                 lowlink[v] = min(lowlink[v], lowlink[w])
@@ -137,7 +143,7 @@ def tarjan_sccs(nodes: set[str], adj: dict[str, list[str]]) -> list[list[str]]:
                 if w == v:
                     break
             if len(comp) > 1:
-                sccs.append(comp)
+                sccs.append(sorted(comp))
 
     for v in sorted(nodes):
         if v not in indices:
@@ -145,161 +151,134 @@ def tarjan_sccs(nodes: set[str], adj: dict[str, list[str]]) -> list[list[str]]:
     return sccs
 
 
-def longest_dag_chain(adj: dict[str, list[str]], sccs: list[list[str]]) -> tuple[int, list[str]]:
-    """Calcula a maior cadeia simples no grafo condensado (aprox. para nós fora de ciclos)."""
-    in_cycle = {n for comp in sccs for n in comp}
-    memo: dict[str, tuple[int, list[str]]] = {}
+def condensation_longest_path(nodes, edges, sccs):
+    """Exact maximum number of edges between SCCs in condensation DAG.
+    Lexicographic tie-breaking. Singletons retained, isolated nodes included.
+    """
+    cyclic = {v for c in sccs for v in c}
+    components = sorted([tuple(sorted(c)) for c in sccs] +
+                        [(v,) for v in nodes if v not in cyclic])
+    owner = {v: c for c in components for v in c}
+    dag = {c: set() for c in components}
+    for a, b in edges:
+        if owner[a] != owner[b]:
+            dag[owner[a]].add(owner[b])
+    indegree = {c: 0 for c in components}
+    for targets in dag.values():
+        for c in targets:
+            indegree[c] += 1
+    ready = sorted(c for c in components if indegree[c] == 0)
+    order = []
+    while ready:
+        c = ready.pop(0); order.append(c)
+        for t in sorted(dag[c]):
+            indegree[t] -= 1
+            if indegree[t] == 0:
+                ready.append(t); ready.sort()
+    if len(order) != len(components):
+        raise AssertionError("Condensation must be acyclic")
+    best = {}
+    for c in reversed(order):
+        choices = [(c,) + best[t] for t in sorted(dag[c])] or [(c,)]
+        best[c] = min(choices, key=lambda p: (-len(p), p))
+    path = min(best.values(), key=lambda p: (-len(p), p)) if best else ()
+    return {"components_count": len(components), "condensation_edges_count": sum(map(len, dag.values())),
+            "max_dag_chain_hops": max(0, len(path)-1),
+            "max_dag_chain_path": [list(c) for c in path]}
 
-    def dfs(u: str, seen: set[str]) -> tuple[int, list[str]]:
-        if u in memo and u not in in_cycle:
-            return memo[u]
-        best_len = 0
-        best_path: list[str] = [u]
-        for v in adj.get(u, []):
-            if v in seen:
-                continue
-            l, p = dfs(v, seen | {v})
-            if l + 1 > best_len:
-                best_len = l + 1
-                best_path = [u] + p
-        res = (best_len, best_path)
-        if u not in in_cycle:
-            memo[u] = res
-        return res
 
-    overall_len = 0
-    overall_path: list[str] = []
-    for u in sorted(adj.keys()):
-        if u in in_cycle:
-            continue
-        l, p = dfs(u, {u})
-        if l > overall_len:
-            overall_len = l
-            overall_path = p
-    return overall_len, overall_path
+def longest_dag_chain(adj, sccs):
+    # Compatibility entry point: returns COMPONENTS (not article vertices).
+    edges = {(a,b) for a,targets in adj.items() for b in targets}
+    nodes = set(adj) | {b for a,b in edges} | {v for c in sccs for v in c}
+    r = condensation_longest_path(nodes,edges,sccs)
+    return r["max_dag_chain_hops"], r["max_dag_chain_path"]
 
 
-def run_all() -> dict:
-    data_dir = Path(__file__).resolve().parent.parent / "data"
-    results: dict = {
-        "deadlines": {},
-        "graph_deep": {},
-        "definitions": defaultdict(list),
-        "lc_reservation": {},
-    }
+def deadline_counts(text):
+    counts = Counter()
+    if RE_DEADLINE_CTX.search(text):
+        for m in RE_DEADLINE.finditer(text):
+            unit = m.group(2).lower()
+            kind = ("dias_uteis" if "úteis" in unit else "dias_corridos" if "corridos" in unit
+                    else "dias_silente" if unit.startswith("dia") else "meses" if unit in ("mês","meses") else "anos")
+            counts[kind] += 1
+    return counts
 
-    for name in DIPLOMAS:
-        ast = json.loads((data_dir / f"{name}_ast.json").read_text(encoding="utf-8"))
 
-        # --- Item 2: Prazos e prescrição/decadência ---
-        dl_counts = Counter()
-        presc_samples = []
-        for node, art_id in iter_active_nodes(ast):
-            text = node["text"]
-            if RE_DEADLINE_CTX.search(text):
-                for m in RE_DEADLINE.finditer(text):
-                    unit = m.group(2).lower()
-                    if "úteis" in unit:
-                        dl_counts["dias_uteis"] += 1
-                    elif "corridos" in unit:
-                        dl_counts["dias_corridos"] += 1
-                    elif unit.startswith("dia"):
-                        dl_counts["dias_silente"] += 1
-                    elif "mês" in unit or "meses" in unit:
-                        dl_counts["meses"] += 1
-                    else:
-                        dl_counts["anos"] += 1
-            if RE_PRESC_DECAD.search(text) and len(presc_samples) < 6:
-                presc_samples.append({"id": node["id"], "text": text[:220]})
-
-        results["deadlines"][name] = {
-            "counts": dict(dl_counts),
-            "presc_decad_samples": presc_samples,
-        }
-
-        # --- Item 3: Grafo aprofundado (ciclos, cadeias, dominó) ---
-        index, art_ids, edges = build_citation_graph(ast)
-        adj: dict[str, list[str]] = defaultdict(list)
-        in_deg: Counter[str] = Counter()
-        for s, t in edges:
-            adj[s].append(t)
-            in_deg[t] += 1
-
-        sccs = tarjan_sccs(art_ids, adj)
-        mutual_pairs = [
-            (s, t) for s, t in sorted(edges) if s < t and (t, s) in edges
-        ]
-        max_chain_len, max_chain_path = longest_dag_chain(adj, sccs)
-        revoked_cited = [
-            {"id": aid, "in_degree": deg}
-            for aid, deg in in_deg.most_common()
-            if index[aid]["revoked"]
-        ]
-
-        results["graph_deep"][name] = {
-            "artigos": len(art_ids),
-            "arestas": len(edges),
-            "sccs_count": len(sccs),
-            "sccs_sizes": sorted([len(c) for c in sccs], reverse=True)[:10],
-            "mutual_pairs_count": len(mutual_pairs),
-            "mutual_pairs_sample": mutual_pairs[:5],
-            "max_dag_chain_hops": max_chain_len,
-            "max_dag_chain_sample": max_chain_path[:8],
-            "revoked_cited_count": len(revoked_cited),
-            "revoked_cited_top5": revoked_cited[:5],
-        }
-
-        # --- Item 4: Definições concorrentes ---
-        for node, art_id in iter_active_nodes(ast):
-            text = node["text"]
-            if not RE_DEF.search(text):
-                continue
+def analyze(ast: dict, name: str, journal=None):
+    dl, raw_dl = Counter(), Counter()
+    defs, lc_occ = defaultdict(list), []
+    raw_lc, lc_tokens, note_count, raw_lc_tokens = 0, 0, 0, 0
+    presc_samples = []
+    for node, _ in iter_active_nodes(ast):
+        raw = node["text"]
+        text = strip_editorial_notes(raw)
+        note_count += len(editorial_spans(raw))
+        dl.update(deadline_counts(text)); raw_dl.update(deadline_counts(raw))
+        raw_n = len(list(RE_LC_CF.finditer(raw)))
+        raw_lc += bool(raw_n); raw_lc_tokens += raw_n
+        n = len(list(RE_LC_CF.finditer(text)))
+        if n:
+            lc_occ.append({"id": node["id"], "occurrence_id": occurrence_id(node), "matches": n, "text": text[:200]})
+            lc_tokens += n
+        if RE_PRESC_DECAD.search(text) and len(presc_samples) < 6:
+            presc_samples.append({"id": node["id"], "occurrence_id": occurrence_id(node), "text": text[:220]})
+        if RE_DEF.search(text):
             for cname, cregex in SHARED_CONCEPTS.items():
                 if cregex.search(text):
-                    results["definitions"][cname].append(
-                        {"diploma": name, "id": node["id"], "text": text[:240]}
-                    )
+                    defs[cname].append({"diploma": name, "id": node["id"], "occurrence_id": occurrence_id(node), "text": text[:240]})
+    vertices, art_ids, edges = build_citation_graph(ast, journal)
+    adj = defaultdict(list); indeg = Counter()
+    for a,b in sorted(edges):
+        adj[a].append(b); indeg[b] += 1
+    sccs = tarjan_sccs(art_ids,adj)
+    cond = condensation_longest_path(art_ids, edges, sccs)
+    mutual = [(a,b) for a,b in sorted(edges) if a < b and (b,a) in edges]
+    marked = [{"id": vertices[v]["id"], "occurrence_id": v, "in_degree": k}
+              for v,k in sorted(indeg.items(), key=lambda x:(-x[1],x[0])) if vertices[v]["revoked"]]
+    graph = {"unit": "occurrence_pair", "artigos": len(art_ids), "arestas": len(edges),
+             "sccs_count": len(sccs), "sccs_sizes": sorted(map(len,sccs),reverse=True),
+             "mutual_pairs_count": len(mutual), "mutual_pairs_sample": mutual[:5],
+             **cond, "revoked_cited_count": len(marked), "revoked_cited_top5": marked[:5]}
+    return {"deadlines": {"counts": dict(sorted(dl.items())), "raw_counts": dict(sorted(raw_dl.items())),
+                          "unit": "regex_match_with_context", "presc_decad_samples": presc_samples},
+            "graph": graph, "definitions": dict(defs),
+            "lc": {"mentions_count": len(lc_occ), "match_count": lc_tokens,
+                   "raw_mentions_count": raw_lc, "raw_match_count": raw_lc_tokens,
+                   "unit": "native_unmarked_occurrence_with_pattern",
+                   "editorial_spans_removed": note_count, "samples": lc_occ[:6]},
+            "vertices": vertices, "edges": sorted(edges)}
 
-        # --- Item 6: Reserva de lei complementar ---
-        lc_mentions = []
-        for node, art_id in iter_active_nodes(ast):
-            text = node["text"]
-            if RE_LC_CF.search(text):
-                lc_mentions.append({"id": node["id"], "text": text[:200]})
-        results["lc_reservation"][name] = {
-            "mentions_count": len(lc_mentions),
-            "samples": lc_mentions[:6],
-        }
 
+def run_all(data_dir=None, output=None, journal_dir=None):
+    data_dir = Path(data_dir) if data_dir else Path(__file__).resolve().parent.parent / "revision_outputs"
+    results = {"schema_version": 2, "note_policy": "balanced recognized parentheticals only; lexical cues, not legal findings",
+               "deadlines": {}, "graph_deep": {}, "definitions": defaultdict(list), "lc_reservation": {}}
+    for name in DIPLOMAS:
+        ast = json.loads((data_dir/f"{name}_ast.json").read_text())
+        journal = [] if journal_dir else None
+        a = analyze(ast,name,journal)
+        results["deadlines"][name] = a["deadlines"]
+        results["graph_deep"][name] = a["graph"]
+        results["lc_reservation"][name] = a["lc"]
+        for k,rows in a["definitions"].items():
+            results["definitions"][k].extend(rows)
+        if journal_dir:
+            p = Path(journal_dir); p.mkdir(parents=True,exist_ok=True)
+            (p/f"{name}_graph.json").write_text(json.dumps({"edges":a["edges"],"checks":journal},ensure_ascii=False,indent=2))
     results["definitions"] = dict(results["definitions"])
-    out_path = data_dir / "deep_checks_summary.json"
-    out_path.write_text(
-        json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
-    print(f"Saved {out_path}")
-
-    print("\n=== ITEM 2: PRAZOS ===")
-    for name in DIPLOMAS:
-        print(f"  {name}: {results['deadlines'][name]['counts']}")
-
-    print("\n=== ITEM 3: GRAFO APROFUNDADO ===")
-    for name in DIPLOMAS:
-        g = results["graph_deep"][name]
-        print(
-            f"  {name}: edges={g['arestas']}, SCCs={g['sccs_count']} (sizes={g['sccs_sizes']}), "
-            f"mutual_pairs={g['mutual_pairs_count']}, max_chain={g['max_dag_chain_hops']} hops, "
-            f"revoked_cited={g['revoked_cited_count']}"
-        )
-
-    print("\n=== ITEM 4: DEFINIÇÕES CONCORRENTES ===")
-    for cname, items in results["definitions"].items():
-        by_dip = Counter(i["diploma"] for i in items)
-        print(f"  {cname}: total={len(items)} -> {dict(by_dip)}")
-
-    print("\n=== ITEM 6: MENÇÕES A LEI COMPLEMENTAR ===")
-    for name in DIPLOMAS:
-        print(f"  {name}: {results['lc_reservation'][name]['mentions_count']}")
+    out = Path(output) if output else data_dir/"deep_checks_summary.json"
+    out.write_text(json.dumps(results,ensure_ascii=False,indent=2))
+    print(f"Saved {out}")
+    return results
 
 
 if __name__ == "__main__":
-    run_all()
+    import argparse
+    ap=argparse.ArgumentParser()
+    ap.add_argument("--data-dir",default="revision_outputs")
+    ap.add_argument("--output")
+    ap.add_argument("--journal-dir")
+    args=ap.parse_args()
+    run_all(args.data_dir,args.output,args.journal_dir)

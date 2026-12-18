@@ -1,0 +1,938 @@
+{
+  "deadlines": {
+    "cf88": {
+      "counts": {
+        "anos": 30,
+        "dias_silente": 29,
+        "dias_uteis": 1,
+        "meses": 7
+      },
+      "presc_decad_samples": [
+        {
+          "id": "cf:art.37:par.5",
+          "text": "§ 5º A lei estabelecerá os prazos de prescrição para ilícitos praticados por qualquer agente, servidor ou não, que causem prejuízos ao erário, ressalvadas as respectivas ações de ressarcimento."
+        },
+        {
+          "id": "cf:art.53:par.5",
+          "text": "§ 5º A sustação do processo suspende a prescrição, enquanto durar o mandato. (Redação dada pela Emenda Constitucional nº 35, de 2001)"
+        },
+        {
+          "id": "cf:art.134:par.1",
+          "text": "§ 1º Lei complementar organizará a Defensoria Pública da União e do Distrito Federal e dos Territórios e prescreverá normas gerais para sua organização nos Estados, em cargos de carreira, providos, na classe inicial, med"
+        },
+        {
+          "id": "cf:art.146:inc.III:ali.b",
+          "text": "b) obrigação, lançamento, crédito, prescrição e decadência tributários;"
+        },
+        {
+          "id": "adct:art.97:par.10:inc.V",
+          "text": "V - a União reterá os repasses relativos ao Fundo de Participação dos Estados e do Distrito Federal e ao Fundo de Participação dos Municípios, e os depositará nas contas especiais referidas no § 1º, devendo sua utilizaçã"
+        },
+        {
+          "id": "adct:art.116:par.4",
+          "text": "§ 4º Não constituem débitos dos Municípios aqueles considerados prescritos ou atingidos pela decadência. (Incluído pela Emenda Constitucional nº 113, de 2021)"
+        }
+      ]
+    },
+    "cc2002": {
+      "counts": {
+        "anos": 35,
+        "dias_silente": 53
+      },
+      "presc_decad_samples": [
+        {
+          "id": "cc2002:art.119:par.unico",
+          "text": "Parágrafo único. É de cento e oitenta dias, a contar da conclusão do negócio ou da cessação da incapacidade, o prazo de decadência para pleitear-se a anulação prevista neste artigo."
+        },
+        {
+          "id": "cc2002:art.178",
+          "text": "Art. 178. É de quatro anos o prazo de decadência para pleitear-se a anulação do negócio jurídico, contado:"
+        },
+        {
+          "id": "cc2002:art.189",
+          "text": "Art. 189. Violado o direito, nasce para o titular a pretensão, a qual se extingue, pela prescrição, nos prazos a que aludem os arts. 205 e 206."
+        },
+        {
+          "id": "cc2002:art.190",
+          "text": "Art. 190. A exceção prescreve no mesmo prazo em que a pretensão."
+        },
+        {
+          "id": "cc2002:art.191",
+          "text": "Art. 191. A renúncia da prescrição pode ser expressa ou tácita, e só valerá, sendo feita, sem prejuízo de terceiro, depois que a prescrição se consumar; tácita é a renúncia quando se presume de fatos do interessado, inco"
+        },
+        {
+          "id": "cc2002:art.192",
+          "text": "Art. 192. Os prazos de prescrição não podem ser alterados por acordo das partes."
+        }
+      ]
+    },
+    "cp1940": {
+      "counts": {
+        "dias_silente": 1
+      },
+      "presc_decad_samples": [
+        {
+          "id": "cp1940:art.51",
+          "text": "Art. 51. Transitada em julgado a sentença condenatória, a multa será executada perante o juiz da execução penal e será considerada dívida de valor, aplicáveis as normas relativas à dívida ativa da Fazenda Pública, inclus"
+        },
+        {
+          "id": "cp1940:art.107:inc.IV",
+          "text": "IV - pela prescrição, decadência ou perempção;"
+        },
+        {
+          "id": "cp1940:art.109",
+          "text": "Art. 109. A prescrição, antes de transitar em julgado a sentença final, salvo o disposto no § 1o do art. 110 deste Código, regula-se pelo máximo da pena privativa de liberdade cominada ao crime, verificando-se: (Redação "
+        },
+        {
+          "id": "cp1940:art.110",
+          "text": "Art. 110 - A prescrição depois de transitar em julgado a sentença condenatória regula-se pela pena aplicada e verifica-se nos prazos fixados no artigo anterior, os quais se aumentam de um terço, se o condenado é reincide"
+        },
+        {
+          "id": "cp1940:art.110:par.1",
+          "text": "§ 1o A prescrição, depois da sentença condenatória com trânsito em julgado para a acusação ou depois de improvido seu recurso, regula-se pela pena aplicada, não podendo, em nenhuma hipótese, ter por termo inicial data an"
+        },
+        {
+          "id": "cp1940:art.111",
+          "text": "Art. 111 - A prescrição, antes de transitar em julgado a sentença final, começa a correr: (Redação dada pela Lei nº 7.209, de 11.7.1984)"
+        }
+      ]
+    },
+    "clt1943": {
+      "counts": {
+        "anos": 9,
+        "dias_silente": 23,
+        "meses": 1
+      },
+      "presc_decad_samples": [
+        {
+          "id": "clt1943:art.11",
+          "text": "Art. 11. A pretensão quanto a créditos resultantes das relações de trabalho prescreve em cinco anos para os trabalhadores urbanos e rurais, até o limite de dois anos após a extinção do contrato de trabalho. (Redação dada"
+        },
+        {
+          "id": "clt1943:art.11:par.2",
+          "text": "§ 2º Tratando-se de pretensão que envolva pedido de prestações sucessivas decorrente de alteração ou descumprimento do pactuado, a prescrição é total, exceto quando o direito à parcela esteja também assegurado por precei"
+        },
+        {
+          "id": "clt1943:art.11:par.3",
+          "text": "§ 3o A interrupção da prescrição somente ocorrerá pelo ajuizamento de reclamação trabalhista, mesmo que em juízo incompetente, ainda que venha a ser extinta sem resolução do mérito, produzindo efeitos apenas em relação a"
+        },
+        {
+          "id": "clt1943:art.11-A",
+          "text": "Art. 11-A. Ocorre a prescrição intercorrente no processo do trabalho no prazo de dois anos. (Incluído pela Lei nº 13.467, de 2017)(Vigência)"
+        },
+        {
+          "id": "clt1943:art.11-A:par.2",
+          "text": "§ 2o A declaração da prescrição intercorrente pode ser requerida ou declarada de ofício em qualquer grau de jurisdição. (Incluído pela Lei nº 13.467, de 2017)(Vigência)"
+        },
+        {
+          "id": "clt1943:art.119",
+          "text": "Art. 119 - Prescreve em 2 (dois) anos a ação para reaver a diferença, contados, para cada pagamento, da data em que o mesmo tenha sido efetuado."
+        }
+      ]
+    },
+    "ctn1966": {
+      "counts": {
+        "anos": 4,
+        "dias_silente": 1
+      },
+      "presc_decad_samples": [
+        {
+          "id": "ctn1966:art.125:inc.III",
+          "text": "III - a interrupção da prescrição, em favor ou contra um dos obrigados, favorece ou prejudica aos demais."
+        },
+        {
+          "id": "ctn1966:art.142:par.2",
+          "text": "§ 2º No lançamento destinado a prevenir a decadência de crédito tributário cuja exigibilidade houver sido suspensa na forma dos incisos II, IV e V do caput do art. 151 desta Lei, não será cominada multa de ofício ou mult"
+        },
+        {
+          "id": "ctn1966:art.155:par.unico",
+          "text": "Parágrafo único. No caso do inciso I dêste artigo, o tempo decorrido entre a concessão da moratória e sua revogação não se computa para efeito da prescrição do direito à cobrança do crédito; no caso do inciso II dêste ar"
+        },
+        {
+          "id": "ctn1966:art.156:inc.V",
+          "text": "V - a prescrição e a decadência;"
+        },
+        {
+          "id": "ctn1966:art.163:inc.III",
+          "text": "III - na ordem crescente dos prazos de prescrição;"
+        },
+        {
+          "id": "ctn1966:art.169",
+          "text": "Art. 169. Prescreve em dois anos a ação anulatória da decisão administrativa que denegar a restituição."
+        }
+      ]
+    },
+    "lei8213": {
+      "counts": {
+        "dias_silente": 7,
+        "anos": 4
+      },
+      "presc_decad_samples": [
+        {
+          "id": "lei8213:art.103",
+          "text": "Art. 103. O prazo de decadência do direito ou da ação do segurado ou beneficiário para a revisão do ato de concessão, indeferimento, cancelamento ou cessação de benefício e do ato de deferimento, indeferimento ou não con"
+        },
+        {
+          "id": "lei8213:art.103:par.unico",
+          "text": "Parágrafo único. Prescreve em cinco anos, a contar da data em que deveriam ter sido pagas, toda e qualquer ação para haver prestações vencidas ou quaisquer restituições ou diferenças devidas pela Previdência Social, salv"
+        },
+        {
+          "id": "lei8213:art.104",
+          "text": "Art. 104. As ações referentes à prestação por acidente do trabalho prescrevem em 5 (cinco) anos, observado o disposto no art. 103 desta Lei, contados da data:"
+        }
+      ]
+    },
+    "ec103": {
+      "counts": {},
+      "presc_decad_samples": []
+    },
+    "lc214": {
+      "counts": {
+        "anos": 1,
+        "dias_silente": 1
+      },
+      "presc_decad_samples": [
+        {
+          "id": "lc214:art.225:inc.I:ali.b",
+          "text": "b) as receitas com prescrição e penalidades;"
+        },
+        {
+          "id": "lc214:art.336",
+          "text": "Art. 336.Os comprovantes da escrituração da pessoa jurídica, relativos a fatos que repercutam em lançamentos contábeis de exercícios futuros, serão conservados até que se opere a decadência do direito de a Fazenda Públic"
+        }
+      ]
+    }
+  },
+  "graph_deep": {
+    "cf88": {
+      "artigos": 428,
+      "arestas": 415,
+      "sccs_count": 2,
+      "sccs_sizes": [
+        32,
+        2
+      ],
+      "mutual_pairs_count": 13,
+      "mutual_pairs_sample": [
+        [
+          "cf:art.142",
+          "cf:art.37"
+        ],
+        [
+          "cf:art.150",
+          "cf:art.155"
+        ],
+        [
+          "cf:art.156-A",
+          "cf:art.158"
+        ],
+        [
+          "cf:art.165",
+          "cf:art.166"
+        ],
+        [
+          "cf:art.167",
+          "cf:art.62"
+        ]
+      ],
+      "max_dag_chain_hops": 32,
+      "max_dag_chain_sample": [
+        "adct:art.85",
+        "adct:art.84",
+        "adct:art.81",
+        "adct:art.80",
+        "adct:art.75",
+        "cf:art.195",
+        "cf:art.156-A",
+        "cf:art.239"
+      ],
+      "revoked_cited_count": 2,
+      "revoked_cited_top5": [
+        {
+          "id": "adct:art.107",
+          "in_degree": 2
+        },
+        {
+          "id": "cf:art.233",
+          "in_degree": 1
+        }
+      ]
+    },
+    "cc2002": {
+      "artigos": 2082,
+      "arestas": 213,
+      "sccs_count": 0,
+      "sccs_sizes": [],
+      "mutual_pairs_count": 0,
+      "mutual_pairs_sample": [],
+      "max_dag_chain_hops": 3,
+      "max_dag_chain_sample": [
+        "cc2002:art.1085",
+        "cc2002:art.1030",
+        "cc2002:art.1004",
+        "cc2002:art.1031"
+      ],
+      "revoked_cited_count": 1,
+      "revoked_cited_top5": [
+        {
+          "id": "cc2002:art.1772",
+          "in_degree": 1
+        }
+      ]
+    },
+    "cp1940": {
+      "artigos": 432,
+      "arestas": 94,
+      "sccs_count": 1,
+      "sccs_sizes": [
+        2
+      ],
+      "mutual_pairs_count": 1,
+      "mutual_pairs_sample": [
+        [
+          "cp1940:art.46",
+          "cp1940:art.55"
+        ]
+      ],
+      "max_dag_chain_hops": 4,
+      "max_dag_chain_sample": [
+        "cp1940:art.122",
+        "cp1940:art.129",
+        "cp1940:art.121-A",
+        "cp1940:art.121",
+        "cp1940:art.2"
+      ],
+      "revoked_cited_count": 0,
+      "revoked_cited_top5": []
+    },
+    "clt1943": {
+      "artigos": 1009,
+      "arestas": 187,
+      "sccs_count": 1,
+      "sccs_sizes": [
+        2
+      ],
+      "mutual_pairs_count": 1,
+      "mutual_pairs_sample": [
+        [
+          "clt1943:art.731",
+          "clt1943:art.786"
+        ]
+      ],
+      "max_dag_chain_hops": 3,
+      "max_dag_chain_sample": [
+        "clt1943:art.343",
+        "clt1943:art.326",
+        "clt1943:art.329",
+        "clt1943:art.325"
+      ],
+      "revoked_cited_count": 6,
+      "revoked_cited_top5": [
+        {
+          "id": "clt1943:art.378",
+          "in_degree": 1
+        },
+        {
+          "id": "clt1943:art.536",
+          "in_degree": 1
+        },
+        {
+          "id": "clt1943:art.376",
+          "in_degree": 1
+        },
+        {
+          "id": "clt1943:art.375",
+          "in_degree": 1
+        },
+        {
+          "id": "clt1943:art.384",
+          "in_degree": 1
+        }
+      ]
+    },
+    "ctn1966": {
+      "artigos": 231,
+      "arestas": 46,
+      "sccs_count": 0,
+      "sccs_sizes": [],
+      "mutual_pairs_count": 0,
+      "mutual_pairs_sample": [],
+      "max_dag_chain_hops": 4,
+      "max_dag_chain_sample": [
+        "ctn1966:art.168",
+        "ctn1966:art.165",
+        "ctn1966:art.162",
+        "ctn1966:art.150",
+        "ctn1966:art.173"
+      ],
+      "revoked_cited_count": 3,
+      "revoked_cited_top5": [
+        {
+          "id": "ctn1966:art.39",
+          "in_degree": 1
+        },
+        {
+          "id": "ctn1966:art.86",
+          "in_degree": 1
+        },
+        {
+          "id": "ctn1966:art.88",
+          "in_degree": 1
+        }
+      ]
+    },
+    "lei8213": {
+      "artigos": 177,
+      "arestas": 80,
+      "sccs_count": 4,
+      "sccs_sizes": [
+        3,
+        2,
+        2,
+        2
+      ],
+      "mutual_pairs_count": 5,
+      "mutual_pairs_sample": [
+        [
+          "lei8213:art.101",
+          "lei8213:art.43"
+        ],
+        [
+          "lei8213:art.101",
+          "lei8213:art.60"
+        ],
+        [
+          "lei8213:art.106",
+          "lei8213:art.38-B"
+        ],
+        [
+          "lei8213:art.108",
+          "lei8213:art.55"
+        ],
+        [
+          "lei8213:art.29",
+          "lei8213:art.48"
+        ]
+      ],
+      "max_dag_chain_hops": 6,
+      "max_dag_chain_sample": [
+        "lei8213:art.27-A",
+        "lei8213:art.25",
+        "lei8213:art.26",
+        "lei8213:art.39",
+        "lei8213:art.38-B",
+        "lei8213:art.38-A",
+        "lei8213:art.17"
+      ],
+      "revoked_cited_count": 0,
+      "revoked_cited_top5": []
+    },
+    "ec103": {
+      "artigos": 36,
+      "arestas": 19,
+      "sccs_count": 1,
+      "sccs_sizes": [
+        2
+      ],
+      "mutual_pairs_count": 1,
+      "mutual_pairs_sample": [
+        [
+          "ec103:art.20",
+          "ec103:art.4"
+        ]
+      ],
+      "max_dag_chain_hops": 2,
+      "max_dag_chain_sample": [
+        "ec103:art.26",
+        "ec103:art.4",
+        "ec103:art.20"
+      ],
+      "revoked_cited_count": 0,
+      "revoked_cited_top5": []
+    },
+    "lc214": {
+      "artigos": 580,
+      "arestas": 1072,
+      "sccs_count": 17,
+      "sccs_sizes": [
+        27,
+        19,
+        5,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "mutual_pairs_count": 43,
+      "mutual_pairs_sample": [
+        [
+          "lc214:art.100",
+          "lc214:art.101"
+        ],
+        [
+          "lc214:art.11",
+          "lc214:art.59"
+        ],
+        [
+          "lc214:art.158",
+          "lc214:art.162"
+        ],
+        [
+          "lc214:art.160",
+          "lc214:art.161"
+        ],
+        [
+          "lc214:art.165",
+          "lc214:art.166"
+        ]
+      ],
+      "max_dag_chain_hops": 36,
+      "max_dag_chain_sample": [
+        "lc214:art.81-A",
+        "lc214:art.80",
+        "lc214:art.64",
+        "lc214:art.69",
+        "lc214:art.71",
+        "lc214:art.126",
+        "lc214:art.14",
+        "lc214:art.18"
+      ],
+      "revoked_cited_count": 0,
+      "revoked_cited_top5": []
+    }
+  },
+  "definitions": {
+    "empresa_empregador": [
+      {
+        "diploma": "cc2002",
+        "id": "cc2002:art.334",
+        "text": "Art. 334. Considera-se pagamento, e extingue a obrigação, o depósito judicial ou em estabelecimento bancário da coisa devida, nos casos e forma legais."
+      },
+      {
+        "diploma": "cc2002",
+        "id": "cc2002:art.1142",
+        "text": "Art. 1.142. Considera-se estabelecimento todo complexo de bens organizado, para exercício da empresa, por empresário, ou por sociedade empresária. (Vide Lei nº 14.195, de 2021)"
+      },
+      {
+        "diploma": "cc2002",
+        "id": "cc2002:art.1155",
+        "text": "Art. 1.155. Considera-se nome empresarial a firma ou a denominação adotada, de conformidade com este Capítulo, para o exercício de empresa."
+      },
+      {
+        "diploma": "cc2002",
+        "id": "cc2002:art.1172",
+        "text": "Art. 1.172. Considera-se gerente o preposto permanente no exercício da empresa, na sede desta, ou em sucursal, filial ou agência."
+      },
+      {
+        "diploma": "clt1943",
+        "id": "clt1943:art.2",
+        "text": "Art. 2º - Considera-se empregador a empresa, individual ou coletiva, que, assumindo os riscos da atividade econômica, admite, assalaria e dirige a prestação pessoal de serviço."
+      },
+      {
+        "diploma": "clt1943",
+        "id": "clt1943:art.2:par.1",
+        "text": "§ 1º - Equiparam-se ao empregador, para os efeitos exclusivos da relação de emprego, os profissionais liberais, as instituições de beneficência, as associações recreativas ou outras instituições sem fins lucrativos, que admitirem trabalhado"
+      },
+      {
+        "diploma": "clt1943",
+        "id": "clt1943:art.3",
+        "text": "Art. 3º - Considera-se empregado toda pessoa física que prestar serviços de natureza não eventual a empregador, sob a dependência deste e mediante salário."
+      },
+      {
+        "diploma": "clt1943",
+        "id": "clt1943:art.4",
+        "text": "Art. 4º - Considera-se como de serviço efetivo o período em que o empregado esteja à disposição do empregador, aguardando ou executando ordens, salvo disposição especial expressamente consignada."
+      },
+      {
+        "diploma": "clt1943",
+        "id": "clt1943:art.75-B",
+        "text": "Art. 75-B. Considera-se teletrabalho ou trabalho remoto a prestação de serviços fora das dependências do empregador, de maneira preponderante ou não, com a utilização de tecnologias de informação e de comunicação, que, por sua natureza, não"
+      },
+      {
+        "diploma": "clt1943",
+        "id": "clt1943:art.133:par.3",
+        "text": "§ 3º - Para os fins previstos no inciso lIl deste artigo a empresa comunicará ao órgão local do Ministério do Trabalho, com antecedência mínima de 15 (quinze) dias, as datas de início e fim da paralisação total ou parcial dos serviços da em"
+      },
+      {
+        "diploma": "clt1943",
+        "id": "clt1943:art.139:par.2",
+        "text": "§ 2º - Para os fins previstos neste artigo, o empregador comunicará ao órgão local do Ministério do Trabalho, com a antecedência mínima de 15 (quinze) dias, as datas de início e fim das férias, precisando quais os estabelecimentos ou setore"
+      },
+      {
+        "diploma": "clt1943",
+        "id": "clt1943:art.144",
+        "text": "Art. 144. O abono de férias de que trata o artigo anterior, bem como o concedido em virtude de cláusula do contrato de trabalho, do regulamento da empresa, de convenção ou acordo coletivo, desde que não excedente de vinte dias do salário, n"
+      },
+      {
+        "diploma": "clt1943",
+        "id": "clt1943:art.316:par.unico",
+        "text": "Parágrafo único. Para os efeitos do cumprimento deste artigo deverão os prejudicados reclamar contra a falta de pagamento perante a autoridade competente e, proferida a condenação, desde que a empresa não a cumpra, ou, em caso de recurso, n"
+      },
+      {
+        "diploma": "clt1943",
+        "id": "clt1943:art.443:par.3",
+        "text": "§ 3o Considera-se como intermitente o contrato de trabalho no qual a prestação de serviços, com subordinação, não é contínua, ocorrendo com alternância de períodos de prestação de serviços e de inatividade, determinados em horas, dias ou me"
+      },
+      {
+        "diploma": "clt1943",
+        "id": "clt1943:art.457:par.3",
+        "text": "§ 3º Considera-se gorjeta não só a importância espontaneamente dada pelo cliente ao empregado, como também o valor cobrado pela empresa, como serviço ou adicional, a qualquer título, e destinado à distribuição aos empregados.(Redação dada p"
+      },
+      {
+        "diploma": "clt1943",
+        "id": "clt1943:art.457:par.4",
+        "text": "§ 4o Consideram-se prêmios as liberalidades concedidas pelo empregador em forma de bens, serviços ou valor em dinheiro a empregado ou a grupo de empregados, em razão de desempenho superior ao ordinariamente esperado no exercício de suas ati"
+      },
+      {
+        "diploma": "clt1943",
+        "id": "clt1943:art.458:par.2",
+        "text": "§ 2o Para os efeitos previstos neste artigo, não serão consideradas como salário as seguintes utilidades concedidas pelo empregador: (Redação dada pela Lei nº 10.243, de 19.6.2001)"
+      },
+      {
+        "diploma": "clt1943",
+        "id": "clt1943:art.461:par.1",
+        "text": "§ 1o Trabalho de igual valor, para os fins deste Capítulo, será o que for feito com igual produtividade e com a mesma perfeição técnica, entre pessoas cuja diferença de tempo de serviço para o mesmo empregador não seja superior a quatro ano"
+      },
+      {
+        "diploma": "clt1943",
+        "id": "clt1943:art.492:par.unico",
+        "text": "Parágrafo único - Considera-se como de serviço todo o tempo em que o empregado esteja à disposição do empregador."
+      },
+      {
+        "diploma": "clt1943",
+        "id": "clt1943:art.581",
+        "text": "Art. 581. Para os fins do item III do artigo anterior, as empresas atribuirão parte do respectivo capital às suas sucursais, filiais ou agências, desde que localizadas fora da base territorial da entidade sindical representativa da atividad"
+      },
+      {
+        "diploma": "ctn1966",
+        "id": "ctn1966:art.51:par.unico",
+        "text": "Parágrafo único. Para os efeitos dêste impôsto, considera-se contribuinte autônomo qualquer estabelecimento de importador, industrial, comerciante ou arrematante."
+      },
+      {
+        "diploma": "lei8213",
+        "id": "lei8213:art.14:par.unico",
+        "text": "Parágrafo único. Equiparam-se a empresa, para os efeitos desta Lei, o contribuinte individual e a pessoa física na condição de proprietário ou dono de obra de construção civil, em relação a segurado que lhe presta serviço, bem como a cooper"
+      },
+      {
+        "diploma": "lc214",
+        "id": "lc214:art.5ºO:par.2",
+        "text": "§ 2º Para fins do disposto nesta Lei Complementar, considera-se que as partes são relacionadas quando no mínimo uma delas estiver sujeita à influência, exercida direta ou indiretamente por outra parte, que possa levar ao estabelecimento de "
+      },
+      {
+        "diploma": "lc214",
+        "id": "lc214:art.11:par.1:inc.I",
+        "text": "I - em operação realizada de forma não presencial, assim entendida aquela em que a entrega ou disponibilização não ocorra na presença do adquirente ou destinatário no estabelecimento do fornecedor, considera-se local da entrega ou disponibi"
+      },
+      {
+        "diploma": "lc214",
+        "id": "lc214:art.11:par.4:inc.II",
+        "text": "II - para fins do disposto no inciso X do caputdeste artigo e no inciso I deste parágrafo, considera-se como domicílio principal do adquirente o local do seu estabelecimento matriz."
+      },
+      {
+        "diploma": "lc214",
+        "id": "lc214:art.11:par.9",
+        "text": "§ 9º Nas aquisições de energia elétrica realizadas de forma multilateral, considera-se local da operação o do estabelecimento do agente ou de seus representados que figurem na posição devedora da liquidação financeira apurada pela Câmara de"
+      },
+      {
+        "diploma": "lc214",
+        "id": "lc214:art.82:par.3",
+        "text": "§ 3º Consideram-se adquiridos com o fim específico de exportação os bens remetidos para embarque de exportação ou para recintos alfandegados, por conta e ordem da empresa comercial exportadora, sem que haja qualquer outra operação comercial"
+      },
+      {
+        "diploma": "lc214",
+        "id": "lc214:art.313:par.2",
+        "text": "§ 2º Consideram-se débitos próprios do estabelecimento habilitado e localizado na região incentivada a parcela dos débitos de impostos e contribuições federais da pessoa jurídica na forma de rateio estabelecida em Ato do Poder Executivo da "
+      }
+    ],
+    "domicilio": [
+      {
+        "diploma": "cc2002",
+        "id": "cc2002:art.889:par.2",
+        "text": "§ 2º Considera-se lugar de emissão e de pagamento, quando não indicado no título, o domicílio do emitente."
+      },
+      {
+        "diploma": "ctn1966",
+        "id": "ctn1966:art.127",
+        "text": "Art. 127. Na falta de eleição, pelo contribuinte ou responsável, de domicílio tributário, na forma da legislação aplicável, considera-se como tal:"
+      },
+      {
+        "diploma": "lc214",
+        "id": "lc214:art.11:par.1:inc.II",
+        "text": "II - considera-se ocorrida a operação no local do domicílio principal do destinatário, na aquisição de veículo automotor terrestre, aquático ou aéreo;"
+      },
+      {
+        "diploma": "lc214",
+        "id": "lc214:art.11:par.3",
+        "text": "§ 3º Para fins desta Lei Complementar, considera-se local do domicílio principal do adquirente ou, conforme o caso, do destinatário:"
+      },
+      {
+        "diploma": "lc214",
+        "id": "lc214:art.11:par.4:inc.II",
+        "text": "II - para fins do disposto no inciso X do caputdeste artigo e no inciso I deste parágrafo, considera-se como domicílio principal do adquirente o local do seu estabelecimento matriz."
+      },
+      {
+        "diploma": "lc214",
+        "id": "lc214:art.11:par.8",
+        "text": "§ 8º Na hipótese de que trata o inciso X do caputdeste artigo, caso o adquirente seja residente ou domiciliado no exterior e o destinatário seja residente ou domiciliado no País, considera-se como local da operação o domicílio do destinatár"
+      },
+      {
+        "diploma": "lc214",
+        "id": "lc214:art.335:par.4",
+        "text": "§ 4º Na impossibilidade de se identificar o local da operação, considera-se ocorrida no local do domicílio principal do sujeito passivo."
+      }
+    ],
+    "contribuinte_responsavel": [
+      {
+        "diploma": "ctn1966",
+        "id": "ctn1966:art.51:par.unico",
+        "text": "Parágrafo único. Para os efeitos dêste impôsto, considera-se contribuinte autônomo qualquer estabelecimento de importador, industrial, comerciante ou arrematante."
+      },
+      {
+        "diploma": "ctn1966",
+        "id": "ctn1966:art.127",
+        "text": "Art. 127. Na falta de eleição, pelo contribuinte ou responsável, de domicílio tributário, na forma da legislação aplicável, considera-se como tal:"
+      },
+      {
+        "diploma": "ctn1966",
+        "id": "ctn1966:art.170:par.unico",
+        "text": "Parágrafo único. Sendo vincendo o crédito do sujeito passivo, a lei determinará, para os efeitos dêste artigo, a apuração do seu montante, não podendo, porém, cominar redução maior que a correspondente ao juro de 1% (um por cento) ao mês pe"
+      },
+      {
+        "diploma": "lei8213",
+        "id": "lei8213:art.14:par.unico",
+        "text": "Parágrafo único. Equiparam-se a empresa, para os efeitos desta Lei, o contribuinte individual e a pessoa física na condição de proprietário ou dono de obra de construção civil, em relação a segurado que lhe presta serviço, bem como a cooper"
+      },
+      {
+        "diploma": "lc214",
+        "id": "lc214:art.46:par.4",
+        "text": "§ 4º Na ausência de manifestação do contribuinte sobre a apuração assistida no prazo para conclusão da apuração de que trata o inciso I do caputdo art. 44 desta Lei Complementar, presume-se correto o saldo apurado e considera-se constituído"
+      },
+      {
+        "diploma": "lc214",
+        "id": "lc214:art.335:par.4",
+        "text": "§ 4º Na impossibilidade de se identificar o local da operação, considera-se ocorrida no local do domicílio principal do sujeito passivo."
+      },
+      {
+        "diploma": "lc214",
+        "id": "lc214:art.517:par.8",
+        "text": "§ 8º Na ausência de manifestação do contribuinte sobre a declaração assistida no prazo de que trata o caput, presume-se correto o saldo apurado e considera-se constituído o crédito tributário."
+      }
+    ],
+    "dependente": [
+      {
+        "diploma": "ctn1966",
+        "id": "ctn1966:art.78",
+        "text": "Art. 78. Considera-se poder de polícia atividade da administração pública que, limitando ou disciplinando direito, interêsse ou liberdade, regula a prática de ato ou abstenção de fato, em razão de intêresse público concernente à segurança, "
+      }
+    ],
+    "receita_faturamento": [
+      {
+        "diploma": "lc214",
+        "id": "lc214:art.486:par.7",
+        "text": "§ 7º Considera-se receita bruta a totalidade das receitas auferidas na venda das unidades imobiliárias que compõem o parcelamento do solo, bem como as receitas financeiras e variações monetárias decorrentes desta operação."
+      },
+      {
+        "diploma": "lc214",
+        "id": "lc214:art.487:par.6",
+        "text": "§ 6º Considera-se receita bruta a totalidade das receitas auferidas nas operações de que trata o caput, bem como as receitas financeiras e variações monetárias decorrentes desta operação."
+      },
+      {
+        "diploma": "lc214",
+        "id": "lc214:art.516:par.1",
+        "text": "§ 1º Considera-se receita bruta, para fins do disposto no caput, o produto da venda de bens e serviços nas operações de conta própria, o preço dos serviços prestados, o resultado nas operações em conta alheia e as demais receitas da ativida"
+      }
+    ]
+  },
+  "lc_reservation": {
+    "cf88": {
+      "mentions_count": 139,
+      "samples": [
+        {
+          "id": "cf:art.7:inc.I",
+          "text": "I - relação de emprego protegida contra despedida arbitrária ou sem justa causa, nos termos de lei complementar, que preverá indenização compensatória, dentre outros direitos;"
+        },
+        {
+          "id": "cf:art.14:par.9",
+          "text": "§ 9º Lei complementar estabelecerá outros casos de inelegibilidade e os prazos de sua cessação, a fim de proteger a probidade administrativa, a moralidade para exercício de mandato considerada vida pr"
+        },
+        {
+          "id": "cf:art.18:par.2",
+          "text": "§ 2º Os Territórios Federais integram a União, e sua criação, transformação em Estado ou reintegração ao Estado de origem serão reguladas em lei complementar."
+        },
+        {
+          "id": "cf:art.18:par.3",
+          "text": "§ 3º Os Estados podem incorporar-se entre si, subdividir-se ou desmembrar-se para se anexarem a outros, ou formarem novos Estados ou Territórios Federais, mediante aprovação da população diretamente i"
+        },
+        {
+          "id": "cf:art.18:par.4",
+          "text": "§ 4º A criação, a incorporação, a fusão e o desmembramento de Municípios, far-se-ão por lei estadual, dentro do período determinado por Lei Complementar Federal, e dependerão de consulta prévia, media"
+        },
+        {
+          "id": "cf:art.21:inc.IV",
+          "text": "IV - permitir, nos casos previstos em lei complementar, que forças estrangeiras transitem pelo território nacional ou nele permaneçam temporariamente;"
+        }
+      ]
+    },
+    "cc2002": {
+      "mentions_count": 3,
+      "samples": [
+        {
+          "id": "cc2002:art.968:inc.II",
+          "text": "II - a firma, com a respectiva assinatura autógrafa que poderá ser substituída pela assinatura autenticada com certificação digital ou meio equivalente que comprove a sua autenticidade, ressalvado o d"
+        },
+        {
+          "id": "cc2002:art.968:par.3",
+          "text": "§ 3º Caso venha a admitir sócios, o empresário individual poderá solicitar ao Registro Público de Empresas Mercantis a transformação de seu registro de empresário para registro de sociedade empresária"
+        },
+        {
+          "id": "cc2002:art.968:par.4",
+          "text": "§ 4º O processo de abertura, registro, alteração e baixa do microempreendedor individual de que trata o art. 18-A da Lei Complementar nº 123, de 14 de dezembro de 2006, bem como qualquer exigência par"
+        }
+      ]
+    },
+    "cp1940": {
+      "mentions_count": 4,
+      "samples": [
+        {
+          "id": "cp1940:art.168-A:par.5",
+          "text": "§ 5º A extinção de punibilidade de que trata o § 2º deste artigo não se aplica ao agente declarado devedor contumaz em decisão administrativa definitiva e inscrito no Cadastro Informativo dos créditos"
+        },
+        {
+          "id": "cp1940:art.168-A:par.6",
+          "text": "§ 6º O fato de o agente deixar de ser considerado devedor contumaz não afasta o disposto no § 5º deste artigo em relação aos atos praticados no período em que era assim considerado. (Incluído pela Lei"
+        },
+        {
+          "id": "cp1940:art.337-A:par.5",
+          "text": "§ 5º A extinção de punibilidade de que trata o § 1º deste artigo não se aplica ao agente declarado devedor contumaz em decisão administrativa definitiva e inscrito no Cadastro Informativo dos créditos"
+        },
+        {
+          "id": "cp1940:art.337-A:par.6",
+          "text": "§ 6º O fato de o agente deixar de ser considerado devedor contumaz não afasta o disposto no § 5º deste artigo em relação aos atos praticados no período em que era assim considerado. (Incluído pela Lei"
+        }
+      ]
+    },
+    "clt1943": {
+      "mentions_count": 0,
+      "samples": []
+    },
+    "ctn1966": {
+      "mentions_count": 198,
+      "samples": [
+        {
+          "id": "ctn1966:art.9:inc.IV",
+          "text": "IV - cobrar impostos e a contribuição de que trata o inciso V do art. 195 da Constituição Federal sobre: (Redação dada pela Lei Complementar nº 214, de 2025)Produção de efeitos"
+        },
+        {
+          "id": "ctn1966:art.9:inc.IV:ali.b",
+          "text": "b) entidades religiosas e templos de qualquer culto, inclusive suas organizações assistenciais e beneficentes; (Redação dada pela Lei Complementar nº 214, de 2025)Produção de efeitos"
+        },
+        {
+          "id": "ctn1966:art.9:inc.IV:ali.c",
+          "text": "c)o patrimônio, a renda ou serviços dos partidos políticos, inclusive suas fundações, das entidades sindicais dos trabalhadores, das instituições de educação e de assistência social, sem fins lucrativ"
+        },
+        {
+          "id": "ctn1966:art.18-A",
+          "text": "Art. 18-A. Para fins da incidência do imposto de que trata o inciso II do caput do art. 155 da Constituição Federal, os combustíveis, o gás natural, a energia elétrica, as comunicações e o transporte "
+        },
+        {
+          "id": "ctn1966:art.18-A:par.unico",
+          "text": "Parágrafo único. Para efeito do disposto neste artigo:(Incluído pela Lei Complementar nº 194, de 2022)"
+        },
+        {
+          "id": "ctn1966:art.18-A:par.unico:inc.I",
+          "text": "I - é vedada a fixação de alíquotas sobre as operações referidas no caput deste artigo em patamar superior ao das operações em geral, considerada a essencialidade dos bens e serviços;(Incluído pela Le"
+        }
+      ]
+    },
+    "lei8213": {
+      "mentions_count": 33,
+      "samples": [
+        {
+          "id": "lei8213:art.9:par.1",
+          "text": "§ 1o O Regime Geral de Previdência Social - RGPS garante a cobertura de todas as situações expressas no art. 1o desta Lei, exceto as de desemprego involuntário, objeto de lei específica, e de aposenta"
+        },
+        {
+          "id": "lei8213:art.11:par.12",
+          "text": "§ 12. A participação do segurado especial em sociedade empresária, em sociedade simples, como empresário individual ou como titular de empresa individual de responsabilidade limitada de objeto ou âmbi"
+        },
+        {
+          "id": "lei8213:art.18:inc.I:ali.c",
+          "text": "c) aposentadoria por tempo de contribuição; (Redação dada pela Lei Complementar nº 123, de 2006)"
+        },
+        {
+          "id": "lei8213:art.18:par.1",
+          "text": "§ 1o Somente poderão beneficiar-se do auxílio-acidente os segurados incluídos nos incisos I, II, VI e VII do art. 11 desta Lei. (Redação dada pela Lei Complementar nº 150, de 2015)"
+        },
+        {
+          "id": "lei8213:art.18:par.3",
+          "text": "§ 3o O segurado contribuinte individual, que trabalhe por conta própria, sem relação de trabalho com empresa ou equiparado, e o segurado facultativo que contribuam na forma do § 2o do art. 21 da Lei n"
+        },
+        {
+          "id": "lei8213:art.19",
+          "text": "Art. 19. Acidente do trabalho é o que ocorre pelo exercício do trabalho a serviço de empresa ou de empregador doméstico ou pelo exercício do trabalho dos segurados referidos no inciso VII do art. 11 d"
+        }
+      ]
+    },
+    "ec103": {
+      "mentions_count": 23,
+      "samples": [
+        {
+          "id": "ec103:art.1:par.1:inc.III",
+          "text": "III - no âmbito da União, aos 62 (sessenta e dois) anos de idade, se mulher, e aos 65 (sessenta e cinco) anos de idade, se homem, e, no âmbito dos Estados, do Distrito Federal e dos Municípios, na ida"
+        },
+        {
+          "id": "ec103:art.1:par.4-A",
+          "text": "§ 4º-A. Poderão ser estabelecidos por lei complementar do respectivo ente federativo idade e tempo de contribuição diferenciados para aposentadoria de servidores com deficiência, previamente submetido"
+        },
+        {
+          "id": "ec103:art.1:par.4-B",
+          "text": "§ 4º-B. Poderão ser estabelecidos por lei complementar do respectivo ente federativo idade e tempo de contribuição diferenciados para aposentadoria de ocupantes do cargo de agente penitenciário, de ag"
+        },
+        {
+          "id": "ec103:art.1:par.4-C",
+          "text": "§ 4º-C. Poderão ser estabelecidos por lei complementar do respectivo ente federativo idade e tempo de contribuição diferenciados para aposentadoria de servidores cujas atividades sejam exercidas com e"
+        },
+        {
+          "id": "ec103:art.1:par.5",
+          "text": "§ 5º Os ocupantes do cargo de professor terão idade mínima reduzida em 5 (cinco) anos em relação às idades decorrentes da aplicação do disposto no inciso III do § 1º, desde que comprovem tempo de efet"
+        },
+        {
+          "id": "ec103:art.1:par.20",
+          "text": "§ 20. É vedada a existência de mais de um regime próprio de previdência social e de mais de um órgão ou entidade gestora desse regime em cada ente federativo, abrangidos todos os poderes, órgãos e ent"
+        }
+      ]
+    },
+    "lc214": {
+      "mentions_count": 1290,
+      "samples": [
+        {
+          "id": "lc214:art.2ºO",
+          "text": "Art. 2ºO IBS e a CBS são informados pelo princípio da neutralidade, segundo o qual esses tributos devem evitar distorcer as decisões de consumo e de organização da atividade econômica, observadas as e"
+        },
+        {
+          "id": "lc214:art.3ºP",
+          "text": "Art. 3ºPara fins desta Lei Complementar, consideram-se:"
+        },
+        {
+          "id": "lc214:art.3ºP:par.1",
+          "text": "§ 1º Para fins desta Lei Complementar, equiparam-se a bens materiais as energias que tenham valor econômico."
+        },
+        {
+          "id": "lc214:art.3ºP:par.3",
+          "text": "§ 3º Incluem-se nas operações de que trata a alínea “a” do inciso I do caput deste artigo a locação, o arrendamento e a cessão temporária do bem. (Incluído pela Lei Complementar nº 227, de 2026)"
+        },
+        {
+          "id": "lc214:art.4ºO:par.1",
+          "text": "§ 1º As operações não onerosas com bens ou com serviços serão tributadas nas hipóteses expressamente previstas nesta Lei Complementar."
+        },
+        {
+          "id": "lc214:art.4ºO:par.4",
+          "text": "§ 4º O IBS e a CBS incidem sobre qualquer operação com bem ou com serviço realizada pelo contribuinte, incluindo aquelas realizadas com ativo não circulante ou no exercício de atividade econômica não "
+        }
+      ]
+    }
+  }
+}

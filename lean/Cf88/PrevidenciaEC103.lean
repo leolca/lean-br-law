@@ -115,4 +115,17 @@ theorem descarte_aumenta_media (S x n : Nat) (hn : n ≥ 2) (hxs : x ≤ S) (h_m
     | succ k => simp [Nat.mul_succ]
   omega
 
+/-- Teorema do Cliff do Pedágio 50% (art. 17 da EC nº 103/2019):
+    A elegibilidade ao Pedágio 50% exige faltar ≤ 24 meses em 13/11/2019.
+    Entre `f = 24` e `f = 25` (+1 mês faltante), o acréscimo mínimo salta de
+    36 meses (art. 17) para 50 meses (art. 20, Pedágio 100%), um degrau de +14 meses. -/
+def mesesAdicionaisPedagio (f : Nat) : Nat :=
+  if f ≤ 24 then pedagio50Meses f else pedagio100Meses f
+
+theorem ec103_cliff_pedagio50 :
+    mesesAdicionaisPedagio 24 = 36 ∧
+    mesesAdicionaisPedagio 25 = 50 ∧
+    mesesAdicionaisPedagio 25 - mesesAdicionaisPedagio 24 = 14 := by
+  decide
+
 end Cf88.PrevidenciaEC103

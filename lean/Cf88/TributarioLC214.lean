@@ -102,4 +102,36 @@ theorem lc214_credito_zero_se_furto_roubo (debitoExtinto : Bool) (v : Nat) :
     creditoLiquidoArt47 debitoExtinto true v = 0 := by
   simp [creditoLiquidoArt47]
 
+/-! ### 5. Descontinuidade ("Cliff") do Nanoempreendedor e Linha do Tempo Federal -/
+
+/-- Imposto devido (em R$) pelo prestador pessoa física não-MEI:
+    se receitaAnual < 40.500, é nanoempreendedor (isento: 0);
+    se receitaAnual ≥ 40.500, incide a alíquota sobre a receita integral. -/
+def impostoNanoOuIntegral (receitaAnual aliquotaPct : Nat) : Nat :=
+  if receitaAnual < limiteNanoempreendedorReais then 0
+  else (receitaAnual * aliquotaPct) / 100
+
+/-- Teorema do Cliff do Nanoempreendedor (art. 26, IV):
+    Ao passar de R$ 40.499 para R$ 40.500 (+R$ 1), com alíquota nominal de 26%,
+    o tributo salta descontinuamente de R$ 0 para R$ 10.530. -/
+theorem lc214_cliff_nanoempreendedor_26pct :
+    impostoNanoOuIntegral 40499 26 = 0 ∧
+    impostoNanoOuIntegral 40500 26 = 10530 := by
+  decide
+
+/-- Regime federal de tributação sobre o consumo por ano:
+    até 2026 vigoram PIS/Cofins (com CBS-teste compensável em 2026);
+    a partir de 2027 vigora a CBS plena e extinguem-se PIS/Cofins. -/
+def pisCofinsVigente (ano : Nat) : Bool := ano ≤ 2026
+def cbsPlenaVigente (ano : Nat) : Bool := ano ≥ 2027
+
+/-- Invariante temporal federal: em nenhum ano há vácuo normativo nem coexistência plena. -/
+theorem lc214_transicao_federal_sem_vacuo (ano : Nat) :
+    (pisCofinsVigente ano = true ∧ cbsPlenaVigente ano = false) ∨
+    (pisCofinsVigente ano = false ∧ cbsPlenaVigente ano = true) := by
+  unfold pisCofinsVigente cbsPlenaVigente
+  by_cases h : ano ≤ 2026
+  · left; simp [h]; omega
+  · right; simp [h]; omega
+
 end Cf88.TributarioLC214

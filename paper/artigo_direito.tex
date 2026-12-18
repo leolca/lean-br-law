@@ -305,7 +305,7 @@ Este estudo possui cinco limitações principais: (1)~\textbf{documentais}, por 
 
 Conclui-se que a combinação de verificação determinística (Camada~A) e prova formal seletiva em Lean~4 (Camada~B) é tecnicamente viável e produtiva para apoiar consultorias legislativas e projetos de consolidação normativa (LC nº~95/1998, arts.~13 a~17). Empiricamente, os resultados mostram forte assimetria entre diplomas mais recentes e revisados (CF/88 e Código Civil, com baixa incidência de defeitos mecânicos) e diplomas antigos extensivamente emendados (CLT e CTN, que concentram remissões pendentes, anomalias estruturais e indícios de obsolescência), enquanto a formalização em Lean~4 revelou propriedades quantitativas não triviais na EC nº~103/2019 (como a diferença de parâmetros na aposentadoria de professores) e na transição tributária da LC nº~214/2025 --- mantendo-se, em todo caso, a distinção rigorosa entre verificação do modelo e interpretação jurídica. Como agenda futura priorizada, propõe-se: (1)~construir um \textit{benchmark} de referências com validação cega por juristas (medindo precisão, \textit{recall} e concordância \textit{kappa} de Cohen); (2)~desenvolver um grafo temporal $G=(V,E,T)$ capaz de distinguir estados editoriais de vigência jurídica efetiva (veto, suspensão, revogação condicionada); (3)~adotar interoperabilidade com \textit{Akoma Ntoso} e \textit{URN Lex}; e (4)~aprofundar a cobertura do eixo tributário e previdenciário para leis ordinárias esparsas, regulamentos infralegais (INs/Portarias) e regimes próprios estaduais/municipais (RPPS).
 
-Os achados adicionais de pontos de indefinição, delegação pendente e cláusulas abertas nos oito diplomas encontram-se consolidados no Apêndice~A.
+Os achados adicionais de pontos de indefinição, delegação pendente, cláusulas abertas, métricas aprofundadas de grafo, prazos e descontinuidades encontram-se consolidados nos Apêndices~A e~B.
 
 \section*{Referências}
 \begin{itemize}[noitemsep,leftmargin=*,label={}]
@@ -370,6 +370,40 @@ LC nº~214/2025    & 4.457 &  26 & 11 & 71 \\
 \texttt{clt1943:art.2:par.2} (\texttt{§~3º}) e \texttt{art.448-A} & Cláusula aberta (solidariedade) & Estende solidariedade trabalhista a grupos econômicos por ``efetiva comunhão de interesses'' e a sucessores empresariais. & Critérios abertos permitem inclusão de empresas autônomas na fase de execução trabalhista, gerando alto contencioso. \\
 \addlinespace
 \texttt{cc2002:art.927: par.unico} & Indeterminação deliberada & Responsabilidade civil objetiva quando a atividade implicar, ``por sua natureza, risco para os direitos de outrem''. & Transfere ao Judiciário a definição casuística de quais atividades são de risco, dificultando a previsibilidade ex ante. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Verificações Estruturais Complementares: Prazos, Ciclos, Definições e Descontinuidades}
+
+Estendendo a análise sobre as oito ASTs e o módulo formal em Lean~4, verificaram-se seis dimensões estruturais adicionais:
+
+\begin{enumerate}
+    \item \textbf{Prazos em dias (silêncio quanto à contagem):} nas 116 ocorrências de prazos em dias associadas a termos como prazo, prescrição, decadência, recurso ou recolhimento, \textbf{115} são silentes quanto à contagem (dias úteis vs.\ corridos), registrando-se apenas \textbf{1} menção explícita a dias úteis (\texttt{cf88}) e \textbf{0} a dias corridos, o que transfere a definição para normas processuais externas (CPC/CLT).
+    \item \textbf{Ciclos, cadeias longas e efeito dominó no grafo de remissões:} a Tabela~\ref{tab:grafo_aprofundado} resume a topologia de citações internas nos oito diplomas. Destaca-se a \textbf{LC nº~214/2025}, com 17 componentes fortemente conexos (maior ciclo com 27 artigos), 43 pares mútuos e cadeia simples de até 36 saltos --- contraste acentuado frente ao Código Civil (0 ciclos e cadeia máxima de 3 saltos). Observam-se ainda artigos revogados com citações ativas na CLT (6), no CTN (3), na CF/ADCT (2) e no CC/2002 (1).
+    \item \textbf{Definições concorrentes (``falsa sinonímia''):} a busca por cláusulas definitórias (\textit{``considera-se''}, \textit{``para os fins/efeitos''}) identificou 28 ocorrências sobre \textit{empresa/empregador/estabelecimento} distribuídas em cinco diplomas (CLT: 16; LC~214: 6; CC: 4; CTN: 1; Lei~8.213: 1), 7 sobre \textit{domicílio} (CC \texttt{art.889:par.2}, CTN \texttt{art.127} e LC~214 \texttt{art.11:par.3}) e 7 sobre \textit{contribuinte/responsável} (CTN: 3; LC~214: 3; Lei~8.213: 1, equiparando o contribuinte individual a empresa em \texttt{art.14:par.unico}).
+    \item \textbf{Reserva de lei complementar:} contabilizaram-se 139 dispositivos ativos na CF/88 mencionando \textit{lei complementar}, além de 1.290 menções na LC~214/2025, 198 no CTN, 33 na Lei nº~8.213/1991 e 23 na EC nº~103/2019, mapeando os pontos de interface entre normas gerais tributárias/previdenciárias e legislação ordinária.
+    \item \textbf{Descontinuidades (\textit{cliffs}) formalizadas em Lean~4:} provou-se em \texttt{TributarioLC214.lean} (\texttt{lc214\_cliff\_nanoempreendedor\_26pct}) que o acréscimo de R\$~1 na receita anual (de R\$~40.499 para R\$~40.500), sob alíquota nominal de 26\%, eleva o tributo de R\$~0 para R\$~10.530 por perda integral da isenção; em \texttt{PrevidenciaEC103.lean} (\texttt{ec103\_cliff\_pedagio50}), provou-se que a passagem de 24 para 25 meses faltantes em nov./2019 gera um degrau de +14 meses adicionais (36 vs.\ 50 meses no Pedágio 100\%).
+    \item \textbf{Invariante temporal sem vácuo normativo:} o teorema \texttt{lc214\_transicao\_federal\_sem\_vacuo} verifica que, na transição federal (até 2026 com PIS/Cofins; a partir de 2027 com CBS plena), não há ano sem tributo vigente nem coexistência plena simultânea.
+\end{enumerate}
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\caption{Métricas topológicas aprofundadas do grafo de remissões internas nos oito diplomas.}
+\label{tab:grafo_aprofundado}
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Diploma} & \textbf{Arestas} & \textbf{SCCs (maior)} & \textbf{Pares mútuos} & \textbf{Maior cadeia} & \textbf{Revog.\ citados} \\
+\midrule
+CF/88 + ADCT      &   415 &  2 (32) & 13 & 32 saltos & 2 \\
+Código Civil      &   213 &  0 (--) &  0 &  3 saltos & 1 \\
+Código Penal      &    94 &  1 (2)  &  1 &  4 saltos & 0 \\
+CLT               &   187 &  1 (2)  &  1 &  3 saltos & 6 \\
+CTN               &    46 &  0 (--) &  0 &  4 saltos & 3 \\
+Lei nº~8.213/1991 &    80 &  4 (3)  &  5 &  6 saltos & 0 \\
+EC nº~103/2019    &    19 &  1 (2)  &  1 &  2 saltos & 0 \\
+LC nº~214/2025    & 1.072 & 17 (27) & 43 & 36 saltos & 0 \\
 \bottomrule
 \end{tabular}
 \end{table}

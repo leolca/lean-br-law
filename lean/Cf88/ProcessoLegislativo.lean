@@ -137,4 +137,10 @@ theorem senado_maioria_absoluta_41 : 41 * 2 > totalMembros .senado ∧ ¬(40 * 2
 theorem senado_tres_quintos_49 : 49 * 5 ≥ totalMembros .senado * 3 ∧ ¬(48 * 5 ≥ totalMembros .senado * 3) := by
   decide
 
+/-- Teorema Universal: Para qualquer tamanho de Casa legislativa `N ≥ 1`,
+    atingir 3/5 dos votos (`5*f ≥ 3*N`) implica estritamente maioria absoluta (`2*f > N`). -/
+theorem tres_quintos_implica_maioria_absoluta_geral (N f : Nat) (hN : N ≥ 1) (hf : f * 5 ≥ N * 3) :
+    f * 2 > N := by
+  omega
+
 end Cf88

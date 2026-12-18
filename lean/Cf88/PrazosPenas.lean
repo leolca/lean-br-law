@@ -35,6 +35,19 @@ theorem cp_prescricao_reduzida_art115 (p : Nat) :
   have h := cp_prescricao_limites p
   omega
 
+/-- Partição exata da imagem do art. 109: todo prazo pertence exclusivamente a uma das 6 faixas. -/
+theorem cp_prescricao_particao_exata (p : Nat) :
+    prescricaoPenalMeses p = 36 ∨ prescricaoPenalMeses p = 48 ∨
+    prescricaoPenalMeses p = 96 ∨ prescricaoPenalMeses p = 144 ∨
+    prescricaoPenalMeses p = 192 ∨ prescricaoPenalMeses p = 240 := by
+  unfold prescricaoPenalMeses
+  repeat (split <;> simp_all)
+
+/-- Degrau discreto na fronteira de 4 anos (48 meses -> 96m vs. 49 meses -> 144m). -/
+theorem cp_prescricao_cliff_4anos :
+    prescricaoPenalMeses 48 = 96 ∧ prescricaoPenalMeses 49 = 144 := by
+  decide
+
 /-! ### 2. Parâmetros Quantitativos Temporais (EC nº 141/2026) e Comparação Condicionada (CLT 1943 × CF/88) -/
 
 /-- Fases temporais da jornada máxima semanal no art. 7º, XIII, da CF/88

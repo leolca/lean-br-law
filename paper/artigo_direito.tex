@@ -305,6 +305,8 @@ Este estudo possui cinco limitações principais: (1)~\textbf{documentais}, por 
 
 Conclui-se que a combinação de verificação determinística (Camada~A) e prova formal seletiva em Lean~4 (Camada~B) é tecnicamente viável e produtiva para apoiar consultorias legislativas e projetos de consolidação normativa (LC nº~95/1998, arts.~13 a~17). Empiricamente, os resultados mostram forte assimetria entre diplomas mais recentes e revisados (CF/88 e Código Civil, com baixa incidência de defeitos mecânicos) e diplomas antigos extensivamente emendados (CLT e CTN, que concentram remissões pendentes, anomalias estruturais e indícios de obsolescência), enquanto a formalização em Lean~4 revelou propriedades quantitativas não triviais na EC nº~103/2019 (como a diferença de parâmetros na aposentadoria de professores) e na transição tributária da LC nº~214/2025 --- mantendo-se, em todo caso, a distinção rigorosa entre verificação do modelo e interpretação jurídica. Como agenda futura priorizada, propõe-se: (1)~construir um \textit{benchmark} de referências com validação cega por juristas (medindo precisão, \textit{recall} e concordância \textit{kappa} de Cohen); (2)~desenvolver um grafo temporal $G=(V,E,T)$ capaz de distinguir estados editoriais de vigência jurídica efetiva (veto, suspensão, revogação condicionada); (3)~adotar interoperabilidade com \textit{Akoma Ntoso} e \textit{URN Lex}; e (4)~aprofundar a cobertura do eixo tributário e previdenciário para leis ordinárias esparsas, regulamentos infralegais (INs/Portarias) e regimes próprios estaduais/municipais (RPPS).
 
+Os achados adicionais de pontos de indefinição, delegação pendente e cláusulas abertas nos oito diplomas encontram-se consolidados no Apêndice~A.
+
 \section*{Referências}
 \begin{itemize}[noitemsep,leftmargin=*,label={}]
     \item \textbf{BRASIL.} \textit{Constituição da República Federativa do Brasil de 1988} (e ADCT), incluindo ECs~14/1996, 28/2000, 53/2006, 95/2016, 103/2019, 108/2020, 114/2021, 126/2022, 132/2023 e~141/2026. Brasília, DF: Presidência da República. Disponível em: \url{https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm}. Acesso em: 9 dez.\ 2026.
@@ -319,5 +321,57 @@ Conclui-se que a combinação de verificação determinística (Camada~A) e prov
     \item \textbf{OASIS / SENADO FEDERAL.} \textit{Akoma Ntoso v1.0} e \textit{Rede LexML Brasil (URN Lex)}. Disponível em: \url{https://projeto.lexml.gov.br/}. Acesso em: 9 dez.\ 2026.
     \item \textbf{RICHARDSON, Leonard.} \textit{BeautifulSoup4 e lxml}: bibliotecas de análise HTML em Python 3.14.8. Disponível em: \url{https://www.crummy.com/software/BeautifulSoup/}. Acesso em: 9 dez.\ 2026.
 \end{itemize}
+
+\appendix
+\section{Catálogo de Pontos de Indefinição e Insegurança Jurídica}
+
+Para complementar a auditoria estrutural e a verificação formal, realizou-se uma varredura lexical sobre os dispositivos ativos dos oito diplomas coletados, mapeando três vetores recorrentes de indeterminação ou risco operacional: (i)~delegações a lei ou regulamento futuro (\textit{``nos termos da lei''}, \textit{``na forma do regulamento''}); (ii)~cláusulas de responsabilidade solidária; e (iii)~presunções e equiparações legais (\textit{``presume-se''}, \textit{``considera-se''}). A Tabela~\ref{tab:indefinicoes} apresenta os quantitativos por diploma e a Tabela~\ref{tab:catalogo_armadilhas} detalha os principais casos concretos identificados, justificando a insegurança jurídica criada.
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\caption{Distribuição de delegações, cláusulas de solidariedade e presunções nos dispositivos ativos.}
+\label{tab:indefinicoes}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Diploma} & \textbf{Ativos} & \textbf{Delegações} & \textbf{Solidariedade} & \textbf{Presunções} \\
+\midrule
+CF/88 + ADCT      & 3.382 & 169 &  1 &  1 \\
+Código Civil      & 3.763 &  11 & 29 & 49 \\
+Código Penal      & 1.307 &   3 &  0 & 14 \\
+CLT               & 2.660 &  13 &  6 & 23 \\
+CTN               &   779 &   7 &  0 & 14 \\
+Lei nº~8.213/1991 &   717 &  10 &  0 &  6 \\
+EC nº~103/2019    &   293 &  12 &  0 &  2 \\
+LC nº~214/2025    & 4.457 &  26 & 11 & 71 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\scriptsize
+\caption{Exemplos concretos de armadilhas operacionais, omissões regulamentares e cláusulas abertas.}
+\label{tab:catalogo_armadilhas}
+\begin{tabular}{p{2.9cm}p{2.3cm}p{4.1cm}p{5.1cm}}
+\toprule
+\textbf{Dispositivo} & \textbf{Natureza} & \textbf{Regra / Mecanismo} & \textbf{Insegurança Jurídica Criada} \\
+\midrule
+\texttt{lc214:art.24:inc.I} $\times$ \texttt{art.26:inc.IV} e \texttt{§~10} & Armadilha operacional (assimetria) & Nanoempreendedor ($<$~R\$~40.500/ano, ou $<$~R\$~162.000/ano para apps) não recolhe IBS/CBS; tomador sem doc.\ fiscal responde solidariamente. & O contratante não tem acesso à receita anual acumulada do autônomo, assumindo risco de solidariedade em contratação única sem nota fiscal. \\
+\addlinespace
+\texttt{lc214:art.47}, \textit{caput} e \texttt{§~6º} & Armadilha operacional (risco terceiro) & Crédito condicionado à extinção do débito pelo fornecedor (art.~27) e sujeito a estorno em caso de roubo, furto ou perecimento. & Transfere ao comprador adimplente o risco de inadimplência do fornecedor e soma perda tributária à perda patrimonial em sinistros. \\
+\addlinespace
+\texttt{lc214:art.22:inc.I--II} e \texttt{art.97} & Solidariedade ampliada & Responsabilidade solidária de plataformas digitais e do destinatário final de remessa internacional (mesmo não importador). & Expõe o destinatário final ou intermediário a cobrança integral do tributo por falhas cadastrais ou documentais de terceiros. \\
+\addlinespace
+\texttt{ctn1966:art.116: par.unico} & Omissão regulamentar & Autoriza desconsiderar atos dissimulados conforme procedimentos de lei ordinária nunca editada (desde 2001). & Gera litígio crônico sobre autoaplicabilidade e limites do planejamento tributário (ex.: ADI~2446 no STF). \\
+\addlinespace
+\texttt{cf:art.7:inc.XXVII} & Omissão regulamentar & Garante proteção em face da automação ``na forma da lei'', sem lei geral regulamentadora há quase quatro décadas. & Deixa indefinida a eficácia concreta da proteção trabalhista frente à automação e à inteligência artificial. \\
+\addlinespace
+\texttt{clt1943:art.2:par.2} (\texttt{§~3º}) e \texttt{art.448-A} & Cláusula aberta (solidariedade) & Estende solidariedade trabalhista a grupos econômicos por ``efetiva comunhão de interesses'' e a sucessores empresariais. & Critérios abertos permitem inclusão de empresas autônomas na fase de execução trabalhista, gerando alto contencioso. \\
+\addlinespace
+\texttt{cc2002:art.927: par.unico} & Indeterminação deliberada & Responsabilidade civil objetiva quando a atividade implicar, ``por sua natureza, risco para os direitos de outrem''. & Transfere ao Judiciário a definição casuística de quais atividades são de risco, dificultando a previsibilidade ex ante. \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \end{document}

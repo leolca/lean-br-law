@@ -1,0 +1,12 @@
+# E4 — Pendências remanescentes
+
+1. **Ineditismo (P0).** O manuscrito e o repositório estão publicamente acessíveis. A regra de ineditismo exige que não haja publicação prévia parcial ou integral. Coordenar esclarecimento antes de assinar o termo, sem presumir aceitação do GitHub ou que a anonimização resolva a questão. Não houve contato com a revista.
+2. **Validação jurídica (P0).** Manter questões E3-C sobre EC 103/2019 (arts. 17, 20 e 26), LC 214/2025 e alterações, CLT/CF, remissões intertemporais, prescrição e sucessão. Prova condicional não equivale à validade da regra. Não houve revisão jurídica nova.
+3. **Bibliografia (P1).** Completar, com evidência dos autores, datas de acesso não registradas, detalhes de referências eletrônicas/editadas, locais, paginação e metadados faltantes; confirmar ementas e versões normativas quando pertinente. Não inventar elementos. Conferir referências doutrinárias de Ferraz Jr. e Maximiliano, ainda não reincorporadas, conforme E3-C.
+4. **Autoria e ética (P1).** Confirmar minicurrículos transcritos do Word público, titulação, e-mails e eventual financiamento; acordar declaração clara da assistência de IA e responsabilidades autorais. Verificar cadastro e termo apenas quando houver autorização. Ausência de regra explícita de IA nas orientações consultadas não significa dispensa de transparência.
+5. **Extensão (P1).** Ambas as versões têm 30 páginas antes das referências. Conferir no Word com Times New Roman efetiva, após revisão dos coautores. Se necessário, propor cortes de redundância, sem eliminar estudos, tabelas, referências ou apêndices. PDFs locais usam fonte métrica substituta (Liberation Serif).
+6. **Cegamento (P1).** Nomes e identificadores próprios foram suprimidos, mas números, nomes de teoremas e trechos públicos podem ser reconhecidos. Confirmar tratamento editorial. A própria RIL informa que retira autoria antes da avaliação; a versão cega é alternativa de trabalho.
+7. **Avaliação futura (P2).** E2-R2 continua postergada; não incorporar estimativas de precisão, recall ou mutação sem evidência original. Decidir testes de fronteira/equivalência após especificação compartilhada e autorização.
+8. **Submissão (P2).** Não autorizada. O site registra suspensão em janeiro e na segunda quinzena de julho e dezembro; confirmar janela vigente no momento apropriado.
+
+Fontes: [Orientações editoriais RIL](https://www12.senado.leg.br/ril/como-publicar) e [modelo oficial](https://www12.senado.leg.br/ril/como-publicar/modelo_de_artigo.pdf), consulta 18/12/2026.

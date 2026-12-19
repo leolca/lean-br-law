@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="511.2pt" height="208.8pt" viewBox="0 0 511.2 208.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-18T14:48:12.581604</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 208.8 
+L 511.2 208.8 
+L 511.2 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 24.12 135 
+L 204.84 135 
+Q 209.16 135 209.16 130.68 
+L 209.16 60.84 
+Q 209.16 56.52 204.84 56.52 
+L 24.12 56.52 
+Q 19.8 56.52 19.8 60.84 
+L 19.8 130.68 
+Q 19.8 135 24.12 135 
+z
+" clip-path="url(#p9a464a1106)" style="fill: #f4f4f4; stroke: #3b3b3b; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 301.32 93.96 
+L 487.08 93.96 
+Q 491.4 93.96 491.4 89.64 
+L 491.4 24.12 
+Q 491.4 19.8 487.08 19.8 
+L 301.32 19.8 
+Q 297 19.8 297 24.12 
+L 297 89.64 
+Q 297 93.96 301.32 93.96 
+z
+" clip-path="url(#p9a464a1106)" style="fill: #f4f4f4; stroke: #3b3b3b; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 301.32 174.6 
+L 487.08 174.6 
+Q 491.4 174.6 491.4 170.28 
+L 491.4 104.76 
+Q 491.4 100.44 487.08 100.44 
+L 301.32 100.44 
+Q 297 100.44 297 104.76 
+L 297 170.28 
+Q 297 174.6 301.32 174.6 
+z
+" clip-path="url(#p9a464a1106)" style="fill: #f4f4f4; stroke: #3b3b3b; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 207.36 95.76 
+Q 253.08 76.32 297.719667 57.339354 
+" clip-path="url(#p9a464a1106)" style="fill: none; stroke-dasharray: 3.885,1.68; stroke-dashoffset: 0; stroke: #474747; stroke-width: 1.05; stroke-linecap: round"/>
+    <path d="M 292.809651 57.036463 
+L 297.719667 57.339354 
+L 294.531345 61.085633 
+z
+" clip-path="url(#p9a464a1106)" style="fill: #474747; stroke-dasharray: 3.885,1.68; stroke-dashoffset: 0; stroke: #474747; stroke-width: 1.05; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 207.36 95.76 
+Q 253.08 116.64 297.732154 137.032322 
+" clip-path="url(#p9a464a1106)" style="fill: none; stroke-dasharray: 3.885,1.68; stroke-dashoffset: 0; stroke: #474747; stroke-width: 1.05; stroke-linecap: round"/>
+    <path d="M 294.643712 133.203285 
+L 297.732154 137.032322 
+L 292.815859 137.205653 
+z
+" clip-path="url(#p9a464a1106)" style="fill: #474747; stroke-dasharray: 3.885,1.68; stroke-dashoffset: 0; stroke: #474747; stroke-width: 1.05; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="114.48" y="77.438437" transform="rotate(-0 114.48 77.438437)">Origem da consulta</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(85.842422 104.004422)">LC 214/2025</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(55.5525 114.082453)">Art. 252, § 7º · bloco 2441</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="394.2" y="40.718437" transform="rotate(-0 394.2 40.718437)">Candidato 1</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8.8px; font-family: 'DejaVu Sans'" transform="translate(342.181 65.181212)">Art. 57, § 4º · bloco 802</text>
+    <text style="font-size: 8.8px; font-family: 'DejaVu Sans'" transform="translate(345.545625 75.035287)">Sem marca detectada</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="394.2" y="121.358437" transform="rotate(-0 394.2 121.358437)">Candidato 2</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8.8px; font-family: 'DejaVu Sans'" transform="translate(342.181 145.821213)">Art. 57, § 4º · bloco 803</text>
+    <text style="font-size: 8.8px; font-family: 'DejaVu Sans'" transform="translate(337.7315 155.675287)">Marca editorial detectada</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 9.3px; font-family: 'DejaVu Sans'; text-anchor: middle" x="255.6" y="13.68" transform="rotate(-0 255.6 13.68)">Endereço lógico compartilhado</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="255.6" y="195.84" transform="rotate(-0 255.6 195.84)">Resultado: ambígua — nenhum candidato selecionado</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p9a464a1106">
+   <rect x="0" y="0" width="511.2" height="208.8"/>
+  </clipPath>
+ </defs>
+</svg>
